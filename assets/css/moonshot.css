@@ -94,7 +94,7 @@
 @media(max-width:600px){
   .moonshot-header{grid-template-columns:112px minmax(0,1fr);padding:20px 18px 10px;gap:10px 12px;}.moonshot-brand{grid-row:auto;}.moonshot-brand img{width:112px;height:56px;}.moonshot h2{font-size:16px;letter-spacing:-.02em;}.moonshot-tools{min-width:0;}.moonshot-scope,.moonshot-updated{font-size:9px;}.moonshot-updated{text-align:right;}
   .moonshot-toolbar{grid-column:1 / -1;justify-content:flex-start;column-gap:12px;}
-  .moonshot-grid text{font-size:23px;}.moonshot-axis-label{font-size:26px;}.moonshot-axis-label tspan{font-size:20px;}.moonshot-target text{font-size:15px;transform:translate(18px,-7px);}.moonshot-target .target-value{font-size:23px;transform:translateY(10px);}
+  .moonshot-grid text{font-size:23px;}.moonshot-axis-label{font-size:26px;}.moonshot-axis-label tspan{font-size:20px;}.moonshot-target text{font-size:15px;}.moonshot-target .target-value{font-size:23px;}
   .moonshot-inspector{width:164px;padding:8px 9px;}.moonshot-inspector a{font-size:10px;}.moonshot-inspector dl{margin-top:5px;}.moonshot-inspector dd{font-size:13px;}
   .moonshot-axis-tooltip{width:200px;left:50%!important;top:18%!important;transform:translateX(-50%);}
   .moonshot-unplotted{margin-inline:18px;padding:15px 0;gap:13px;}.moonshot-unplotted-intro{width:100%;flex-wrap:wrap;gap:4px 10px;}.moonshot-unplotted-models{grid-template-columns:1fr;width:100%;gap:12px;}.moonshot-incomplete{width:100%;}.moonshot-incomplete+.moonshot-incomplete{border-left:0;padding-left:0;}.moonshot-incomplete .incomplete-value{flex-direction:row;align-items:baseline;gap:7px;}.moonshot-incomplete strong{font-size:13px;}.moonshot-footer{padding:0 18px 16px;font-size:9px;}.moonshot-chart-empty{font-size:24px;}

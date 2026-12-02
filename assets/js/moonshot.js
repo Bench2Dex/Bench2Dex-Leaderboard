@@ -4,6 +4,7 @@
   const root=document.getElementById("moonshot");if(!root)return;
   const R=window.BenchResults,esc=R.escape,api=R.moonshot,$=id=>document.getElementById(id);
   const frame={width:1200,height:690},start={x:78,y:630},end={x:1088,y:82};
+  const moonCaptionBox={x:frame.width-128,y:12,w:104,h:44};
   const labelHeight=26,logoCenterX=35,logoInset=2,tactileGap=7;
   const logoSize=rank=>rank===1?30:rank<=3?28:labelHeight;
   const length=Math.hypot(end.x-start.x,end.y-start.y),tangent={x:(end.x-start.x)/length,y:(end.y-start.y)/length};
@@ -94,11 +95,14 @@
       p.logo={x:p.box.x+logoCenterX*p.scale,y:p.box.y+p.box.h/2};
       p.anchor={x:p.logo.x,y:p.box.y+p.box.h};
     }
-    return {labels:placed,points,rocket,maximum,point};
+    const moonCaption=placed.some(label=>overlap(label.box,pad(moonCaptionBox,4)))
+      ? {...moonCaptionBox,y:end.y+24}
+      : moonCaptionBox;
+    return {labels:placed,points,rocket,maximum,point,moonCaption};
   }
   function scene(){
     geometry=layout(current.plotted,root.getBoundingClientRect?.().width||1200,scopeKey);
-    const {labels,points,rocket,maximum,point}=geometry;
+    const {labels,points,rocket,maximum,point,moonCaption}=geometry;
     const ticks=Array.from({length:6},(_,i)=>{
       const value=i*maximum/5,p=point(value),nx=normal.x,ny=normal.y;
       return `<g class="moonshot-score-tick"><line x1="${p.x-nx*5}" y1="${p.y-ny*5}" x2="${p.x+nx*5}" y2="${p.y+ny*5}"/><text x="${p.x+nx*21}" y="${p.y+ny*21+4}" text-anchor="middle">${value.toFixed(0)}</text></g>`;
@@ -122,7 +126,9 @@
     const flight=rocket?`<path class="moonshot-path" d="M ${start.x} ${start.y} L ${rocket.x} ${rocket.y}"/><path class="moonshot-path-future" d="M ${rocket.x} ${rocket.y} L ${end.x} ${end.y}"/>`:"";
     const ship=rocket?`<g class="moonshot-rocket" data-rocket-policy="${esc(points[0].policy.id)}" data-rocket-score="${points[0].score}" data-rocket-anchor="nose" data-rocket-x="${rocket.x}" data-rocket-y="${rocket.y}" transform="translate(${rocket.x} ${rocket.y}) rotate(${angle})" role="img" aria-label="Rocket nose marks the highest eligible Score"><image href="assets/img/moonshot-rocket-premium.webp" x="${-rocket.width}" y="${-rocket.noseY}" width="${rocket.width}" height="${rocket.height}"/></g>`:"";
     const zeroTick={x:start.x+normal.x*21,y:start.y+normal.y*21+4};
-    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}<g class="moonshot-score-ticks">${ticks}</g><text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${links}${ship}<g class="moonshot-points">${markers}</g><g class="moonshot-target" aria-hidden="true"><circle cx="${end.x}" cy="${end.y}" r="3" fill="#b9852e"/><circle cx="${end.x}" cy="${end.y}" r="7" fill="none" stroke="#a4732c" stroke-opacity=".9"/><text x="1051" y="52" text-anchor="end">THE MOON</text><text class="target-value" x="1051" y="72" text-anchor="end">${maximum.toFixed(0)}</text></g><g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
+    const captionRight=moonCaption.x+moonCaption.w;
+    const moonTarget=`<g class="moonshot-target" aria-hidden="true"><circle cx="${end.x}" cy="${end.y}" r="3" fill="#b9852e"/><circle cx="${end.x}" cy="${end.y}" r="7" fill="none" stroke="#a4732c" stroke-opacity=".9"/><text x="${captionRight}" y="${moonCaption.y+18}" text-anchor="end">THE MOON</text><text class="target-value" x="${captionRight}" y="${moonCaption.y+40}" text-anchor="end">${maximum.toFixed(0)}</text></g>`;
+    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}<g class="moonshot-score-ticks">${ticks}</g><text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${links}${ship}<g class="moonshot-points">${markers}</g>${moonTarget}<g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
   }
   function inspect(id){
     activeId=id;
@@ -140,6 +146,7 @@
     let best=null;
     for(let y=12;y+h<frame.height-12;y+=20)for(let x=14;x+w<frame.width-14;x+=30){
       const candidate={x,y,w,h};
+      if(overlap(candidate,pad(geometry.moonCaption,5)))continue;
       if(geometry.rocket&&overlap(candidate,pad(geometry.rocket.box,12/viewport)))continue;
       const cost=(x-box.x)**2+(y-box.y)**2+geometry.labels.reduce((sum,p)=>sum+overlap(candidate,pad(p.box,5))*10000,0);
       if(!best||cost<best.cost)best={...candidate,cost};

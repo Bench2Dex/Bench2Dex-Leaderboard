@@ -25,11 +25,14 @@ function page(search=''){
 test('a new visit defaults to Score and the task matrix inherits its model order',()=>{
  const p=page(),html=p.nodes.get('#overview-table').innerHTML;
  assert.equal(p.nodes.get('#ranking-label').textContent,'Sorted by Score ↓');
- assert.equal(p.nodes.get('#ranking-count').textContent,'16 results');
+ assert.equal(p.nodes.get('#ranking-count').textContent,'17 results');
+ for(const id of ['#moonshot-updated','#ranking-updated','#task-updated']){
+  assert.match(p.nodes.get(id).innerHTML,/<time datetime="2026-12-02">December 2, 2026<\/time>/);
+ }
  assert.equal(p.nodes.get('#moonshot-input').value,'all');
  assert.equal(p.nodes.get('#table-input').value,'all');
  assert.match(html,/data-policy-row="pyrua-dex"[^<]*<td[^>]*><span[^>]*aria-label="Agent track"[^<]*>—/);
- assert.match(html,/data-policy-row="me-dex-1-5"[^<]*<td[^>]*><span[^>]*aria-label="Rank 2: silver medal"/);
+ assert.match(html,/data-policy-row="me-dex-1-5"[^<]*<td[^>]*><span[^>]*aria-label="Rank 3: bronze medal"/);
  assert.ok(p.context.history.url.includes('rank_metric=score'));
  assert.ok(html.indexOf('data-policy-row="GR00T_N17"')<html.indexOf('data-policy-row="PI05"'));
  assert.ok(p.nodes.get('#task-sort-label').textContent.includes('Models: overall Score ↓'));
@@ -41,7 +44,7 @@ test('Overall labels tactile policies next to the model name',()=>{
   ([,id,name])=>[id,name.replace(/<[^>]+>/g,'')]));
  assert.equal(names['me-dex-1-5'],'ME-Dex 1.5 w/ Tactile');
  assert.deepEqual(Object.keys(names).filter(id=>names[id].includes('w/ Tactile')).sort(),
-  ['GR00T_N15_TACTILE','GR00T_N17_TACTILE','me-dex-1-5','unitacwam-v1']);
+  ['GR00T_N15_TACTILE','GR00T_N17_TACTILE','me-dex-1-5','touchwam-preview','unitacwam-v1']);
  assert.equal(names.GR00T_N17_TACTILE,'GR00T N1.7 w/ Tactile');
  assert.equal(names.GR00T_N17,'GR00T N1.7');
  assert.equal(names['pyrua-dex'],'PyRUA-Dex');
@@ -54,9 +57,9 @@ test('Overall displays checkpoint setup after Type for every policy row',()=>{
  assert.match(html,/>Type<\/th><th[^>]*>Checkpoint<\/th><th[^>]*>Contributor<\/th>/);
  const rows=Array.from(html.matchAll(/<tr data-policy-row="([^"]+)">[\s\S]*?<td class="checkpoint-cell">([^<]+)<\/td>/g),
   ([,id,setup])=>[id,setup]);
- assert.equal(rows.length,16);
+ assert.equal(rows.length,17);
  const ids=setup=>rows.filter(([,label])=>label===setup).map(([id])=>id).sort();
- assert.deepEqual(ids('Single Task'),['ACT','DPC','GR00T_N15','GR00T_N15_TACTILE','GR00T_N17','GR00T_N17_TACTILE','PI05','me-dex-1-5','mora_v0']);
+ assert.deepEqual(ids('Single Task'),['ACT','DPC','GR00T_N15','GR00T_N15_TACTILE','GR00T_N17','GR00T_N17_TACTILE','PI05','me-dex-1-5','mora_v0','touchwam-preview']);
  assert.deepEqual(ids('Multi-Task'),['gigaworld-policy-06','phoenix-mwa','unitacwam-v1','worldscape_policy_2_5-preview']);
  assert.deepEqual(ids('—'),['gpt6_astra_10x_icl','gpt6_astra_1x_icl','pyrua-dex']);
 });
@@ -90,7 +93,7 @@ test('either scope control updates both views and reranks the selected policies'
  const table=()=>nodes.get('#overview-table').innerHTML;
  const chart=()=>nodes.get('#moonshot-chart').innerHTML;
  assert.match(table(),/data-policy-row="pyrua-dex"/);
- assert.match(chart(),/data-rocket-policy="unitacwam-v1"/);
+ assert.match(chart(),/data-rocket-policy="touchwam-preview"/);
  const selectScope=(section,value)=>{
   const select=nodes.get(`#${section}-input`);
   select.value=value;
@@ -98,10 +101,10 @@ test('either scope control updates both views and reranks the selected policies'
  };
 
  selectScope('moonshot','tactile');
- assert.equal(Array.from(table().matchAll(/data-policy-row="([^"]+)"/g),m=>m[1]).length,4);
+ assert.equal(Array.from(table().matchAll(/data-policy-row="([^"]+)"/g),m=>m[1]).length,5);
  assert.doesNotMatch(table(),/data-policy-row="worldscape_policy_2_5-preview"/);
- assert.match(table(),/data-policy-row="me-dex-1-5"[^<]*<td[^>]*><span[^>]*aria-label="Rank 2: silver medal"/);
- assert.match(chart(),/data-plot-policy="me-dex-1-5" data-rank="2"/);
+ assert.match(table(),/data-policy-row="me-dex-1-5"[^<]*<td[^>]*><span[^>]*aria-label="Rank 3: bronze medal"/);
+ assert.match(chart(),/data-plot-policy="me-dex-1-5" data-rank="3"/);
  assert.equal(nodes.get('#table-input').value,'tactile');
  assert.doesNotMatch(chart(),/data-plot-policy="pyrua-dex"/);
 
