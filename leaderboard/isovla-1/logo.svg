@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Isotopic AI Logo">
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="#141413" stroke="#2d2c28" stroke-width="2.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="64,20 102,42 102,86 64,108 26,86 26,42" stroke="#faf9f5" stroke-width="4.2" stroke-opacity="0.28"/>
+    <ellipse cx="64" cy="64" rx="42" ry="17" transform="rotate(-32 64 64)" stroke="#faf9f5" stroke-width="5.5" stroke-opacity="0.94"/>
+    <ellipse cx="64" cy="64" rx="42" ry="17" transform="rotate(32 64 64)" stroke="#faf9f5" stroke-width="5.5" stroke-opacity="0.94"/>
+  </g>
+  <circle cx="64" cy="64" r="10.5" fill="#c84b31"/>
+  <circle cx="96" cy="44" r="8.5" fill="#141413"/>
+  <circle cx="96" cy="44" r="6" fill="#c84b31"/>
+</svg>
