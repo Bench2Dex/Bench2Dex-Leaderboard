@@ -34,7 +34,7 @@ test('finite summaries cannot hide incomplete task evidence',()=>{
 });
 test('default composite order, ranks, best cell and table column agree',()=>{
  const R=api(),M=R.model,rows=R.overall.ordered(M.group('standard'),state);
- assert.deepEqual(Array.from(rows.slice(0,15),p=>p.id),['touchwam-preview','unitacwam-v1','pyrua-dex','me-dex-1-5','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
+ assert.deepEqual(Array.from(rows.slice(0,16),p=>p.id),['touchwam-preview','unitacwam-v1','pyrua-dex','me-dex-1-5','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','isovla-1','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
  assert.equal(M.aggregateRank('pyrua-dex','score'),null);
  assert.equal(R.overall.rank(rows[2],state),null);
  assert.equal(M.taskRank('pyrua-dex','03','sr'),null);
@@ -46,7 +46,9 @@ test('default composite order, ranks, best cell and table column agree',()=>{
  assert.equal(M.aggregateRank('worldscape_policy_2_5-preview','score'),4);
  assert.equal(M.score('worldscape_policy_2_5-preview').value.toFixed(2),'66.39');
  assert.equal(M.aggregateRank('gigaworld-policy-06','score'),5);
- assert.equal(M.aggregateRank('PI05','score'),10);
+ assert.equal(M.aggregateRank('isovla-1','score'),7);
+ assert.equal(M.score('isovla-1').value.toFixed(2),'50.66');
+ assert.equal(M.aggregateRank('PI05','score'),11);
  const html=R.overall.markup(rows,state);
  assert.match(html,/<tr data-policy-row="pyrua-dex"><td class="rank-cell"><span class="rank-number" aria-label="Agent track" title="Agent track">—<\/span>/);
  const touchWamRow=html.match(/<tr data-policy-row="touchwam-preview">.*?<\/tr>/)[0];

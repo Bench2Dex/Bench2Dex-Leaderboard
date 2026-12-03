@@ -2423,8 +2423,8 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "isovla-1",
-      "revision": null,
-      "status": "not-archived"
+      "revision": "ab35605177c965f733ffb6ad951e935ffda24677",
+      "status": "archived"
     },
     "selectedCheckpoints": {
       "03": {
@@ -2535,7 +2535,8 @@
     "submission": {
       "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/15",
       "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/16",
-      "status": "submitted"
-    }
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-03"
   }
 }

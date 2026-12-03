@@ -4,6 +4,7 @@
   const root=document.getElementById("moonshot");if(!root)return;
   const R=window.BenchResults,esc=R.escape,api=R.moonshot,$=id=>document.getElementById(id);
   const frame={width:1200,height:690},start={x:78,y:630},end={x:1088,y:82};
+  const scoreBreakpoint=50,breakpointFraction=.25;
   const moonCaptionBox={x:frame.width-128,y:12,w:104,h:44};
   const labelHeight=26,logoCenterX=35,logoInset=2,tactileGap=7;
   const logoSize=rank=>rank===1?30:rank<=3?28:labelHeight;
@@ -40,7 +41,12 @@
     const preferVertical=policyScope==="without-tactile"||policyScope==="tactile";
     // Scores use a 0–100 reference scale; faster-than-expert results stay uncapped.
     const maximum=Math.max(100,Math.ceil((entries[0]?.score||0)/10)*10);
-    const point=score=>({x:start.x+(end.x-start.x)*score/maximum,y:start.y+(end.y-start.y)*score/maximum});
+    const point=score=>{
+      const fraction=score<=scoreBreakpoint
+        ? breakpointFraction*score/scoreBreakpoint
+        : breakpointFraction+(1-breakpointFraction)*(score-scoreBreakpoint)/(maximum-scoreBreakpoint);
+      return {x:start.x+(end.x-start.x)*fraction,y:start.y+(end.y-start.y)*fraction};
+    };
     const points=entries.map(e=>({...e,...point(e.score),variant:variantLabel(e.policy),tactile:tactileLabel(e.policy)}));
     const rocket=points.length?rocketAt(points[0]):null;
     const initialScale=Math.min(1,Math.max(.96,frame.width/Math.max(320,viewport)*.85));
@@ -51,24 +57,28 @@
       placed=[];
       // Place lower ranks first. Modality views try the vertical ray before the perpendicular one.
       for(const p of [...points].reverse()){
-        const below=placed.at(-1)?.box;
+        const below=placed.at(-1);
         const h=logoSize(p.rank)*scale,nameCharWidth=p.rank<=3?7.35:6.8;
         const nameWidth=R.policyName(p.policy).length*nameCharWidth+(p.variant ? (p.variant.length+1)*5.3 : 0);
         const scoreWidth=p.tactile ? fixed(p.score).length*6+tactileGap+p.tactile.length*5.3 : 0;
         const w=(66+Math.max(nameWidth,scoreWidth))*scale;
         const logoOffset=logoCenterX*scale,xAtPoint=p.x-logoOffset;
-        const minX=below?.x??14,maxX=frame.width-14-w;
+        const minX=below?.box.x??14,maxX=frame.width-14-w;
+        // Preserve some of the actual height gap when adjacent labels do not overlap.
+        const centerGap=below ? Math.max(gap,Math.min(h,(below.y-p.y)/2)) : 0;
+        const maxLabelCenterY=below ? below.box.y+below.box.h/2-centerGap : Infinity;
         const obstacles=placed.map(label=>pad(label.box,gap));
         let best;
         for(const slope of connectorSlopes){
           if(best&&preferVertical)break;
           // Keep the right edge of the label above the axis as the box moves up.
           let rise=Math.max(14*scale,(5*scale-(w-logoOffset)*axisSlope)/(1+slope*axisSlope));
-          if(below)rise=Math.max(rise,p.y-h-below.y+gap);
+          rise=Math.max(rise,p.y-h/2-maxLabelCenterY);
           if(slope<0)rise=Math.max(rise,(maxX-xAtPoint)/slope);
           for(let step=0;step<=obstacles.length+1;step++){
             const box={x:xAtPoint+rise*slope,y:p.y-h-rise,w,h};
             if(box.x<minX-1e-8||box.x>maxX+1e-8||box.y<14)break;
+            if(best&&xAtPoint-box.x>=32)break; // Keep the logo close when a vertical connector fits.
             const hits=obstacles.filter(obstacle=>overlap(box,obstacle)>1e-8);
             const shipRise=rocket?rocketClearance(box,rocket,6*scale,slope):0;
             if(!hits.length&&shipRise<=1e-8){
@@ -103,10 +113,14 @@
   function scene(){
     geometry=layout(current.plotted,root.getBoundingClientRect?.().width||1200,scopeKey);
     const {labels,points,rocket,maximum,point,moonCaption}=geometry;
-    const ticks=Array.from({length:6},(_,i)=>{
-      const value=i*maximum/5,p=point(value),nx=normal.x,ny=normal.y;
-      return `<g class="moonshot-score-tick"><line x1="${p.x-nx*5}" y1="${p.y-ny*5}" x2="${p.x+nx*5}" y2="${p.y+ny*5}"/><text x="${p.x+nx*21}" y="${p.y+ny*21+4}" text-anchor="middle">${value.toFixed(0)}</text></g>`;
+    const highTicks=Array.from({length:5},(_,i)=>scoreBreakpoint+(i+1)*(maximum-scoreBreakpoint)/5);
+    const ticks=[0,scoreBreakpoint/2,scoreBreakpoint,...highTicks].map(value=>{
+      const p=point(value),nx=normal.x,ny=normal.y,atBreakpoint=value===scoreBreakpoint;
+      const halfLength=atBreakpoint?7:5,labelX=p.x+nx*21,labelY=p.y+ny*21+4;
+      return `<g class="moonshot-score-tick${atBreakpoint?" is-scale-break":""}"><line x1="${p.x-nx*halfLength}" y1="${p.y-ny*halfLength}" x2="${p.x+nx*halfLength}" y2="${p.y+ny*halfLength}"/><text x="${labelX}" y="${labelY}" text-anchor="middle">${value.toFixed(0)}</text></g>`;
     }).join("");
+    const compressedLength=length*breakpointFraction;
+    const scaleBracket=`<g class="moonshot-scale-bracket" transform="translate(${start.x} ${start.y}) rotate(${angle})" aria-hidden="true"><path d="M 0 34 V 42 H ${compressedLength} V 34"/><text x="${compressedLength/2}" y="63" text-anchor="middle">0–${scoreBreakpoint} · ${breakpointFraction*100}% of orbit</text></g>`;
     const links=labels.map(p=>`<path class="moonshot-connector" data-link-policy="${esc(p.policy.id)}" d="M ${p.x} ${p.y} L ${p.anchor.x} ${p.anchor.y}"/>`).join("");
     const callouts=labels.map(p=>{
       const size=logoSize(p.rank),x=logoCenterX-size/2,textOffset=(size-labelHeight)/2;
@@ -128,7 +142,7 @@
     const zeroTick={x:start.x+normal.x*21,y:start.y+normal.y*21+4};
     const captionRight=moonCaption.x+moonCaption.w;
     const moonTarget=`<g class="moonshot-target" aria-hidden="true"><circle cx="${end.x}" cy="${end.y}" r="3" fill="#b9852e"/><circle cx="${end.x}" cy="${end.y}" r="7" fill="none" stroke="#a4732c" stroke-opacity=".9"/><text x="${captionRight}" y="${moonCaption.y+18}" text-anchor="end">THE MOON</text><text class="target-value" x="${captionRight}" y="${moonCaption.y+40}" text-anchor="end">${maximum.toFixed(0)}</text></g>`;
-    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}<g class="moonshot-score-ticks">${ticks}</g><text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${links}${ship}<g class="moonshot-points">${markers}</g>${moonTarget}<g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
+    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. The first 50 points occupy one quarter of the orbit. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}<g class="moonshot-score-ticks">${ticks}</g>${scaleBracket}<text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${links}${ship}<g class="moonshot-points">${markers}</g>${moonTarget}<g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
   }
   function inspect(id){
     activeId=id;

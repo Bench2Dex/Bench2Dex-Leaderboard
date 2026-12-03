@@ -16,27 +16,39 @@ export function renderer(fixture=registry,width=1200,track='policy',scope='all')
  return {R,nodes,chart,geometry:R.moonshot.layout(R.moonshot.data('standard',track,scope).plotted,width,scope),models:Array.from(chart.matchAll(/<g class="moonshot-label\b[^>]*>/g),m=>m[0]),rocket:chart.match(/<g class="moonshot-rocket"[^>]*>/)?.[0],reports:document.getElementById('moonshot-unplotted').innerHTML};
 }
 test('the figure has one Score axis and no Cartesian axes or grid',()=>{
- const r=renderer();assert.equal(r.models.length,14);assert.match(r.chart,/One diagonal Score axis/);
+ const r=renderer();assert.equal(r.models.length,15);assert.match(r.chart,/One diagonal Score axis/);
  assert.equal(Array.from(r.chart.matchAll(/class="moonshot-score-axis"/g)).length,1);
  assert.doesNotMatch(r.chart,/class="moonshot-axis"|class="moonshot-grid"|data-plot-axis=/);
  assert.match(r.chart,/aria-label="Policy ranking along the Score orbit"/);assert.match(r.chart,/Efficiency is uncapped/);
 });
-test('every anchor lies at its true Score coordinate on the diagonal axis',()=>{
- const r=renderer();for(const tag of r.models){
+test('every anchor follows the piecewise Score scale on the diagonal axis',()=>{
+ const r=renderer();
+ for(const [score,fraction] of [[0,0],[25,.125],[50,.25],[75,.625],[100,1]]){
+  const point=r.geometry.point(score);
+  close(point.x,78+1010*fraction);close(point.y,630-548*fraction);
+ }
+ const ticks=Array.from(r.chart.matchAll(/<g class="moonshot-score-tick[^"]*">[^<]*<line[^>]*\/><text[^>]*>(\d+)<\/text>/g),m=>Number(m[1]));
+ assert.deepEqual(ticks,[0,25,50,60,70,80,90,100]);
+ const bracket=r.chart.match(/<g class="moonshot-scale-bracket" transform="translate\(78 630\) rotate\([^)]+\)"[^>]*><path d="M 0 \d+ V \d+ H ([\d.]+) V \d+"\/><text[^>]*>0–50 · 25% of orbit<\/text>/);
+ assert.ok(bracket,"The compressed segment has a visible bracket and caption");
+ close(Number(bracket[1]),Math.hypot(1010,548)/4);
+ for(const tag of r.models){
   const score=Number(attr(tag,'data-score')),x=Number(attr(tag,'data-score-x')),y=Number(attr(tag,'data-score-y'));
-  close(x,78+1010*score/100);close(y,630-548*score/100);
+  const fraction=score<=50?score/200:.25+3*(score-50)/200;
+  close(x,78+1010*fraction);close(y,630-548*fraction);
   assert.equal(Number(attr(tag,'data-rank')),r.R.model.aggregateRank(attr(tag,'data-plot-policy'),'score'));
  }
 });
 test('the rocket nose is exactly at the highest Score point and remains inside the figure',()=>{
  const r=renderer(),leader=r.R.moonshot.leader('standard'),ship=r.geometry.rocket;
  assert.equal(attr(r.rocket,'data-rocket-policy'),leader.policy.id);close(Number(attr(r.rocket,'data-rocket-score')),leader.score);
- close(ship.x,78+1010*leader.score/100);close(ship.y,630-548*leader.score/100);
+ const point=r.geometry.point(leader.score);
+ close(ship.x,point.x);close(ship.y,point.y);
  assert.ok(ship.box.x>=8-1e-8&&ship.box.y>=8-1e-8&&ship.box.x+ship.box.w<=1192+1e-8&&ship.box.y+ship.box.h<=682+1e-8);
 });
 test('labels stay visible, clear of each other and the rocket at narrow and wide widths',()=>{
  for(const width of [320,390,645,840,1200]){
-  const r=renderer(registry,width),g=r.geometry;assert.equal(g.labels.length,14,`missing labels at ${width}`);
+  const r=renderer(registry,width),g=r.geometry;assert.equal(g.labels.length,15,`missing labels at ${width}`);
   const caption=r.chart.match(/<text x="(\d+)" y="(\d+)" text-anchor="end">THE MOON<\/text>/);
   assert.ok(caption, "The Moon caption is visible");
   const [,captionRight,captionBaseline]=caption.map(Number);
@@ -58,7 +70,7 @@ test('labels stay visible, clear of each other and the rocket at narrow and wide
 test('scores above 100 remain uncapped and the orbit expands its numeric scale',()=>{
  const fixture=structuredClone(registry),p=fixture.policies.find(p=>p.model.id==='ACT');Object.assign(p.overall,{sr:100,lscr:100,efficiency:3});
  const r=renderer(fixture);assert.equal(attr(r.rocket,'data-rocket-policy'),'ACT');close(Number(attr(r.rocket,'data-rocket-score')),120);
- assert.ok(r.geometry.maximum>=120);assert.equal(r.geometry.labels.length,14);
+ assert.ok(r.geometry.maximum>=120);assert.equal(r.geometry.labels.length,15);
  assert.ok(r.geometry.labels.every(p=>overlap(p.box,r.geometry.moonCaption)===0));assert.doesNotMatch(r.chart,/NaN|undefined|Infinity/);
 });
 test('top three Score labels have larger logos and model links remain accessible',()=>{
@@ -120,7 +132,7 @@ test('each connector is vertical or perpendicular to the orbit and ends at its l
 test('modality views render vertical connectors where labels fit and use the orbit normal at the edge',()=>{
  const connectors=chart=>Array.from(chart.matchAll(/class="moonshot-connector"[^>]* d="M ([^ ]+) ([^ ]+) L ([^ ]+) ([^"]+)"/g),
   match=>match.slice(1).map(Number));
- for(const [scope,count] of [['without-tactile',9],['tactile',5]]){
+ for(const [scope,count] of [['without-tactile',10],['tactile',5]]){
   for(const width of [390,1200]){
    const r=renderer(registry,width,'policy',scope);
    const links=connectors(r.chart);
@@ -146,6 +158,8 @@ test('labels follow Score rank up and to the right while ACT stays near its poin
   const actLength=Math.hypot(act.x-act.anchor.x,act.y-act.anchor.y);
   const dpLength=Math.hypot(dp.x-dp.anchor.x,dp.y-dp.anchor.y);
   assert.ok(actLength<1.25*dpLength);
+  const phoenix=g.labels.find(p=>p.policy.id==='phoenix-mwa'),mora=g.labels.find(p=>p.policy.id==='mora_v0');
+  assert.ok(mora.logo.y-phoenix.logo.y>=phoenix.box.h-.01, 'Phoenix-MWA should sit a visible row above Mora V0');
   for(const [index,p] of g.labels.entries()){
    assert.ok(Math.hypot(p.anchor.x-p.x,p.anchor.y-p.y)<210, p.policy.id+' connector is too long at '+width);
    assert.ok(Math.abs(p.logo.x-p.x)<32);close(p.anchor.x,p.logo.x);assert.ok(p.anchor.y<p.y);

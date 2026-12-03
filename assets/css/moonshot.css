@@ -113,14 +113,17 @@
 .moonshot.is-inspecting .moonshot-label:not(.is-active),.moonshot.is-inspecting .moonshot-point:not(.is-active){opacity:.36;}
 .moonshot.is-inspecting .moonshot-connector:not(.is-active){opacity:.2;}
 
-/* One-dimensional Score orbit; values remain linear along the trajectory. */
+/* One-dimensional Score orbit with a compressed first segment. */
 .moonshot-score-axis{fill:none;stroke:#9a7745;stroke-width:1.2;stroke-opacity:.8;vector-effect:non-scaling-stroke;pointer-events:none;}
 .moonshot-score-tick line{stroke:#856943;stroke-width:1;stroke-opacity:.85;vector-effect:non-scaling-stroke;}
-.moonshot-score-tick text{fill:#4a6172;font:600 11px var(--body);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f4f8fce8;stroke-width:2.5px;stroke-linejoin:round;}
+.moonshot-score-tick text,.moonshot-scale-bracket text{fill:#4a6172;font:600 11px var(--body);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f4f8fce8;stroke-width:2.5px;stroke-linejoin:round;}
+.moonshot-score-tick.is-scale-break text{fill:#74552b;font-weight:750;}
+.moonshot-scale-bracket{pointer-events:none;}
+.moonshot-scale-bracket path{fill:none;stroke:#526c81;stroke-opacity:.64;stroke-width:1;vector-effect:non-scaling-stroke;}
 .moonshot-score-axis-label{fill:#74552b;font:650 14px var(--body);letter-spacing:.02em;paint-order:stroke;stroke:#f6f9fbea;stroke-width:3px;}
 .moonshot-label .label-score{fill:#53718a;font:600 10px var(--body);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2px;stroke-linejoin:round;}
 .moonshot-label.is-podium .label-score{fill:var(--medal-ink);}
 .moonshot-inspector{width:190px;}
 .moonshot-inspector dl{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;}
 .moonshot-inspector dl>div{justify-content:space-between;}
-@media(max-width:600px){.moonshot-score-tick text{font-size:21px;}.moonshot-score-axis-label{font-size:25px;}.moonshot-inspector{width:172px;}}
+@media(max-width:600px){.moonshot-score-tick text{font-size:21px;}.moonshot-scale-bracket text{font-size:23px;}.moonshot-score-axis-label{font-size:25px;}.moonshot-inspector{width:172px;}}
