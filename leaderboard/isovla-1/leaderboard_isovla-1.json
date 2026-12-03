@@ -3,12 +3,12 @@
     "id": "isovla-1",
     "usesTactile": false,
     "usesPerTaskCheckpoints": true,
-    "label": "IsoVLA-1 (GR00T-N1.7 / CLVR)",
-    "variantLabel": "GR00T-N1.7 / CLVR",
+    "label": "IsoVLA-1",
+    "variantLabel": "",
     "family": "IsoVLA",
     "modelVersion": "IsoVLA-1",
     "checkpoint": null,
-    "inputs": "Four RGB camera views (stereo head + two wrists), proprioception, and task instruction",
+    "inputs": "RGB camera views (four views on 24 tasks; left stereo + two wrists on Tasks 26 and 32), proprioception, and task instruction",
     "protocolId": "standard",
     "displayOrder": 105,
     "trainingSetting": "Post-trained from GR00T N1.7-3B via Closed-Loop Verifier Refinement (CLVR); one checkpoint per task",
@@ -66,7 +66,9 @@
           "source": {
             "runId": "isovla-1_03_f7325e5f1993",
             "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json"
+            "perEpisodeSha256": "255fb06bc7a33419d557bb85158749d3c7af08e68f1f0e6454d7d858999f397d",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json",
+            "summarySha256": "b52cdc536a03a1e3765225523a1fe7d07410ffa8d051a5a1ca7b6fed6e820878"
           }
         },
         "Equi.": {
@@ -77,7 +79,9 @@
           "source": {
             "runId": "isovla-1_03_f7325e5f1993",
             "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json"
+            "perEpisodeSha256": "1e58d478034f258e66958e39be8e7880b7529bd4a0f06efd4ae174beb3be0a3c",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json",
+            "summarySha256": "ef03cdfc09cefe8a01ea4fdca48ea1c7dcc96230f7bc48640923cd7e6e0ce68b"
           }
         },
         "Inv.": {
@@ -88,7 +92,9 @@
           "source": {
             "runId": "isovla-1_03_f7325e5f1993",
             "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json"
+            "perEpisodeSha256": "58b759647711044d739d0b5aa5be6d0ad6c37a17e07dc16ee11ae7729d4c552b",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json",
+            "summarySha256": "786b5f1502e642640fe314816d5a8a4f8cb6d2b0a7b0b642ddb0a28a90954116"
           }
         },
         "Full": {
@@ -99,7 +105,9 @@
           "source": {
             "runId": "isovla-1_03_f7325e5f1993",
             "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json"
+            "perEpisodeSha256": "db156c7933021e452f07a47689d6271187f0916b3af9e810d31b30540ef98f8e",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json",
+            "summarySha256": "58efc683d157093f7f4d365f2bb3390f5d4fcd95b82c3eaf17c0ed0e447e9ea7"
           }
         }
       },
@@ -125,7 +133,9 @@
           "source": {
             "runId": "isovla-1_06_f5ca0709c1d2",
             "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json"
+            "perEpisodeSha256": "3a34b1f0b510248e4904f485c1bbbf3b66a8f0ee17e1a04ca8851d8ad2b060f3",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json",
+            "summarySha256": "c167105083fdc6f73b45e86f187e8dd8ce615727c3c7d69203f6ad593bd35b24"
           }
         },
         "Equi.": {
@@ -136,7 +146,9 @@
           "source": {
             "runId": "isovla-1_06_f5ca0709c1d2",
             "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json"
+            "perEpisodeSha256": "907df01c793c9b36dce0e0e489181e89891eb441fb3206b6c18c1a4f72157ec7",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json",
+            "summarySha256": "b034bad2e63d22dbefe3d39dda7bcf299aa96e2b808bfecffb2cfbf8eeda9bc1"
           }
         },
         "Inv.": {
@@ -147,7 +159,9 @@
           "source": {
             "runId": "isovla-1_06_f5ca0709c1d2",
             "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json"
+            "perEpisodeSha256": "c66804b342b5a5b31906402223ffacf4ff3fb6818ea2d6f64a9320955dfc3f89",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json",
+            "summarySha256": "3aa473149012bc96bcd97d48de2d106af9602971478b6481600d7194c46e02df"
           }
         },
         "Full": {
@@ -158,7 +172,9 @@
           "source": {
             "runId": "isovla-1_06_f5ca0709c1d2",
             "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json"
+            "perEpisodeSha256": "99410005075eec4de39c116e86324fbdbb50984e4fab86de12cef38a4695eec2",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json",
+            "summarySha256": "5676bd58530aa8eb90815fe247441f0581af589afebbec490574e9145bed4cbb"
           }
         }
       },
@@ -184,7 +200,9 @@
           "source": {
             "runId": "isovla-1_07_34dc1245bd1a",
             "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json"
+            "perEpisodeSha256": "93713926e3931e296abdddfe6a6e6ffd12b4503fb52db7e941ed407fea02bac0",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json",
+            "summarySha256": "8e8f02522890dcd7a55fdbed1a40f431ec675611b25e58d778feb1fbd725e664"
           }
         },
         "Equi.": {
@@ -195,7 +213,9 @@
           "source": {
             "runId": "isovla-1_07_34dc1245bd1a",
             "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json"
+            "perEpisodeSha256": "1980313f89578fb3a4753feb692fa1a8a050ee4f79abeeea1aefe98b300d9647",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json",
+            "summarySha256": "4474c16460d5e11d9b56a2d2c9beb1320af3ab4a4a185b3b0a1924adb6fc25c1"
           }
         },
         "Inv.": {
@@ -206,7 +226,9 @@
           "source": {
             "runId": "isovla-1_07_34dc1245bd1a",
             "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json"
+            "perEpisodeSha256": "4a1ea1f93ae7ad10ffe1cc3651625655f8d22b21d591811ca6440686bb18d861",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json",
+            "summarySha256": "d53d56ea08dca5d81d3132c2890467bc41a53e4cd5e7fa6e36b035f0b141539d"
           }
         },
         "Full": {
@@ -217,7 +239,9 @@
           "source": {
             "runId": "isovla-1_07_34dc1245bd1a",
             "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json"
+            "perEpisodeSha256": "1c84be6db9ffa4aebae98c583daceed38aded6a64ec9f464e5c2614352a7b12a",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json",
+            "summarySha256": "6cc7151dc09bec9f77fd04aaf495d118952c60c1620923a09cf3f43af0d249a6"
           }
         }
       },
@@ -243,7 +267,9 @@
           "source": {
             "runId": "isovla-1_08_9b40f463e14b",
             "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json"
+            "perEpisodeSha256": "134e38ee5408618ac9de9fa3f558d2037d25c822a31384bfdfd039075dee680b",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json",
+            "summarySha256": "f8abe01dd613d2c62bd74f10ee7abcbbcf4ff15975bcbba15e7f7511d5e78263"
           }
         },
         "Equi.": {
@@ -254,7 +280,9 @@
           "source": {
             "runId": "isovla-1_08_9b40f463e14b",
             "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json"
+            "perEpisodeSha256": "96883911096e7b90e38f41add91e717d5e90f648ade8df5753ba76fe775cfc1a",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json",
+            "summarySha256": "55b8de48abb026b53a3afd1aac64a2496776ef51000227dc25bc91e5f81a0da2"
           }
         },
         "Inv.": {
@@ -265,7 +293,9 @@
           "source": {
             "runId": "isovla-1_08_9b40f463e14b",
             "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json"
+            "perEpisodeSha256": "5c14d07503fa5263283ce7752e357db78ac90a40ed325e8b1b08a92e53c1e321",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json",
+            "summarySha256": "c2614dcc78f43a27b55ecfc7f82e3ddfb40c271fd9452112e865b2ac77bac866"
           }
         },
         "Full": {
@@ -276,7 +306,9 @@
           "source": {
             "runId": "isovla-1_08_9b40f463e14b",
             "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json"
+            "perEpisodeSha256": "5ae9e078c29534bd7a6ab3f9cdc00cb0c258ef6b05bf8a0d4392c3e9ff4dd3d1",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json",
+            "summarySha256": "3ce34be7d0c4b7ef19436191541cd04f5b60d70d3420a584a5cd7fad07be6b25"
           }
         }
       },
@@ -302,7 +334,9 @@
           "source": {
             "runId": "isovla-1_09_42bb34a15889",
             "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json"
+            "perEpisodeSha256": "0252412a21ee9e0a0553d684e8fbd25080e33f08a9a13db446487d31ad5b2740",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json",
+            "summarySha256": "a01cb4b9d3307a4b8dd32db1e92a8d9977b11b43d8ee4dab768678723cdc2e85"
           }
         },
         "Equi.": {
@@ -313,7 +347,9 @@
           "source": {
             "runId": "isovla-1_09_42bb34a15889",
             "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json"
+            "perEpisodeSha256": "50b6f02c8dc9d7df062ac7115088ead1342b6a530a24692a6460ac07c05b3e59",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json",
+            "summarySha256": "1a079a6477154076807e6f0a1098a893fb50f7ed224faf32449fceb9f0645756"
           }
         },
         "Inv.": {
@@ -324,7 +360,9 @@
           "source": {
             "runId": "isovla-1_09_42bb34a15889",
             "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json"
+            "perEpisodeSha256": "6124165bbb0177f480776b856e0ee4ede5db71c1f11d6f39ed4cbdd24a40f1a0",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json",
+            "summarySha256": "7311ac0cc3d0625ac53385291c96a5d31d8d7643da1d5ceb2141d8ce66f3ed9e"
           }
         },
         "Full": {
@@ -335,7 +373,9 @@
           "source": {
             "runId": "isovla-1_09_42bb34a15889",
             "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json"
+            "perEpisodeSha256": "a021375aa1c2efdecaae305076706bea443caf80be1aa1ed506e15b970145f2b",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json",
+            "summarySha256": "e466f8cce1f6b7131298702b87af17b8203a9b0d72bddd3aec53c6f56b02cdbd"
           }
         }
       },
@@ -361,7 +401,9 @@
           "source": {
             "runId": "isovla-1_12_dafaf601c07c",
             "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json"
+            "perEpisodeSha256": "7620b391e8ac645d1a1a811eb12ee40bd80cb64b9cae5b01276e50137bb4b4ad",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json",
+            "summarySha256": "7519957ccb3e3f4c6690a861d194911c99deaa73f47aa54083a767d4fc41d043"
           }
         },
         "Equi.": {
@@ -372,7 +414,9 @@
           "source": {
             "runId": "isovla-1_12_dafaf601c07c",
             "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json"
+            "perEpisodeSha256": "bc3f7634177c7c96f883337b1ad9c229aeab53ab3d97a0c0da2f20fee6a905fe",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json",
+            "summarySha256": "514902053e4934be4151f8ec46da620791e657450db510b3b8f4ca09669a921b"
           }
         },
         "Inv.": {
@@ -383,7 +427,9 @@
           "source": {
             "runId": "isovla-1_12_dafaf601c07c",
             "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json"
+            "perEpisodeSha256": "6642f6c6958af37c962693396819109ddfc4be140a6a4283c3d2d147292857bb",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json",
+            "summarySha256": "5d09704df685a67125e7f3045c4ceb04d5216a8669d8050d29b8ff223e9b0757"
           }
         },
         "Full": {
@@ -394,7 +440,9 @@
           "source": {
             "runId": "isovla-1_12_dafaf601c07c",
             "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json"
+            "perEpisodeSha256": "678283832fae316a6df68ecbef41dae6d26b6e9d702bda868988677d32f2d3a8",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json",
+            "summarySha256": "7411b6c524ea316df57ddde32b76567418af5165555ce79b1d4043bfd79798ba"
           }
         }
       },
@@ -420,7 +468,9 @@
           "source": {
             "runId": "isovla-1_21_e5812884e1ae",
             "perEpisodeFile": "per_task_eval/21_condiment_box_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json"
+            "perEpisodeSha256": "de33d7ee8ec333fcedb7463918a87f889ebf864824dec8b0a2fdbd66f8b04105",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json",
+            "summarySha256": "923f14bd2a039634a7ea9deb9504d3e04ec638561b0e0f3df46c54f745d31f6c"
           }
         },
         "Equi.": {
@@ -431,7 +481,9 @@
           "source": {
             "runId": "isovla-1_21_e5812884e1ae",
             "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json"
+            "perEpisodeSha256": "233c76608c967746659076b994284cad3c8ddca5381dc26bceb0402d23fa458f",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json",
+            "summarySha256": "fe71e33d0cb21ac1b1af05f839e03fc6da0897d0d8ba0741656714e2d3303a02"
           }
         },
         "Inv.": {
@@ -442,7 +494,9 @@
           "source": {
             "runId": "isovla-1_21_e5812884e1ae",
             "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json"
+            "perEpisodeSha256": "30b7871283ff60d8e4c77dcdf3ef33e6b715b2a61d3090571956bd2ce66955de",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json",
+            "summarySha256": "299b8adac37c33aa06ea5ab8dca7273891f58032b4cce26fe77dc136698b2838"
           }
         },
         "Full": {
@@ -453,7 +507,9 @@
           "source": {
             "runId": "isovla-1_21_e5812884e1ae",
             "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json"
+            "perEpisodeSha256": "0e7c76a2ad8f400617172d91bd203203fb0efe787faf3c645387e1a3fc8d6c1a",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json",
+            "summarySha256": "727a5e95af4784e97db24264d850b57274232cf749b44eb5747466f67b2df134"
           }
         }
       },
@@ -479,7 +535,9 @@
           "source": {
             "runId": "isovla-1_22_9cfdba8325aa",
             "perEpisodeFile": "per_task_eval/22_tool_box_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json"
+            "perEpisodeSha256": "0f5804cf51151c69e197217802ccbfdabbca924753882fecdcd8e2c46ce1aea5",
+            "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json",
+            "summarySha256": "e54cd7f8833bec1f24569e6eca32c4f42824952cedef7e8a426c5b9a70972a7b"
           }
         },
         "Equi.": {
@@ -490,7 +548,9 @@
           "source": {
             "runId": "isovla-1_22_9cfdba8325aa",
             "perEpisodeFile": "per_task_eval/22_tool_box_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json"
+            "perEpisodeSha256": "2f23050d947239313da9f96b64c82286a277ef3072dcdd38357cdb2df21000c8",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json",
+            "summarySha256": "b88e41a7b7855f27f4f8b36c0602d2bd2b451747aa9685a86e733a823c4c00e2"
           }
         },
         "Inv.": {
@@ -501,7 +561,9 @@
           "source": {
             "runId": "isovla-1_22_9cfdba8325aa",
             "perEpisodeFile": "per_task_eval/22_tool_box_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json"
+            "perEpisodeSha256": "fc3f1fc04dace14ae0748ef5626a35e9c8918d69309f86ddb4fc736afe01ffb1",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json",
+            "summarySha256": "2de7bf632702601d41e6d09aaf1a56dc11cd1d9e8761d954a95e36c2ca9143c5"
           }
         },
         "Full": {
@@ -512,7 +574,9 @@
           "source": {
             "runId": "isovla-1_22_9cfdba8325aa",
             "perEpisodeFile": "per_task_eval/22_tool_box_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json"
+            "perEpisodeSha256": "52aaf2f3f810c39c530f94b5f2470938092ef1ffa2b52d8e4b6a76f145234848",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json",
+            "summarySha256": "3cc226251bddc55510f7759ef558eb31cdf6af4426601f43719a3d8a54f110ac"
           }
         }
       },
@@ -538,7 +602,9 @@
           "source": {
             "runId": "isovla-1_24_5d9b23bc5a4e",
             "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json"
+            "perEpisodeSha256": "cfad9d377fbf146cc97973b2c20916eda19cfbc3407d216941ebd7bf8fada976",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json",
+            "summarySha256": "da4520ad703107cb3d9d508d36cb6c1040b95266fddf07009c7368e21d0e575c"
           }
         },
         "Equi.": {
@@ -549,7 +615,9 @@
           "source": {
             "runId": "isovla-1_24_5d9b23bc5a4e",
             "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json"
+            "perEpisodeSha256": "c9084448711cd5dbd7406199860dbff0bc5d24c2878c865c89388d7d3306f54e",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json",
+            "summarySha256": "585f69fb721dcfd749b4c4e2f258e9e2c1ab927775578ccf43f07dd458fc47d5"
           }
         },
         "Inv.": {
@@ -560,7 +628,9 @@
           "source": {
             "runId": "isovla-1_24_5d9b23bc5a4e",
             "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json"
+            "perEpisodeSha256": "59ddae927fd2aa5acf2615c4cf78a6a1aa7ace3e556ea7173ad60351bcde4e29",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json",
+            "summarySha256": "4644773ba5f631a88fd6a7a475eb96d53706344a54789b03e3c17fa8283f92eb"
           }
         },
         "Full": {
@@ -571,7 +641,9 @@
           "source": {
             "runId": "isovla-1_24_5d9b23bc5a4e",
             "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json"
+            "perEpisodeSha256": "fc98a542aa40c94c828e20d683e2addb5426fe616008397f338371e317db213a",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json",
+            "summarySha256": "1c1d58d898d9682b62f7f6feaa954c081d335b95b2fc3b56890ad9cb57841668"
           }
         }
       },
@@ -597,7 +669,9 @@
           "source": {
             "runId": "isovla-1_26_5cfbcc05ae2a",
             "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json"
+            "perEpisodeSha256": "ce8d079aa21b1d118bd78f8282ab1d9e3861948433fd2c21a7f39d23f1239c38",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json",
+            "summarySha256": "10becd6097222c16a992e5958564ee588f155f0b08979cc74891a45755e46d58"
           }
         },
         "Equi.": {
@@ -608,7 +682,9 @@
           "source": {
             "runId": "isovla-1_26_5cfbcc05ae2a",
             "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json"
+            "perEpisodeSha256": "fc88d66f365ad47b113ddbbde782c3c257d55e5c48e504534213aa434ace1d18",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json",
+            "summarySha256": "587f314de20daa3c131b7dc58caf8252ca9750b68851185f8001ffa903c2cd81"
           }
         },
         "Inv.": {
@@ -619,7 +695,9 @@
           "source": {
             "runId": "isovla-1_26_5cfbcc05ae2a",
             "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json"
+            "perEpisodeSha256": "b4ab7ce40816fba03abae7a9b219ad81687fe5b97968982247fb02513ed0c65e",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json",
+            "summarySha256": "3107b99b6fc4330f45bfbf8535afdd0f58c8e922c464555ede7e1923af0dc8fc"
           }
         },
         "Full": {
@@ -630,7 +708,9 @@
           "source": {
             "runId": "isovla-1_26_5cfbcc05ae2a",
             "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json"
+            "perEpisodeSha256": "f62e9533ea4c84cad798114c1b0bb76a6c82703ea235fbc2d89e5aa6d20775f5",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json",
+            "summarySha256": "26932f88153b61e140373d65f50cbacabb4d905f251f2cefead2f949b5125804"
           }
         }
       },
@@ -656,7 +736,9 @@
           "source": {
             "runId": "isovla-1_27_0219e2a1b861",
             "perEpisodeFile": "per_task_eval/27_ball_box_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json"
+            "perEpisodeSha256": "6bd7b06e66edaa2d7afc33d408798464c74fa6456cc3815a55f9ab547031c021",
+            "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json",
+            "summarySha256": "5daebc6634243c3e83c7093f5c00500043b89c4f946ed59e9fddefc52ff4eb3a"
           }
         },
         "Equi.": {
@@ -667,7 +749,9 @@
           "source": {
             "runId": "isovla-1_27_0219e2a1b861",
             "perEpisodeFile": "per_task_eval/27_ball_box_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json"
+            "perEpisodeSha256": "0e4c9495d475b5d0461961eeb4bbf37d3c1ea3563315d2c1dff03d0e7a49f8d7",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json",
+            "summarySha256": "3d0170c8936f22363f45f52e43a7fb06d6c501fedd0242110d9ec15b125eaa69"
           }
         },
         "Inv.": {
@@ -678,7 +762,9 @@
           "source": {
             "runId": "isovla-1_27_0219e2a1b861",
             "perEpisodeFile": "per_task_eval/27_ball_box_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json"
+            "perEpisodeSha256": "f865f20a6f8f438f221e5682c86117c518b8c5e10393534a9bf2af808585ab42",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json",
+            "summarySha256": "3738437ff2c395d0957eb1220135bd4c2526f64ec5d1795a1b75b3545a47029a"
           }
         },
         "Full": {
@@ -689,7 +775,9 @@
           "source": {
             "runId": "isovla-1_27_0219e2a1b861",
             "perEpisodeFile": "per_task_eval/27_ball_box_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json"
+            "perEpisodeSha256": "395089bb46f44acd0b03b95dfb4d211e9a9a9be50932f915ee9c35037a3ac4dc",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json",
+            "summarySha256": "5d3613258ff0f9cefd9e5b9d54be28def8c2a08ae87cd724aca04125fcaf8676"
           }
         }
       },
@@ -715,7 +803,9 @@
           "source": {
             "runId": "isovla-1_32_9c6842d6b36f",
             "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json"
+            "perEpisodeSha256": "30982397ba63dc30d60335a1b96ac7a0f0d552826fa8f62b70f8cf70b96ac92f",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json",
+            "summarySha256": "88f1db5f499bf902ada00254f3e19793ee7f647c3ea5cd512ba83a8831f32ba7"
           }
         },
         "Equi.": {
@@ -726,7 +816,9 @@
           "source": {
             "runId": "isovla-1_32_9c6842d6b36f",
             "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json"
+            "perEpisodeSha256": "208975359d367c4870c633848790662dec1a9a2f03391e71c704418004908c48",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json",
+            "summarySha256": "46184fd9894d2c18a13282307d7ca89383ae7e816d73ae66ee5de23d3dca695d"
           }
         },
         "Inv.": {
@@ -737,7 +829,9 @@
           "source": {
             "runId": "isovla-1_32_9c6842d6b36f",
             "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json"
+            "perEpisodeSha256": "73132bd3dac00a847fa6a4e6ace40780b65918cc1b3436ec0c3624057a7187a0",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json",
+            "summarySha256": "5134ed3ed78c72bec1fdacae8de6b4f96889b58da386d9048e66d0f3017fad65"
           }
         },
         "Full": {
@@ -748,7 +842,9 @@
           "source": {
             "runId": "isovla-1_32_9c6842d6b36f",
             "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json"
+            "perEpisodeSha256": "3d52f99068b54361f67d7924c5463fbfa328c4927d634ef65dcf0709d7d70106",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json",
+            "summarySha256": "3bc36d6914f0f2f7100dac7650c78bf8c6414893b9958670d1bb9861880cd0c7"
           }
         }
       },
@@ -774,7 +870,9 @@
           "source": {
             "runId": "isovla-1_34_a3d5daf7b502",
             "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json"
+            "perEpisodeSha256": "518670569bae64cac6ec083796aa31bc77860d63ef71f1ab5fc959db305ba252",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json",
+            "summarySha256": "4c1ba6e4551fb81127055b9874ee46a88b6ea24d785f8275fcbc630fd07a8851"
           }
         },
         "Equi.": {
@@ -785,7 +883,9 @@
           "source": {
             "runId": "isovla-1_34_a3d5daf7b502",
             "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json"
+            "perEpisodeSha256": "bb943f86bfcb6e3b5a2df81c573bb64030a3b838202e25e125e4978bf363857d",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json",
+            "summarySha256": "5fbc8297a4bdbe4197c9a4eb95d19a7e04a69c21c366a73f4e11f7c1593f9840"
           }
         },
         "Inv.": {
@@ -796,7 +896,9 @@
           "source": {
             "runId": "isovla-1_34_a3d5daf7b502",
             "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json"
+            "perEpisodeSha256": "d3f74faf5d9da5d947437bff7d3c46fdfb485b02cea799bb616826544cd45b5d",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json",
+            "summarySha256": "aa7f4739894d838496a03d584f63950186cc6d76b98c396836a426263959570c"
           }
         },
         "Full": {
@@ -807,7 +909,9 @@
           "source": {
             "runId": "isovla-1_34_a3d5daf7b502",
             "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json"
+            "perEpisodeSha256": "db599e3e73fad746070411779277a190ebdfe1d5c88ce9745fb09abe1f6c13a6",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json",
+            "summarySha256": "8320f74d06ab86879a50bec9ad18d3c7f4e8f08a86812a1eee0ef6a03bba94e9"
           }
         }
       },
@@ -833,7 +937,9 @@
           "source": {
             "runId": "isovla-1_42_a1fcd7f6c62a",
             "perEpisodeFile": "per_task_eval/42_trash_disposal/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json"
+            "perEpisodeSha256": "078849c399e5051cae8e462ca9ed14d78506c74c91daf4350f4a337a414b22a4",
+            "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json",
+            "summarySha256": "3c49cdf178972354df5865dff732c36341b4dad2d262855f8a4703c6a133b87f"
           }
         },
         "Equi.": {
@@ -844,7 +950,9 @@
           "source": {
             "runId": "isovla-1_42_a1fcd7f6c62a",
             "perEpisodeFile": "per_task_eval/42_trash_disposal/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json"
+            "perEpisodeSha256": "344eb211d8c63d55cad46b1958817669fedfd228d6d8c180cbf08cf18249a678",
+            "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json",
+            "summarySha256": "cbc8dce410e0cdb64b457b9fe28502b86346795606811f062ba4c668c87a9827"
           }
         },
         "Inv.": {
@@ -855,7 +963,9 @@
           "source": {
             "runId": "isovla-1_42_a1fcd7f6c62a",
             "perEpisodeFile": "per_task_eval/42_trash_disposal/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json"
+            "perEpisodeSha256": "d65fc0e54c04814427da00fb8c703077b9f1c119b6c410b2b90e0e3996916e61",
+            "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json",
+            "summarySha256": "8d2297fe8737bcd3b92d48bf35aa7b06c65560cb211b5908dcb37776dd234f75"
           }
         },
         "Full": {
@@ -866,7 +976,9 @@
           "source": {
             "runId": "isovla-1_42_a1fcd7f6c62a",
             "perEpisodeFile": "per_task_eval/42_trash_disposal/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json"
+            "perEpisodeSha256": "f64a37e72e5adb6a31af595ba91259d776929721ea043796f96b4fbdc6c24c9c",
+            "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json",
+            "summarySha256": "51b4d9ca1a424889703579ddca0be4e6428cf087ed20a1f8e2018d85b29e48dd"
           }
         }
       },
@@ -892,7 +1004,9 @@
           "source": {
             "runId": "isovla-1_43_61bded0faec2",
             "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json"
+            "perEpisodeSha256": "98cad55c991407599ce1a30365545b1b8ca4290332f4afe007e984fce5ddf827",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json",
+            "summarySha256": "feed116e3a49f4bd7052b59f6926b69309d05247e957629486623a60b98ae552"
           }
         },
         "Equi.": {
@@ -903,7 +1017,9 @@
           "source": {
             "runId": "isovla-1_43_61bded0faec2",
             "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json"
+            "perEpisodeSha256": "d03d2eaa5d4ebce651686ac8ddd0f7afa3c17920cdf4713a47fdb9022973ed17",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json",
+            "summarySha256": "c2ebcfb6b3ce8c9d96d953d18186467c8e0640ff9439141f378756796610d3b8"
           }
         },
         "Inv.": {
@@ -914,7 +1030,9 @@
           "source": {
             "runId": "isovla-1_43_61bded0faec2",
             "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json"
+            "perEpisodeSha256": "aace566705d0ca8d8e4c252bf80b019043e0e83133f711fb5ffa8c3d1c0621f3",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json",
+            "summarySha256": "d911813e330b98ac0d26ece2a2682affde111fff003761a934f1c317405d7b3e"
           }
         },
         "Full": {
@@ -925,7 +1043,9 @@
           "source": {
             "runId": "isovla-1_43_61bded0faec2",
             "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json"
+            "perEpisodeSha256": "cee4940bba2589ef9b344214874f6e592d625e790395296e0c4f8e959238b27c",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json",
+            "summarySha256": "9feb8dbf8882d1d2216c87c14f714cbe94b7ebc4aecb8aae447d9d8698431424"
           }
         }
       },
@@ -951,7 +1071,9 @@
           "source": {
             "runId": "isovla-1_44_e772518958cd",
             "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json"
+            "perEpisodeSha256": "94650e3de108df064effa20e029c863176c26756747ef730d986f37a0e49ae10",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json",
+            "summarySha256": "a3cc351a8c0b39abbca1f8d6fc96ba245dfc57e3284cf4e390da9c3ed3d4a4eb"
           }
         },
         "Equi.": {
@@ -962,7 +1084,9 @@
           "source": {
             "runId": "isovla-1_44_e772518958cd",
             "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json"
+            "perEpisodeSha256": "cf01cb78c4707297280fd43cf6c49a00beba535ad798969bb6c817d11e831cd5",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json",
+            "summarySha256": "4d83537f67c615420f9764027395b0b74bf6e20e32c4babce72e5605d3bdfc76"
           }
         },
         "Inv.": {
@@ -973,7 +1097,9 @@
           "source": {
             "runId": "isovla-1_44_e772518958cd",
             "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json"
+            "perEpisodeSha256": "4774027f8e061f8a745646101485c3c6261a32c3243495c6bdace840419ea54a",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json",
+            "summarySha256": "459ee48b59dfc50e647a10f3dbe436601145475b1c099fec82f3ae35b37a47d8"
           }
         },
         "Full": {
@@ -984,7 +1110,9 @@
           "source": {
             "runId": "isovla-1_44_e772518958cd",
             "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json"
+            "perEpisodeSha256": "b4aff39709715f4c1b8fbe3bbdd27b56e1c2764f26494d517db4163b66020871",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json",
+            "summarySha256": "167612455077b2b940e9f3eb70a40fd250baaff209d73cf2eec15f56194923bf"
           }
         }
       },
@@ -1010,7 +1138,9 @@
           "source": {
             "runId": "isovla-1_51_8d964db0f584",
             "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json"
+            "perEpisodeSha256": "ae3d98458e9bbfe879c110242a0700ca3691a32d508bc1e75391b93cf27b5906",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json",
+            "summarySha256": "8732527e5af34bd9b1aed50a5d20586f738a5b9d8a741a057d04ea17d6123eda"
           }
         },
         "Equi.": {
@@ -1021,7 +1151,9 @@
           "source": {
             "runId": "isovla-1_51_8d964db0f584",
             "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json"
+            "perEpisodeSha256": "d271ba835b5d6728c9878402b2b2349255b4c687f82cd49129c4ca47f17da56b",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json",
+            "summarySha256": "4d7c519e0567cf5b616a49dc9f09f65063efebba034216595432ba4acf0b2e7f"
           }
         },
         "Inv.": {
@@ -1032,7 +1164,9 @@
           "source": {
             "runId": "isovla-1_51_8d964db0f584",
             "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json"
+            "perEpisodeSha256": "4c5fdd3fd7ceed717e370f54fc2373be469e8320fc367351951e2727e0c9831e",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json",
+            "summarySha256": "1668497738d1d2ef9aa7309c73342e1045becb7e67ed64ffcc0e64c191a796fd"
           }
         },
         "Full": {
@@ -1043,7 +1177,9 @@
           "source": {
             "runId": "isovla-1_51_8d964db0f584",
             "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json"
+            "perEpisodeSha256": "5e9ca0eace09376d1c513783ba2f9422e44bffff80f2cd29eec84a6ecb8f7bcd",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json",
+            "summarySha256": "7f498948e4e1bf43b907710b0c1fb1aaf0c678640fb93c84e6e5dcf333dde628"
           }
         }
       },
@@ -1069,7 +1205,9 @@
           "source": {
             "runId": "isovla-1_60_9e44f510fcaf",
             "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json"
+            "perEpisodeSha256": "035e7c43d3cef3abca4dd148c71b97968d3bcb29fa46e5d17d1f74a40263bd84",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json",
+            "summarySha256": "6e730da389945c7e22da82aea686a71fbf0bdbff8568695de17433a4ae5a87f3"
           }
         },
         "Equi.": {
@@ -1080,7 +1218,9 @@
           "source": {
             "runId": "isovla-1_60_9e44f510fcaf",
             "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json"
+            "perEpisodeSha256": "224734bbc94d051cfa4e028096cd4b6c0c9feb807b8e5fe59f944e7f86ea4f95",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json",
+            "summarySha256": "ba3a88831ca50ef2b5a090510cdcb2eedf258577bba2323e1e4a94a26cd88b70"
           }
         },
         "Inv.": {
@@ -1091,7 +1231,9 @@
           "source": {
             "runId": "isovla-1_60_9e44f510fcaf",
             "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json"
+            "perEpisodeSha256": "cc65d8e8df9d775573216acbdbde9a92473e3d80b9cdb43e525e0b5d4c428acf",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json",
+            "summarySha256": "b5ee61e521740a380da21923a8a4abc990da1d400189b53298cf6b9a001c6f00"
           }
         },
         "Full": {
@@ -1102,7 +1244,9 @@
           "source": {
             "runId": "isovla-1_60_9e44f510fcaf",
             "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json"
+            "perEpisodeSha256": "e645c4fe044e6a394460200b4d078f9a54bf6281562b2806adcc4f5bc19405f0",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json",
+            "summarySha256": "b9e42844f2d9e35e7857d87b19d0dd64ad48dc1e1636171bb70492bfd15e5d6a"
           }
         }
       },
@@ -1128,7 +1272,9 @@
           "source": {
             "runId": "isovla-1_61_4d83a342c05a",
             "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json"
+            "perEpisodeSha256": "1b831ee25c1dae9f5963432c4d2dd13b0f808380778fce5fcca43dbc07aaec66",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json",
+            "summarySha256": "db655577d96a234dac9d6cf9fa84897d6702ee28a6bbbd75b786c71ca0ba85ba"
           }
         },
         "Equi.": {
@@ -1139,7 +1285,9 @@
           "source": {
             "runId": "isovla-1_61_4d83a342c05a",
             "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json"
+            "perEpisodeSha256": "0c672313870f41e654b8d309087aa451bde1bf5c6818abdcde8a69544be4e653",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json",
+            "summarySha256": "dd9af6b7b5509eb29f630f4f3e86456620fa05deba99ccb634c62a3c1eb9f80f"
           }
         },
         "Inv.": {
@@ -1150,7 +1298,9 @@
           "source": {
             "runId": "isovla-1_61_4d83a342c05a",
             "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json"
+            "perEpisodeSha256": "dcd1a2cfdf4eaacd997b502e5239c744f10c75a322218492cebe009ca715a24f",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json",
+            "summarySha256": "98c9edd5917d7eccd08fa45e961ea19fabb5e472b3fc0827e1b0caefb87ebb3c"
           }
         },
         "Full": {
@@ -1161,7 +1311,9 @@
           "source": {
             "runId": "isovla-1_61_4d83a342c05a",
             "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json"
+            "perEpisodeSha256": "95ef22e06518bfd33b9949f4293a6f863dc239b706b95deb3156cf7069361d76",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json",
+            "summarySha256": "b3412abb621bd81fc453a3e1c165e4255f36a60f62ae4215c0a510a445134f3e"
           }
         }
       },
@@ -1187,7 +1339,9 @@
           "source": {
             "runId": "isovla-1_62_50e881a53842",
             "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json"
+            "perEpisodeSha256": "f7f416f4d7a62cef623564345b4b8f0ed35c30aa0ed7732e8604348d027f37bf",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json",
+            "summarySha256": "0db60788c696b5559537e35588ba90311e502b81a1a79e846fed02b029890039"
           }
         },
         "Equi.": {
@@ -1198,7 +1352,9 @@
           "source": {
             "runId": "isovla-1_62_50e881a53842",
             "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json"
+            "perEpisodeSha256": "257cde96c47fd83c2ffea5c3dcc17f1d52a0ba47fe904507ccbf189417c474c2",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json",
+            "summarySha256": "d5bc8662f8668d4dc9f56f0bf579bc20f348dba9e074ced497ff306a0eeb1c0b"
           }
         },
         "Inv.": {
@@ -1209,7 +1365,9 @@
           "source": {
             "runId": "isovla-1_62_50e881a53842",
             "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json"
+            "perEpisodeSha256": "4bbef276f881c3b335e5155235761d70927b64ec28d08156499b663f95b753e1",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json",
+            "summarySha256": "f19eb819cea48515dea0a51041cd9a56f214d8fb1692ce19ccee5a6bc4436567"
           }
         },
         "Full": {
@@ -1220,7 +1378,9 @@
           "source": {
             "runId": "isovla-1_62_50e881a53842",
             "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json"
+            "perEpisodeSha256": "638836d9441edd33a46372e560af29a5f58165b08dd2e2d7f768f9e5dfbda318",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json",
+            "summarySha256": "16adacae0e70a8db9d365cc147c21cb7d79d32826c06b0553918a3502353b49a"
           }
         }
       },
@@ -1246,7 +1406,9 @@
           "source": {
             "runId": "isovla-1_64_e72183ffb2b0",
             "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json"
+            "perEpisodeSha256": "64ba847d77494c0ee2c3500bab957376da3882027b3e1f31a859d9c14a9e37c4",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json",
+            "summarySha256": "03a5d05d33e7a835be522fa2ff1e3c8e723fce5a5e6f42a23425cf5379a43e6f"
           }
         },
         "Equi.": {
@@ -1257,7 +1419,9 @@
           "source": {
             "runId": "isovla-1_64_e72183ffb2b0",
             "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json"
+            "perEpisodeSha256": "443ad0d5c06679b7ed36ee13a970548af5f9584eb5ceaad66a8e5ff5786b0204",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json",
+            "summarySha256": "7ee36b3c78af47d9f1bf890b4b9ab169d3e538df6571c92fe7f21b576230fade"
           }
         },
         "Inv.": {
@@ -1268,7 +1432,9 @@
           "source": {
             "runId": "isovla-1_64_e72183ffb2b0",
             "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json"
+            "perEpisodeSha256": "7074b57c900609a953a06bf35f38e1a43cb3842e5c227668c17ab54a459aad9b",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json",
+            "summarySha256": "55abb1828fd255101d0da471c78cd9e11eeb1b6eaaa7467071dfb494df956753"
           }
         },
         "Full": {
@@ -1279,7 +1445,9 @@
           "source": {
             "runId": "isovla-1_64_e72183ffb2b0",
             "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json"
+            "perEpisodeSha256": "d0aad95bac0dbc66b607599ca920a08507fb9bd3e6e92b8c1d35e2ee40de49af",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json",
+            "summarySha256": "5217ed755392ae5b2db9b3202e0c6fb4db02205d5f4a0eb04b7993e75c442d97"
           }
         }
       },
@@ -1305,7 +1473,9 @@
           "source": {
             "runId": "isovla-1_67_e61175ca9382",
             "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json"
+            "perEpisodeSha256": "e68320c565524112852d0ac90a852ce80d8e05079a640f3f5ae7d0f4637ccdc2",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json",
+            "summarySha256": "0b5839c9ab837a4ad2728ec074951c82dd742e3040d7e7860d06b2083a59fa39"
           }
         },
         "Equi.": {
@@ -1316,7 +1486,9 @@
           "source": {
             "runId": "isovla-1_67_e61175ca9382",
             "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json"
+            "perEpisodeSha256": "f4f51de4e17eb5f4b6f6c251218621b63d5db1004875a5bebafdd38e0070021f",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json",
+            "summarySha256": "b333cff6be16af79c9dc01bd011bbbeb9cbb4bca56f112834d7c4737c676a932"
           }
         },
         "Inv.": {
@@ -1327,7 +1499,9 @@
           "source": {
             "runId": "isovla-1_67_e61175ca9382",
             "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json"
+            "perEpisodeSha256": "4f62fa76d6ad163382a8b8114227deca012b04e671eea52553380d3d84b686d7",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json",
+            "summarySha256": "56d6849d82ede90fb5de5764129aa7ece26d4c577301c0151d20a9012007877e"
           }
         },
         "Full": {
@@ -1338,7 +1512,9 @@
           "source": {
             "runId": "isovla-1_67_e61175ca9382",
             "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json"
+            "perEpisodeSha256": "3c9232a66358dde323a19bd1eb4bdaad978a13b08b9a178573891d697ce43268",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json",
+            "summarySha256": "34167af74f65702154adf66d226b4068ef3ea4125febdb2402b3aa56767e2150"
           }
         }
       },
@@ -1364,7 +1540,9 @@
           "source": {
             "runId": "isovla-1_73_0622ff4d6ac7",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json"
+            "perEpisodeSha256": "88b737ba90935e5f8a291c53b4cb16df84ade80a645435a8765ed490ca4b0347",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json",
+            "summarySha256": "c5ef8c282d3b1482acbc3b0ba4e4da22c0073ca86fb944ba5bdf98fdf2f39620"
           }
         },
         "Equi.": {
@@ -1375,7 +1553,9 @@
           "source": {
             "runId": "isovla-1_73_0622ff4d6ac7",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json"
+            "perEpisodeSha256": "707cb5decdcda67f24cdf95b1641040f2e943b53eb3cbe61231b63ea6be8d3d9",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json",
+            "summarySha256": "432a12dbc72c156dda046dcea2ce0635a855ba412a0e73f23b06e6db1914335d"
           }
         },
         "Inv.": {
@@ -1386,7 +1566,9 @@
           "source": {
             "runId": "isovla-1_73_0622ff4d6ac7",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json"
+            "perEpisodeSha256": "a6f87c9b386d8dae153f2e927ae9f53b55199364586e352fec0c924f195c9727",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json",
+            "summarySha256": "fc74550d31b71aac309537db3a68b55ad19548e7704ae556442025847db03adb"
           }
         },
         "Full": {
@@ -1397,7 +1579,9 @@
           "source": {
             "runId": "isovla-1_73_0622ff4d6ac7",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json"
+            "perEpisodeSha256": "ec6186ed2db7f3f0ca6c07bab6d5a9de4dc41147b0ef126824ca0bccc9544509",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json",
+            "summarySha256": "b81aa88331d19e709b6b399012577e159ced27f6b3d79358572fc32ff2669ecf"
           }
         }
       },
@@ -1423,7 +1607,9 @@
           "source": {
             "runId": "isovla-1_76_96aaf4e2b8e3",
             "perEpisodeFile": "per_task_eval/76_soup_serving/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/76_soup_serving/None/summary.json"
+            "perEpisodeSha256": "e0b6b946ab4fb04bd949938bee49c545aaef954ff048476e29a84a8026cc4dd1",
+            "summaryFile": "per_task_eval/76_soup_serving/None/summary.json",
+            "summarySha256": "d4492a9bd3d2f00e1a3a034faf899cce4ca0869583c30a6bcf7c493042b58d56"
           }
         },
         "Equi.": {
@@ -1434,7 +1620,9 @@
           "source": {
             "runId": "isovla-1_76_96aaf4e2b8e3",
             "perEpisodeFile": "per_task_eval/76_soup_serving/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json"
+            "perEpisodeSha256": "19f4776b0b51c52bb1b310d704be0b427a01281288c7ddde85340d7ff5716ae0",
+            "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json",
+            "summarySha256": "bc5c9b8171fc99cb5af65ef2bde0f2fe3de7aa2a8c4d91388fa9fdec9fc6067e"
           }
         },
         "Inv.": {
@@ -1445,7 +1633,9 @@
           "source": {
             "runId": "isovla-1_76_96aaf4e2b8e3",
             "perEpisodeFile": "per_task_eval/76_soup_serving/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json"
+            "perEpisodeSha256": "4971dff2474ea8bb078e8af1378bbcb8825e3374ca947d9f0c4ffdd29ed46a7a",
+            "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json",
+            "summarySha256": "788ae6e7da74d69a4ed0b20ce8c8f6fd35e083397fec87d172d84a9dec91eee2"
           }
         },
         "Full": {
@@ -1456,7 +1646,9 @@
           "source": {
             "runId": "isovla-1_76_96aaf4e2b8e3",
             "perEpisodeFile": "per_task_eval/76_soup_serving/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json"
+            "perEpisodeSha256": "6b08f0782468adf09d5581f63796f96b5577a7b345f5fbe198759c2983071ed6",
+            "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json",
+            "summarySha256": "d316255b7f3a064f43155e0c5d497022ff63e167b25b5fcb7f6ba4af9e7c5fd7"
           }
         }
       },
@@ -1482,7 +1674,9 @@
           "source": {
             "runId": "isovla-1_79_db7b320d1365",
             "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json"
+            "perEpisodeSha256": "ac91f6de0586807a50047141968a2919255c84e98164fbfde69fd69cafa27aca",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json",
+            "summarySha256": "71836c2f5cff4f1eea18e579e7f91d1844796ccd811723f358f81be1587a50dd"
           }
         },
         "Equi.": {
@@ -1493,7 +1687,9 @@
           "source": {
             "runId": "isovla-1_79_db7b320d1365",
             "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json"
+            "perEpisodeSha256": "d8fd6c4219f735a56320f5ef7946f16085235e237160da49e1dc4bc6ced4321a",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json",
+            "summarySha256": "faaf9380cbac0ce7220d2d24400a87ed9442b45ec7312792b07a14b89a8d266c"
           }
         },
         "Inv.": {
@@ -1504,7 +1700,9 @@
           "source": {
             "runId": "isovla-1_79_db7b320d1365",
             "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json"
+            "perEpisodeSha256": "bc5a740f517533a9ce478f57d4a6ab575c6758c0d6711db7af338a42f87507f4",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json",
+            "summarySha256": "e862b6141e66a5a5351da14724b6f7bae844041e428191b81facae634839a07c"
           }
         },
         "Full": {
@@ -1515,7 +1713,9 @@
           "source": {
             "runId": "isovla-1_79_db7b320d1365",
             "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json"
+            "perEpisodeSha256": "ae9b6ffe1e110a34b781094fcdc695701907908e1ccc22947d7ca9a0527fd9df",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json",
+            "summarySha256": "8fc956fc15aaf543d2631b02133d65af553bfbacdab4e84a7c03578ff520dc92"
           }
         }
       },
@@ -1541,7 +1741,9 @@
           "source": {
             "runId": "isovla-1_80_c7f68dc7e64e",
             "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/None/per_episode.jsonl",
-            "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json"
+            "perEpisodeSha256": "349b3581fc00a91a35d575a655997d3b8bc1642d20c0979431b20644bf36249f",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json",
+            "summarySha256": "bb5cf8524f1a2544bc3e03680428d1cf7c08aa43dc09ed56086ab380a63130c9"
           }
         },
         "Equi.": {
@@ -1552,7 +1754,9 @@
           "source": {
             "runId": "isovla-1_80_c7f68dc7e64e",
             "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Equi/per_episode.jsonl",
-            "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json"
+            "perEpisodeSha256": "6ec1742a95405cb11caa47c4ff6ebd702e5c75cd7afff5871cc8838458162afc",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json",
+            "summarySha256": "6d96bbc97923b5a185082889c24cbc6f8e78e1093e9871bd47d7fdaf067fad4f"
           }
         },
         "Inv.": {
@@ -1563,7 +1767,9 @@
           "source": {
             "runId": "isovla-1_80_c7f68dc7e64e",
             "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Inv/per_episode.jsonl",
-            "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json"
+            "perEpisodeSha256": "eb901eb784faca298bb2b89c55e74e3cd1ddd6fc3064d5ae6d1e9c21658099a9",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json",
+            "summarySha256": "991692823faa5f24fd8aa87993f76e76a1ae54572120f76f6291b939fc2f6c51"
           }
         },
         "Full": {
@@ -1574,7 +1780,9 @@
           "source": {
             "runId": "isovla-1_80_c7f68dc7e64e",
             "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Full/per_episode.jsonl",
-            "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json"
+            "perEpisodeSha256": "b13be568bb04e63b06bb990a09db342b95160e6fa722dbb5555e75b667f05ed0",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json",
+            "summarySha256": "0f58741459090626257ee4f3b0d06bf4874d0509a64084e850502e291cc7d116"
           }
         }
       },
@@ -2183,7 +2391,7 @@
       "controlHz": 20,
       "executionStepBudget": "per task max_episode_steps as recorded in each per_episode row",
       "expertReference": "expert_time_step as recorded in each per_episode row",
-      "protocolChanges": "Evaluated with the unmodified Bench2Dex GR00T N1.7 policy server and native scene runner (commit 05d3657) on official seeds, 60 Hz physics / 20 Hz control, and reach_and_stop execution budgets. Per-task checkpoints were selected on held-out development seeds disjoint from the official evaluation seeds; all four channels of a task use the identical checkpoint. Each simulator process runs 5 consecutive episodes (50 = 10 processes, rows merged in episode order, summary.json regenerated with benchmark.results.write_summary_files)."
+      "protocolChanges": "Evaluated on Bench2Dex commit 05d3657eb5075f288433b8f6aec2751ac620dc6c via run_policy.py --policy-type REMOTE --active-dof with official seeds, script/eval_budget.sh budgets, warmup_steps = 60, and reach_and_stop (60 Hz physics / 20 Hz control). Inference uses script/policy_model_server.py (load_policy_session -> policy/<adapter>/deploy_policy.py, execute_steps = 16): 24 tasks load released-layout checkpoints via policy_ckpt/_n17_runtime/loader.py (NVIDIA/Isaac-GR00T commit 23ace64f17aa5015259b8609d371eb61a357c776), and Tasks 26 and 32 load checkpoints via gr00t.policy.gr00t_policy.Gr00tPolicy (NVIDIA/Isaac-GR00T commit 944fe70c4fd54e3fcb80a7d7258a328f9c061176). Per-task checkpoints were selected on held-out development seeds disjoint from official evaluation seeds, with all four channels of a task using the identical checkpoint. Each simulator process runs 5 consecutive episodes (50 = 10 processes; rows merged in episode order; summary.json written with benchmark.results.write_summary_files)."
     },
     "coverage": {
       "evaluatedTaskCount": 26,
@@ -2217,6 +2425,117 @@
       "policyPath": "isovla-1",
       "revision": null,
       "status": "not-archived"
+    },
+    "selectedCheckpoints": {
+      "03": {
+        "checkpointSha256": "f7325e5f19939aff9db8f0c7f283b80778317367e51b32ff537f855ca84289c2",
+        "embodiment": "multi_xarm7_with_ability"
+      },
+      "06": {
+        "checkpointSha256": "f5ca0709c1d23936d78599bfb03a21eed4e01dbcbf550e3b0b6e302fe744df29",
+        "embodiment": "multi_ur5_rh56dfx_with_flange"
+      },
+      "07": {
+        "checkpointSha256": "34dc1245bd1ada5d6f44f6a957a25f7214c8ad429abecf4de82e39d69b15f55e",
+        "embodiment": "multi_ur5_rh5dg2_with_flange"
+      },
+      "08": {
+        "checkpointSha256": "9b40f463e14b936cfbe04f32a3b39eb7c306a45a7686e416e2e98192c64d8d0c",
+        "embodiment": "multi_ur5_schunk_hand_with_flange"
+      },
+      "09": {
+        "checkpointSha256": "42bb34a1588965c1b7f0c2baf3060805a68986c077c4f3292fc8bc3f68f24e78",
+        "embodiment": "multi_xarm7_with_leap"
+      },
+      "12": {
+        "checkpointSha256": "dafaf601c07c16f6f3516731e289e526f54f3a6e2ecb4792a7c1477621d61940",
+        "embodiment": "multi_ur5_rh56dfx_with_flange"
+      },
+      "21": {
+        "checkpointSha256": "e5812884e1ae5c21b363fb4f44c2f57e5dba65fe6e0cdaa764cd3a95dc0527bf",
+        "embodiment": "multi_ur5_wuji_with_flange"
+      },
+      "22": {
+        "checkpointSha256": "9cfdba8325aa315a99d457734edeb57b5dbef5813ce9f0a703102540a8406d52",
+        "embodiment": "multi_panda_with_orca"
+      },
+      "24": {
+        "checkpointSha256": "5d9b23bc5a4e056ffb296c6629832c7eb125a6dfa07bc4c668a2572ff94e364f",
+        "embodiment": "multi_rm_65_with_revo2"
+      },
+      "26": {
+        "checkpointSha256": "5cfbcc05ae2aab68f8cd49394e33d83e6ad9d3b9303b3679a6b96b85d341847b",
+        "embodiment": "multi_iiwa7_with_sharpa"
+      },
+      "27": {
+        "checkpointSha256": "0219e2a1b8617e2a9613a6d60ded240a7b876fecacdcd40dcf7a664b425955a3",
+        "embodiment": "multi_ur5_wuji_with_flange"
+      },
+      "32": {
+        "checkpointSha256": "9c6842d6b36f4736b480778f320008e748cb005d56a9bfdf2da6cba4eef51768",
+        "embodiment": "multi_iiwa7_with_sharpa"
+      },
+      "34": {
+        "checkpointSha256": "a3d5daf7b50275fea1ec832785fcce58f2772da6b358793df5a5729d26c02e37",
+        "embodiment": "multi_ur5_rh5dg2_with_flange"
+      },
+      "42": {
+        "checkpointSha256": "a1fcd7f6c62ab7358090da456ae04f932ba2d7194b04f22e7ca9cb77fb9b6432",
+        "embodiment": "multi_ur5_rh56dfx_with_flange"
+      },
+      "43": {
+        "checkpointSha256": "61bded0faec2068fb86534627dc58b46e6e339f94b6478256d3635e8afcfe97b",
+        "embodiment": "multi_ur5_shadow_hand_with_flange"
+      },
+      "44": {
+        "checkpointSha256": "e772518958cdb6d14db9c63d6115c29d6961dbc06ed59481e78d584ea5a10547",
+        "embodiment": "multi_ur5_schunk_hand_with_flange"
+      },
+      "51": {
+        "checkpointSha256": "8d964db0f5847ecff8ef098b7acd7858141cc10f03d0e25f690542d7d0b39764",
+        "embodiment": "multi_xarm7_with_leap"
+      },
+      "60": {
+        "checkpointSha256": "9e44f510fcaf44d53e55de43619cf8484c568637dde5dadbf97970487e89d37c",
+        "embodiment": "multi_ur5_rh5dg2_with_flange"
+      },
+      "61": {
+        "checkpointSha256": "4d83a342c05a8049e9e091b2d32ff706e4d0dd97c5a651da7ad4df2ce35ce63a",
+        "embodiment": "multi_panda_with_orca"
+      },
+      "62": {
+        "checkpointSha256": "50e881a538424c9d8ca69f5c4387f1c4822cdd39c108c2855b98e2aefe47ac03",
+        "embodiment": "multi_xarm7_with_leap"
+      },
+      "64": {
+        "checkpointSha256": "e72183ffb2b0f83e749328172d20dc78129de1307dace94bed098fbb04f25a3d",
+        "embodiment": "multi_panda_with_allegro"
+      },
+      "67": {
+        "checkpointSha256": "e61175ca9382bb35da5fa4a2e26619dafa45d0867b56d0f7f1d94a43221c467e",
+        "embodiment": "multi_rm_65_with_revo2"
+      },
+      "73": {
+        "checkpointSha256": "0622ff4d6ac79638129280bac397fe1278011d3d5d9b7c294d7dc42879985ee7",
+        "embodiment": "multi_iiwa7_with_sharpa"
+      },
+      "76": {
+        "checkpointSha256": "96aaf4e2b8e32f71e26b5dd845cd5140adf82becadb4d4726fc6898ca8aeff8a",
+        "embodiment": "multi_ur5_shadow_hand_with_flange"
+      },
+      "79": {
+        "checkpointSha256": "db7b320d1365bc30fc5e3c85a4287481ef26ed7f820942781986f2113917d667",
+        "embodiment": "multi_xarm7_with_ability"
+      },
+      "80": {
+        "checkpointSha256": "c7f68dc7e64e7e9a03c7e9e89bfc6a915272a61188cd7f48238e56c563b30fa2",
+        "embodiment": "multi_jaka_zu7_dexhand021_with_flange"
+      }
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/15",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/16",
+      "status": "submitted"
     }
   }
 }
