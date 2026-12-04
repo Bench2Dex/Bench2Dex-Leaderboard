@@ -48,7 +48,7 @@
     }).join("");
     const rows=policies.map(p=>{
       const position=rank(p,state);
-      const type=["Visuo-tactile action model","Visuo-tactile world action model"].includes(p.type) ? "WAM" : p.type;
+      const type=["Visuo-tactile action model","Visuo-tactile world action model","World action model"].includes(p.type) ? "WAM" : p.type;
       const typeTitle=type!==p.type ? ' title="World Action Model with visuo-tactile modeling"' : "";
       const medals=["🥇","🥈","🥉"],metal=["gold","silver","bronze"],medal=position!==null && position<=3;
       const agent=R.isAgent(p);

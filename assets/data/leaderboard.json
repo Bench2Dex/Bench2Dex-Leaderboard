@@ -38401,6 +38401,1869 @@
         },
         "publishedAt": "2026-12-03"
       }
+    },
+    {
+      "model": {
+        "id": "TouchWAM-vision-only",
+        "label": "TouchWAM-vision-only",
+        "variantLabel": "",
+        "family": "TouchWAM",
+        "modelVersion": "vision-only",
+        "checkpoint": null,
+        "inputs": "Three RGB views (head + two wrists), proprioception and task instruction",
+        "protocolId": "standard",
+        "displayOrder": 10,
+        "trainingSetting": null,
+        "resultVersion": null,
+        "updatedAt": null,
+        "evaluationSetting": "26 tasks, four channels, 50 episodes per task/channel; task-specific checkpoints.",
+        "sourceLabel": "Evaluation logs",
+        "sourceUrl": null,
+        "resultDetailsUrl": null,
+        "contributor": "Phanes AI",
+        "contributorUrl": "https://github.com/PhanesAI",
+        "type": "World action model",
+        "modelUrl": "https://phanesai.github.io/TouchWAM/",
+        "logoPath": "leaderboard/TouchWAM-vision-only/logo.png",
+        "logoAlt": "Phanes AI",
+        "weightsUrl": null,
+        "codeUrl": null,
+        "usesTactile": false,
+        "usesPerTaskCheckpoints": true
+      },
+      "overall": {
+        "taskCount": 26,
+        "scope": "task-macro",
+        "status": "reported",
+        "sr": 63.86538461538461,
+        "lscr": 81.15576923076924,
+        "efficiency": 0.9488885369863626,
+        "efficiencyStatus": "reported",
+        "efficiencyTaskCount": 26,
+        "channelSr": {
+          "None": 69.0,
+          "Equi.": 57.84615384615385,
+          "Inv.": 65.84615384615384,
+          "Full": 62.76923076923077
+        },
+        "channelLscr": {
+          "None": 85.26153846153846,
+          "Equi.": 76.11410256410258,
+          "Inv.": 82.49102564102563,
+          "Full": 80.75641025641025
+        },
+        "channelTaskCounts": {
+          "None": 26,
+          "Equi.": 26,
+          "Inv.": 26,
+          "Full": 26
+        }
+      },
+      "per_task": {
+        "12": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 95.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task12_none",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/None/per_episode.jsonl",
+                "perEpisodeSha256": "6b0df2dfa887e4863ec19946a21e366b07e2448fe76c9399a3ffa2171243ed6c",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json",
+                "summarySha256": "85792b81fb12b2552ee359707cf6d1aa92c343e08dcecb082f019d97defc0d8b"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 33,
+              "lscr": 84.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task12_equi",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "0c1cb1f727bf9d33717d886ce76aaa0dfce4d722d44213e1f0208f3c7a4c1144",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json",
+                "summarySha256": "394bb98e5297931b2ad47b4911d98bc73385b9bba5b1a0d225126421dd512bae"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 41,
+              "lscr": 93.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task12_inv",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "891f0fd20cdcadbc4886af872f8ec4ba3c27990f9d799b47cb521aab866a61e4",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json",
+                "summarySha256": "2975e7553c661784eee1f25dbffd1cc63c507927611a535ee02524a245697913"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 41,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task12_full",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/per_episode.jsonl",
+                "perEpisodeSha256": "8768c6983fce72b49bc0649826c35dd4cd504987b54b1e1398f0d81899a02571",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json",
+                "summarySha256": "58f4542b9326b4e0f64575945027a8a7ff912704ad746e89090daf1f0df055b3"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 78.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 92.875,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9492909845667069,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "21": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task21_none",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "afb3b8d3cace70109fe7438e29d27a0026f2394cf19e82200666803733aff7c4",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json",
+                "summarySha256": "9808dff5b57ade74c4708ab99909ee4f3de85d51eaa0a372365b44a12d2c2f56"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task21_equi",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "3bf4477817903a3dc6a46c246482c6700a88cda04fd12c5ba812ebf9d7a5a70e",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json",
+                "summarySha256": "6ddf5b74c14fe73133b3f8c05a27ca24f4e25b6d5e71c7758076c4872bf13d23"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 96.66666666666666,
+              "source": {
+                "runId": "TouchWAM-vision-only_task21_inv",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "ce76f8559c4b2a9c96f8dd87912fedfc645e1dbef438776219b4feef3de73246",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json",
+                "summarySha256": "de097bf12107c8087c3e29ad2c9166c901af34c6354eb25b1c9b3f3982c7fbee"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 43,
+              "lscr": 96.66666666666666,
+              "source": {
+                "runId": "TouchWAM-vision-only_task21_full",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "bd65dd3b7d976222ed290fa35ef2fd53484e204278e48b0c8914acb282a7dc4d",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json",
+                "summarySha256": "a174718fd01767a5cf0bdd2ec053de4ca17fb2abe038a6bcd3022077ebd23d43"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 88.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 97.33333333333331,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9120056643201093,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "22": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 68.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task22_none",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "32aa3d775e84c7f2fc54742d668bfe43c4d27a28dd192298e9d38979d5ee86a2",
+                "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json",
+                "summarySha256": "e47582ce94fde647afdebb808e63ea3159da7e047f343cb7947822ea18326457"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 20,
+              "lscr": 59.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task22_equi",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "08146091eeddfcf08354ceddb876a468022956b2500653423ec3d85a08c8ce2e",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json",
+                "summarySha256": "00907f00c405f051d5406aa52d5ad24112df172de37d595441222c7ee0740ec3"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 51.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task22_inv",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "dd7b96209f818ae5e92fb8102317b8f7a239418cdb347eafa616ae6900c42c48",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json",
+                "summarySha256": "3a4d7e24f4922c0b93dd6a65984157e6571ac19198e2f6a3c6925cb8550adf2f"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 13,
+              "lscr": 44.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task22_full",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "ce6246001f0418802b8541d5c55c7df7900aed0e31aa6655851d135b342efa4e",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json",
+                "summarySha256": "1eab6c953004876bd171ce6a4d299a5a9d37c293224f95a4dee7204c2a2fdc72"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 38.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 56.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.8935769513195974,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "24": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 78.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task24_none",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/None/per_episode.jsonl",
+                "perEpisodeSha256": "245cf059fca709fc3120c39cdb412247496aa40d659c68f7936fd6ba1ae41605",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json",
+                "summarySha256": "4e8d214a8c5ab7ca78be6c78f02713872930c70b15d13624eef134b78f6f08d8"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 13,
+              "lscr": 56.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task24_equi",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "ff765bc54259fc634f174dd93c6d2dfafa458fdd7a2209077bd57fdf3c111dab",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json",
+                "summarySha256": "d95d163a8f596255070f67e758cba39558715e742b15ca316095cdd3e3cef5df"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 17,
+              "lscr": 69.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task24_inv",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "b83193208a9c28d3041724b87656be34acf2bfdb6577d45a3985b1b8b4586bbf",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json",
+                "summarySha256": "ee979ebd34a59385b7fb0a129c9a6ac5a0cb3f497457c1f8bce320510f99847b"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 20,
+              "lscr": 75.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task24_full",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Full/per_episode.jsonl",
+                "perEpisodeSha256": "d00b8ba429554418dd4a98db5fcaf5df0d493b79924dc71ea1ec3812aa83718d",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json",
+                "summarySha256": "f5f9abe13304f67eb2ecbd031e2548938db80d85679d17597bb98a3267663cde"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 35.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 69.875,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.985609372819005,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "26": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 33,
+              "lscr": 83.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task26_none",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/per_episode.jsonl",
+                "perEpisodeSha256": "39958e7800059e773209f4d7deac070ce86d4f6094772a6525eb0b13b3b88caa",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json",
+                "summarySha256": "ab211bc21dcb6be60b09b2df372ea9a4215c0905970eca4094a21c11e2891092"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 64.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task26_equi",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "793a34c0fd0d2691a5b38c253f267a328b1774d586549a60fcae3266b2cec5d4",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json",
+                "summarySha256": "3ba4ccb7982db70349065aedc56e3f0f0a0a49d734de5d78e4879fd63af014b3"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 71.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task26_inv",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "d7380cdb57afb27225514416d5bd9763b800689f5a8d393e8e0d1879d2b221a0",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json",
+                "summarySha256": "d45c3d2254a932e7cfaba558d8168225692c8698a4a41dfde072c1d18e1a0841"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 27,
+              "lscr": 78.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task26_full",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/per_episode.jsonl",
+                "perEpisodeSha256": "11780a6e908d2f39d99910657ea1639393fb80397d2189f242690b1a358d2820",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json",
+                "summarySha256": "0473265b3ee9640d6bf8fa044b3279af4c84be439e4f4d749b405e94947d6134"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 51.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 74.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.947118937522434,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "27": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 67.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task27_none",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "6ea1905e989fba0e9a3fde6a76ed6fa8d8b9ec9547c388ecd9abb78fca6e39d9",
+                "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json",
+                "summarySha256": "58a4e6b3d491f853625654190a113b1ea3d30a192d2277fbf334260579d6aec2"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 14,
+              "lscr": 47.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task27_equi",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "d77ca6d3c932c2468ec00b7602a44cc9b277a11bb0ca1d5a93cac0c13f2505ef",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json",
+                "summarySha256": "5b215c39ec2f55ff04623c0d1368c9012bb0cd5a6dd6ce6fa7528c47b367b5f9"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 32,
+              "lscr": 81.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task27_inv",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "95c38a9c1b5b586653a4f385487a76cc21627a7d3fdff453eea50952927df772",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json",
+                "summarySha256": "69d4be7ead5b0666939a8a285ed33ec900254ad1395a1034f0276b2a5e124ded"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 65.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task27_full",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "d670694976608bf7d0c7d9c3d788335faca2afb6cfe7cd242e3b138be4ef38fa",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json",
+                "summarySha256": "30ab6f23a578acaf50e17b14e377888f5e4eacf83a2fd485a053d3a2e65b75b3"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 47.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 65.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9067175701091992,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "32": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 51.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task32_none",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/None/per_episode.jsonl",
+                "perEpisodeSha256": "324c11934bf54a4cc3d79dab76953bc1b454c79b118a04523c432577866bd41d",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json",
+                "summarySha256": "6182ec4e89547c97ee6b46a4395b437e8dd426e33eb66c341ca937b82248c787"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 10,
+              "lscr": 36.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task32_equi",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "50dd6e6cbb2d3ef4d42e924ad6567f22758d8b292be83717bebc3f3ef87f7f72",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json",
+                "summarySha256": "abf5ec0ecde1809e236b11728d07441e0800f60edc0248ee6de6fa4280967c5f"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 11,
+              "lscr": 42.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task32_inv",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "b0f845f7dde7b3a6e2226762e00f4a6456d3ea74ea6a80cbf9ab763fc89c311b",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json",
+                "summarySha256": "5a3390bc422f9c47f2ed455edbeb222f569fc0991decf0b20fc505c2427ce0b8"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 10,
+              "lscr": 43.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task32_full",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/per_episode.jsonl",
+                "perEpisodeSha256": "7d19cd28f1fbc43a810689c2df05bf71a4e99f6334083e9d3d29b3e2bcdd32d3",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json",
+                "summarySha256": "54db5b36c455318f91161e3e36fb6aadd49b271582b1a78d9c34680d3dfb3d24"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 24.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 43.125,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9681749622926094,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "34": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 35,
+              "lscr": 86.80000000000001,
+              "source": {
+                "runId": "TouchWAM-vision-only_task34_none",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "6d6b5c018cbfe92204bca9eed11ba4233b70442ed671c774c3ddac8f22053751",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json",
+                "summarySha256": "88240a33c8b9c46814650e7af356b48a8f028d97ec4115ea9419bfc04ec884f5"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 30,
+              "lscr": 80.80000000000003,
+              "source": {
+                "runId": "TouchWAM-vision-only_task34_equi",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "584cc5c32df9ebfb758db9badeca6c8ebd81969c74e1f9a4bfa6f9e63816d14b",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json",
+                "summarySha256": "d9b3c23e3244ecb92058df2d6ae639b86822b7d81cfb4181cf1bd5a9773a6011"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 97.6,
+              "source": {
+                "runId": "TouchWAM-vision-only_task34_inv",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "e3dc563ab524c36f2b6e33c457c10863e17619b94dd4ab3b9c6c2c3eacd9a2f3",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json",
+                "summarySha256": "e1505bc5cf8475ea535a9d2504a802137d9f728aedee53b5656dc84d5a58f2c5"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 43,
+              "lscr": 92.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task34_full",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "3c507dad8ac0749a90551af21840a06bd4fb6da0737c388acd6031213f927e82",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json",
+                "summarySha256": "d1beeac111ae2d27f695f5f897bda1a8762128f67ef1002251c4f174648ee012"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 77.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 89.30000000000001,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0465541548012391,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "42": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 32,
+              "lscr": 90.66666666666669,
+              "source": {
+                "runId": "TouchWAM-vision-only_task42_none",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/None/per_episode.jsonl",
+                "perEpisodeSha256": "17ac00b3f5c715c85981042e2848cba84c0e44adbcb1e8ce6dd4c91cc8cc775a",
+                "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json",
+                "summarySha256": "23cb41fad5c3dca7a0812ff16b8f6f9ae9ad6d52907d165ad2328381c7459630"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 27,
+              "lscr": 88.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task42_equi",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "118508f04f5acec806a8e2fbbd09e972c4313f96869d57b4456b5e330fe7c5f0",
+                "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json",
+                "summarySha256": "fde6b610896927c52028eb225be801e30bb064012056b61739370e4b8b47df28"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 33,
+              "lscr": 91.33333333333331,
+              "source": {
+                "runId": "TouchWAM-vision-only_task42_inv",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "bee19e8bda1835d3bd952a5263f86c962f443904cfacdf0a3675808bc09f8bf1",
+                "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json",
+                "summarySha256": "ddd3bab8818f5922a90b1cb69221706db020157c8d25e2d8c6e5b7b3bc51b6d1"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 32,
+              "lscr": 95.33333333333331,
+              "source": {
+                "runId": "TouchWAM-vision-only_task42_full",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Full/per_episode.jsonl",
+                "perEpisodeSha256": "e7b66e6fb4d44f7c30a06814dc6d0c2e50d6f29fd6ac96544c8713a4757f581f",
+                "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json",
+                "summarySha256": "f89ec68773e0b0ea276c0cd65df7c5bb02489a5b544f7888c53a9b4c89731be4"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 62.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 91.33333333333333,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9385636911641398,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "43": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 26,
+              "lscr": 76.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task43_none",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/per_episode.jsonl",
+                "perEpisodeSha256": "07f6e51c9f552191762fa83082bb6a52f4d1c9e984539e26964904c3358fb137",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json",
+                "summarySha256": "2964cd177ddbb501b7b938512fc11db5ea4fe3c36f6b1644a4a45f9e0885a2f5"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 66.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task43_equi",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "e6a89874d9204b5a07c108e47349ac59432a1ce4761f6a7899b0e3d89a4c4a9c",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json",
+                "summarySha256": "7e379a0452d07ca6826aa6f1136aadd174786c7b680bc09dd6e00c68bc7e2475"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 19,
+              "lscr": 62.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task43_inv",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "1dca009799ba4f5eaf77a8b895b8c6c16585306daba29cc92a4b2310dba173eb",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json",
+                "summarySha256": "3e9f58f85f482d90dd59087c4c374903a9ae0e42a5445682f9a33b0735d6fc80"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 74.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task43_full",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/per_episode.jsonl",
+                "perEpisodeSha256": "0fab3f02cecabcae20833e9ef7d8f9a51028e016aa608cfffa19a0e391926067",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json",
+                "summarySha256": "5a5c97269ed24b55bce8b119b5f47c2cd097d8e9e39d569c0e988f6db4ca8884"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 47.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 69.625,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9280046036132681,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "44": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 50,
+              "lscr": 100.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task44_none",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "727169cbac211dacff14a45c3d8cf53c53b6d3369317af400c1921b358773c85",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json",
+                "summarySha256": "5cee7fa4c0e3ae9eff0f7ace63f41707022a385eed1ef15c755d453ac776b67c"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 95.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task44_equi",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "9cf3dfaadbaf2c5e53cd61c7a2be7620dc1c556020a1e77676df4fba576ab475",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json",
+                "summarySha256": "cf8c2a84683f55a4064f621a3fd3f4bb81c627c1c1d0565663fbf86b38e67bae"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 99.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task44_inv",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "d5a6bdbdf39390c6a25b73c75c673a70fcb6de82b65cbaf9db433919158b7c15",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json",
+                "summarySha256": "ebc1a2536f470a12de816917d934321f6fb3e4c81b3671f4a1d7a09e53b370f8"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 98.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task44_full",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "8d5d50b5a2c52dc42a26dec2800a9306e89c9f629da92e679677fe0b94d16cbd",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json",
+                "summarySha256": "c48c3a1a92983ec3f2ecca11776bf6db227642aab2450d62adf5d56d520e8790"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 97.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 98.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.007577712952727,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "51": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 88.66666666666669,
+              "source": {
+                "runId": "TouchWAM-vision-only_task51_none",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "d766968ad0536ef980f579d73c26db825a5ab9b44d0824b9509d81827c8abf76",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json",
+                "summarySha256": "107f022b8d82c6fbc57f3891e85cc1177e4b010eb4997ad78a495522c45a6bc5"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 90.66666666666664,
+              "source": {
+                "runId": "TouchWAM-vision-only_task51_equi",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "2d17ad026b8e0b52d30f95f127d4cae64b0430bbb50b7e36d727d5b39eb2e276",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json",
+                "summarySha256": "a11b16d429265b09a63bf4c905219c4394646eb179bc4aa7dd6bb2564d45b9f2"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 89.33333333333334,
+              "source": {
+                "runId": "TouchWAM-vision-only_task51_inv",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "fdb64f10e335be81231c13113dc32142556f5145643961043935ee65af4ba0b2",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json",
+                "summarySha256": "37a3b31517ef21612f1ddf6c765eba2817ed7637ee9c3658bd9ed605d2582971"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 41,
+              "lscr": 89.33333333333331,
+              "source": {
+                "runId": "TouchWAM-vision-only_task51_full",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "ce53dac5270b31407e9ebec95cc7575dbfca22aa4822b535493800b7a6c65e5a",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json",
+                "summarySha256": "46ca4f9fc81b7ac7d2babd1717f8590e2ecb8a5de8a9ffb3d201d2b6c3d3fb5b"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 82.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 89.49999999999999,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.036159222120936,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "60": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 35,
+              "lscr": 92.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task60_none",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "8f50e5f2ca335fe4b253a24f4651bfba3c5f6ae09f50e465df1f6a078fea4436",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json",
+                "summarySha256": "1c8ec34b717691e3f1d7319f99f3cef0d61d480e1554984fdb3b99d3c4143171"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 32,
+              "lscr": 86.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task60_equi",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "9507e98cdbd6f92746026d796a58655a82283fb338be2e39b6927aacfb623fe5",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json",
+                "summarySha256": "1bfb60ea828808f97a361bf0ae12a9aea2c42cd5fc156a684cc96595c5c2072e"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 93.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task60_inv",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "68097a42034b906dd37d83e53957bd1fb0a92c3129c9b029fbeb50e952aaa47b",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json",
+                "summarySha256": "a2a6f608ece72fdd9ef0f9a35ce54f263b0d9a598038318dd03801b0eccb4c13"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 35,
+              "lscr": 93.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task60_full",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "3d84bccbe6ef6347a56a183310f25e8ec887a6b7a1310892cb1b48ce7ce8d746",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json",
+                "summarySha256": "3d2bdf9286d4d7875d7d8028f70645cc1ecf505416cc008e79550b4096594ac6"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 70.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 91.125,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9607839778551265,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "61": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 76.00000000000001,
+              "source": {
+                "runId": "TouchWAM-vision-only_task61_none",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/None/per_episode.jsonl",
+                "perEpisodeSha256": "f72543ff9be592dde773ca9cb3faab4f36f76c7b77c0da3b2d13439b31fbe536",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json",
+                "summarySha256": "c322d5019535dc07e0c70c3a5e97133a99bf7d68edf80e0d3f5fe3b8755004fb"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 67.33333333333334,
+              "source": {
+                "runId": "TouchWAM-vision-only_task61_equi",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "8f5293020355372232372993a865ebd1a45d0f7b1199af032178ae808d5b13b2",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json",
+                "summarySha256": "6f43d5b0617f1d336ee4988cf0bff09372324ff4a49896f92f95ca31356c91bc"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 81.99999999999999,
+              "source": {
+                "runId": "TouchWAM-vision-only_task61_inv",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "378d91cc8f199befc792d4d30c4088d5c426a56d4e4c0c2f7491da887df9671f",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json",
+                "summarySha256": "fc78bcc3891fe18288d75ad83de0c4f03934b213be2f377f3d397efea0935edd"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 77.33333333333333,
+              "source": {
+                "runId": "TouchWAM-vision-only_task61_full",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Full/per_episode.jsonl",
+                "perEpisodeSha256": "715de8411ed9bf06157f069dbadf23d25277ec0203a7b194d6574f6aebcb293a",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json",
+                "summarySha256": "ee9e554fa6d3f855258ecf83030f11df3f7af436e228c9eee7ec1ed59f6ab0e5"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 57.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 75.66666666666667,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9481802661390689,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "62": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 41,
+              "lscr": 91.33333333333331,
+              "source": {
+                "runId": "TouchWAM-vision-only_task62_none",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/None/per_episode.jsonl",
+                "perEpisodeSha256": "844b3165c66ba69b00e8a85069990ecedf3bb1eda0eba5e40fd42106a60676ba",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json",
+                "summarySha256": "52c0db6ed85dee288e9450dcc05f7f70a36f02353c81334f2940c24fcbc8861a"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 78.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task62_equi",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "951bd93ab76f10ed9634e6d39a18bc6c224702e20c4510c42500f05bd8d54017",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json",
+                "summarySha256": "f3cce0aae2d148edd7c587657ef4808a45452ca836fae2eff126ffac93590560"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 91.33333333333334,
+              "source": {
+                "runId": "TouchWAM-vision-only_task62_inv",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "24caeab45b87fa78f03a10f60af07e3e9ca060a319527972bc24419ffa27f111",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json",
+                "summarySha256": "98f37187b9ca1a0ff4d35eba3c8c9b8d86d83d985c638b52d4e4301fdd87fdc1"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 88.66666666666669,
+              "source": {
+                "runId": "TouchWAM-vision-only_task62_full",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Full/per_episode.jsonl",
+                "perEpisodeSha256": "cb190cda530c6e2895027b316998d66e2e5abd4feb1d95b88de8d99bb28a2c0d",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json",
+                "summarySha256": "500729d612af39431efcccf79ef006acf82284c7cdd17c06658600a7136531b9"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 79.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 87.33333333333333,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9156400384985562,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "64": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 93.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task64_none",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/None/per_episode.jsonl",
+                "perEpisodeSha256": "0b5d6e8876da4552c14be7f9f540bd7b3a121c58cc6319256f8653caa54d18d1",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json",
+                "summarySha256": "652ee0d572e02e8be9c70ee4f14e84d7ac94d0e128d7dcfc0b214331f2d4e991"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 72.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task64_equi",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "2170739519ab265610a04df9551c0755c6638411f819982670a00a26cfdcb86e",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json",
+                "summarySha256": "a8f0e9eda1318ffa5de520b7e225929f118f3b4aca24d38bc13e689069bfcdd2"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 30,
+              "lscr": 82.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task64_inv",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "011a8388b1f4e9b90c45ea3dd978840e4f8cd045b4756771e5230d66ba55825d",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json",
+                "summarySha256": "0e08a560b6fbec414644ede7aa11f9eca48c4b7d17166796562c7e56171878a9"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 19,
+              "lscr": 59.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task64_full",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Full/per_episode.jsonl",
+                "perEpisodeSha256": "3b67c6824cf6863c25cd48ee0480b6cf55b503550b6d4ea12a405ba397eb3da7",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json",
+                "summarySha256": "ffcb486895d937544c0ecfa181cc043268e89a7045431805aa1fe22cd31c7ac9"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 54.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 76.625,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.7635655615610504,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "67": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 77.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task67_none",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/None/per_episode.jsonl",
+                "perEpisodeSha256": "aa24efcc639700b69b799248095af24f34aacdaa07beb79c77ee10358725a601",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json",
+                "summarySha256": "72d59deffe1dc8484323678f8cca1f62e5de5fc6e0a1d9cf34bfaca4abb0bac5"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 77.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task67_equi",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "45b7200b46149b00ff60da1dd15dd1973b63a03dfa19f214977897b772fa3bce",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json",
+                "summarySha256": "389f28725f5d42adbe442550e8a9e9ee5d6782c455139934cd864d8406801c65"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 88.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task67_inv",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "a666251de1fc2637722118093414c4228b6bc5b4c7f625b8798a5fe83bc25fb1",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json",
+                "summarySha256": "dfb49e1935ce591d8f466bbb92d0f44b267aef92fb449555ffee01147619f58a"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 87.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task67_full",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Full/per_episode.jsonl",
+                "perEpisodeSha256": "e0d357df4042c5a69dfe48063b2c41b09722bba58f82e9f12dadf886756b1bc7",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json",
+                "summarySha256": "9a9cf9c6eced80b97a62c196da6bb13ff490729f02c467bcce4a043cb2367df3"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 75.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 82.375,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9510443821582809,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "73": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 12,
+              "lscr": 75.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task73_none",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
+                "perEpisodeSha256": "5d8c41bcb3a3265e7b04d9403469d7474dc84dc7440dac7bf3f8f7d93a4ac06d",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json",
+                "summarySha256": "9402fcc5833beb176d4c17329f240d6c166d5d8639eabc03b0e5ec2a9195bdfa"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 1,
+              "lscr": 45.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task73_equi",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "5de1ae96559020dd201550420afe36d03b71d482436589197de485eddc52e4b9",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json",
+                "summarySha256": "1b2675accb39a8ae3683147a3db3d20606dc551b92f06ae867e9da0d3e7ea340"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 1,
+              "lscr": 56.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task73_inv",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "d10558a72a95503602f64661111aa6269f504d65375749077a00ab9aafc7ab73",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json",
+                "summarySha256": "8f292d501a2095a575c455a2704d230f8f6fae07d6c31d2d5c5584a748ec3277"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 1,
+              "lscr": 54.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task73_full",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
+                "perEpisodeSha256": "2747f5055d0046938776290ef135d1073315c448a07ffb24a06e87c344c3e8e6",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json",
+                "summarySha256": "763f4af55cf1be4e659e9d066f22172dcd404fcb5136386bc5cc731ecf0ff185"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 7.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 57.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9075718276137271,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "76": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 67.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task76_none",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/None/per_episode.jsonl",
+                "perEpisodeSha256": "710f463f08d96aa30b3f1d790544a33a021dc479227a25996f5b5772ba3af806",
+                "summaryFile": "per_task_eval/76_soup_serving/None/summary.json",
+                "summarySha256": "2b89e8fb32c511e57506accc5d5d5c1d57f31e04f14b38aaabda2c3f9109813a"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 14,
+              "lscr": 57.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task76_equi",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "2430aab11f41aba8b74e93cd9aaa95488cbf73f4f708fcecba3a0fb5e3a51218",
+                "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json",
+                "summarySha256": "2a51de56959c942e85f429689b01c72ddf398b427f0dd6bbe481f667418846e8"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 12,
+              "lscr": 72.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task76_inv",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "b29cedaacd4c8268d4b5a55cc0f645bb69044f48d7158f2f791b8d13cfd5b5f6",
+                "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json",
+                "summarySha256": "708b368cd83cdd62c1a9eaf6902f6f082f6a4788380802db90705c8527bb7541"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 7,
+              "lscr": 61.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task76_full",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Full/per_episode.jsonl",
+                "perEpisodeSha256": "951e869b3f9dc0294d083eb36da12a1ced69bb6db07b2d28a33b42de81540b8f",
+                "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json",
+                "summarySha256": "e295461578da68d552ae4773ec2644747bf5d39601b1173c26c03ebebe609336"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 27.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 64.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9168223574890872,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "79": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 96.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task79_none",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/None/per_episode.jsonl",
+                "perEpisodeSha256": "af4155fc9c1cd962d05aa87808a55436cae2cc2c25e5f06940b24417488a9130",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json",
+                "summarySha256": "8421bcb181ddce8383082409ea6846542367e32a2e57e2e9476561192b7458ca"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 84.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task79_equi",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "aab968283222e3e8db2e957b8a733a099c98e1b54585aba2b4dda9a5904f1a24",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json",
+                "summarySha256": "4152a24e9446f8bac7320fca644b375901452a1e56e6089b57130cf44d2f6a02"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task79_inv",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "49b39abdf95e5746557ed4c95b618defdad66c494811cdd65e525e3d7ee8abca",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json",
+                "summarySha256": "5b8dbd909843f293b5ff84240f8e0a1def99ceac7a62b6b6fe79976dbf906286"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 92.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task79_full",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Full/per_episode.jsonl",
+                "perEpisodeSha256": "d17eec056b2112db40ecb14155e4acddbb52db5e8f9f13990138996e5298bd9b",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json",
+                "summarySha256": "a178f1eddb0d736b7751b651fd120d16b9a8a117bedad833303b55131e9468b6"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 86.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 92.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9633714546553659,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "80": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 81.99999999999999,
+              "source": {
+                "runId": "TouchWAM-vision-only_task80_none",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/None/per_episode.jsonl",
+                "perEpisodeSha256": "c9e9fe08a6635d2ef77835a641745c15dcc8809065990caa5eb7f5eba9141506",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json",
+                "summarySha256": "80fb2983bf883047daf20da0e4d2fc4b68cbfb50fbff353d1312c013210ef515"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 33,
+              "lscr": 76.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task80_equi",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "c492cf9fad4a7340a5a23761ddd70075e273b146724e85788dea7b2f7667f44f",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json",
+                "summarySha256": "b06ff17ddc67edbe7e58eee2ecb23724063b9b6d5bd4dadf27c28a8e332140e9"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 63.99999999999999,
+              "source": {
+                "runId": "TouchWAM-vision-only_task80_inv",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "f4fb4b34a79cd89d6c73873bb6c200b2b8051577a4061a99ded0a35df6338c4e",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json",
+                "summarySha256": "f2cc0d19bc80da61e4d5b0e52076a76a2a834410a94a7cd2320fb31eaa6bbab7"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 65.99999999999999,
+              "source": {
+                "runId": "TouchWAM-vision-only_task80_full",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Full/per_episode.jsonl",
+                "perEpisodeSha256": "dd8dccbe0353381f96db5897111f6e6ba1016c6535b6eb6b29d29bcc8ed1063a",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json",
+                "summarySha256": "6aa37c87155ca548f2bcc943fb946ea473692b26fed11e1d72cbe480b6ce7fb1"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 60.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 72.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9257149553091901,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "03": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 27,
+              "lscr": 89.33333333333334,
+              "source": {
+                "runId": "TouchWAM-vision-only_task03_none",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/None/per_episode.jsonl",
+                "perEpisodeSha256": "1540130fad0b1c0a54288e60c2bf295020205d3a757e9e663188279417244ab4",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json",
+                "summarySha256": "35061e49d6adbe701ff4fc0189adf9bec28b184e875d864e4ce94a25f4126a25"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 86.66666666666666,
+              "source": {
+                "runId": "TouchWAM-vision-only_task03_equi",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "4ba493884ab32fbe5d3b418b995efeb701c7111806e2dde0171581743396fbb5",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json",
+                "summarySha256": "8d97e1222d4f621706d332d6cfa0f1c91392ad1b8aee8aea882eb572aa7ee5cd"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 83.99999999999999,
+              "source": {
+                "runId": "TouchWAM-vision-only_task03_inv",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "46e14ae8a4f1bcb9183818707d992884d19b4609a1baa5fc2305bf39c98abe56",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json",
+                "summarySha256": "30028429bc9a362e10fa9d96f07f4f539290b38c081e1959bb7b306173346608"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 85.33333333333331,
+              "source": {
+                "runId": "TouchWAM-vision-only_task03_full",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Full/per_episode.jsonl",
+                "perEpisodeSha256": "9757ca3cc300477be830b9a0242823b6556dd37df12c4f8f718da4d6620a9597",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json",
+                "summarySha256": "332301f79ecdf7087cdad64270aac632376fd9548689278e3a9dddda27901fc4"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 49.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 86.33333333333333,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0432826226698093,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "06": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 100.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task06_none",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "297f3af43860058237d62644bbbfff26537a62a940c537c8a6e1198925f66461",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json",
+                "summarySha256": "3af9aa22270066cab551e9dc1e1f726f92b1f8a739b7c3a1ae97953df7504bfc"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 96.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task06_equi",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "cf70cf9a220295aca7fbcb3d521a5179bfdd33d4d81b15fa09947cbbc24665db",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json",
+                "summarySha256": "9fd75a0f5262faccb997e4a0604127cdb971f4590d225dc039001c61b2f0708b"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 99.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task06_inv",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "23cfb9fa21e469c3c4867c0c670ef69ed24f6904ac9a35b61d57d3ebef559738",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json",
+                "summarySha256": "a8d80c518cb366941babd37326f63db7da090867819b981ccc6beb47150c15fb"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task06_full",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "c3098a9727cfa593d1572bd77ae31dd5c01487979d41086aba78fe07eb11bba6",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json",
+                "summarySha256": "f433470dc689ec51083871726e24d63f953087fdeea2b2eb9c3cd904ab7b1351"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 92.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 98.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9185058764206199,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "07": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task07_none",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "e6e15fb4ccd9dcb0ed0cbfba2fa91b8fa327761ea2961bbbbdc4073924fe6bf1",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json",
+                "summarySha256": "66ba743d7e106333453c889ba7c9fd8af3a57ff1994c3dae2f7762f806df89b9"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 95.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task07_equi",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "78f2c78ac520dda21b6b7e89288afc35bae086eeb92d9df3468458f26873973c",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json",
+                "summarySha256": "0e4fdff9c42bcfde8ede3b722cb8bdbf2678bccf84b1f2176af5c70521a01706"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task07_inv",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "21f610da9130226bc98430b2586a499d1afdd870a6a0dd45c84eda8126cc7748",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json",
+                "summarySha256": "7e5abfb5603e903d852c82c858656eb23502370453034032fc2fa93d6f22d9f9"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 98.5,
+              "source": {
+                "runId": "TouchWAM-vision-only_task07_full",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "4f68e683f8d6af41c1d3aaef4fdb8946f007504826467d92fb73877cdd3beb9d",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json",
+                "summarySha256": "46674e4d4e04e9be17e9e99b2221434ce3e3a1cae2b663abcef6fffa55219588"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 93.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 97.375,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.8375555855006064,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "08": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 96.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task08_none",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "cbe84a67b4bb031d69657ba66f49b0b520c5279e0a1578292a2149d0ad23dc5c",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json",
+                "summarySha256": "1b980a70a044ab60eefe6f5bcee76fff0aaae64bccadf179427ca10a4b7e89c2"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 95.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task08_equi",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "642049193d5815af191794ec1f9486c06b6e1ce186f10599f79fefd687aa6130",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json",
+                "summarySha256": "6b1973c177c77f9f9e5f31c2eb6bf966c4072c4b7f16a89568d5fc0128e09cef"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task08_inv",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "b38b245e5b98026cc2841b697c0d5a864edb2f1a926491759dd43a5e19e4366c",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json",
+                "summarySha256": "4d3cbe7334548b1ab0e059b3b8abf998e91354a77ea3e785afbc02d8451c236f"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 98.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task08_full",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "e2b982c518f6182b77aba6fc5ed8e659919f30398fd04b096318ac6b025064c1",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json",
+                "summarySha256": "42665b0e0e3037ffeb49753d6b61fc67b1ec0390c8d8ded37681b7cb83ab12fd"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 94.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 96.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.1938694510594126,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "09": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 100.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task09_none",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "4eadd562efd0eaf2d6ea92b0384ffd280f0821adce723cd56c4da7f27d59c707",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json",
+                "summarySha256": "503e696f7d23ea74ac089d2890230683b5ee73c79e96854cea8a707b8cfe9a27"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 94.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task09_equi",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "0812b6a5c99b48f833dc7ac114a3d3c1ecc9d6ac023155feec048b55e10ccfef",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json",
+                "summarySha256": "9e0a9556ad2d96acf2051b936a0c6afda092d806783fce31e16417dab4353c1f"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 43,
+              "lscr": 94.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task09_inv",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "2a7f5e197549255a8bfcfff59403b70e5aaca77ae1d5243698fd70b59c2a81da",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json",
+                "summarySha256": "be644704603dd9990eba59ca40de5f4ffd37c73ebfa8f1a6e3abc254aa2bd428"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 38,
+              "lscr": 91.0,
+              "source": {
+                "runId": "TouchWAM-vision-only_task09_full",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "dfee845615d5ac36f052ef18ccfb6af16b1e4faae2ef9e3a29335a4f8bbd687b",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json",
+                "summarySha256": "d1a8a7fe015bc2298d2488548368bbc35831afaa2297c3faa291fc2342ff789f"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 83.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 94.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9058397771135529,
+            "efficiencyStatus": "reported"
+          }
+        }
+      },
+      "evaluation": {
+        "schemaVersion": "1.0",
+        "isTemplate": false,
+        "protocol": {
+          "benchmarkCommit": "1adaa1be0bb462dd3d4425110cdd614b933992c9",
+          "taskCount": 26,
+          "channels": [
+            "None",
+            "Equi.",
+            "Inv.",
+            "Full"
+          ],
+          "episodesPerChannel": 50,
+          "seeds": "Bench2Dex run_policy.py task seeds: base 100000000 (None/Equi./Inv.) and 200000000 (Full) per task, episode_seed = base_seed + episode_index - 1; anchors = official raw episodes main 0..24 + _1 25..49",
+          "stepUnit": "physics_steps",
+          "physicsHz": 60,
+          "controlHz": 20,
+          "executionStepBudget": "ceil(1.5 x expert_time_step / 3) x 3 physics steps (script/eval_budget.sh defaults)",
+          "expertReference": "scenes/*.yaml expert_time_step",
+          "protocolChanges": "Accelerated runtime, outputs otherwise as Bench2Dex: cameras are rendered (3 renders) and sent to the policy only at action-chunk boundaries, where the policy replans (16 actions per chunk); each simulator process runs 10 consecutive episodes (50 = 5 processes, rows merged in episode order, summary.json regenerated with benchmark.results.write_summary_files of the stated commit). All four channels of a task come from the same checkpoint and one run each."
+        },
+        "coverage": {
+          "evaluatedTaskCount": 26,
+          "evaluatedEpisodeCount": 5200,
+          "completedTaskCount": {
+            "None": 26,
+            "Equi.": 26,
+            "Inv.": 26,
+            "Full": 26,
+            "mean": 26
+          },
+          "expectedFullEpisodeCount": 1300,
+          "expectedFourChannelEpisodeCount": 5200,
+          "missingTaskChannels": {}
+        },
+        "aggregation": {
+          "units": {
+            "sr": "percent",
+            "lscr": "percent",
+            "efficiency": "ratio",
+            "steps": "physics_steps"
+          },
+          "sr": "100 * successes / episodes per task/channel; equal channel mean per task; equal task mean over all 26 settings.",
+          "lscr": "100 * mean episode latched_stage_completion_rate, including failures; equal channel mean per task; equal task mean over all 26 settings.",
+          "efficiency": "expert_time_step / mean successful steps_to_stable_success. Pool successful episodes across all four channels before calculating task mean efficiency. Overall values average task efficiencies over tasks with success; report valid-task counts.",
+          "missing": "null means unreported (NR). Efficiency without successes is null with no-success status. Valid-task counts are null when unreported, and 0 for an evaluated scope without successes.",
+          "scope": "Overall channel aggregates require all 26 settings. Four-channel means require all four channels. Never substitute Full-only scores for means or include duplicate reruns."
+        },
+        "logs": {
+          "repository": "Bench2Dex/Leaderboard",
+          "policyPath": "TouchWAM-vision-only",
+          "revision": "19594a8337b1ed9611b4dc43a5884c3d4091ee56",
+          "status": "archived"
+        },
+        "submission": {
+          "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/16",
+          "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/18",
+          "status": "accepted"
+        },
+        "publishedAt": "2026-12-04"
+      }
     }
   ]
 }

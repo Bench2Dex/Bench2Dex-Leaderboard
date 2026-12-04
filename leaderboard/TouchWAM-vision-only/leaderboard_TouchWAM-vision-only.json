@@ -1850,8 +1850,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "TouchWAM-vision-only",
-      "revision": null,
-      "status": "not-archived"
-    }
+      "revision": "19594a8337b1ed9611b4dc43a5884c3d4091ee56",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/16",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/18",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-04"
   }
 }
