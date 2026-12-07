@@ -60,6 +60,8 @@ export function toRuntimeData(registry) {
       model.label = model.modelVersion;
       model.variantLabel = "";
     }
+    // Normalize the generic submission label without changing the archived metadata.
+    if (model.id === "HWM-0" && model.type === "Policy") model.type = "WAM";
     const { logs, submission } = entry.evaluation ?? {};
     model.modelUrl ??= model.resultDetailsUrl ?? model.sourceUrl;
     if (model.modelUrl == null && logs?.status === "archived") {
