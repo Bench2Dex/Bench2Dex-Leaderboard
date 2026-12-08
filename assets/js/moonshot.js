@@ -6,14 +6,14 @@
   const frame={width:1200,height:690},start={x:78,y:630},end={x:1088,y:82};
   const scoreBreakpoint=50,breakpointFraction=.25;
   const moonCaptionBox={x:frame.width-128,y:12,w:104,h:44};
-  const labelHeight=26,logoCenterX=35,logoInset=2,tactileGap=7;
+  const labelHeight=26,logoCenterX=35,logoInset=2,inputGap=7;
   const logoSize=rank=>rank===1?30:rank<=3?28:labelHeight;
   const length=Math.hypot(end.x-start.x,end.y-start.y),tangent={x:(end.x-start.x)/length,y:(end.y-start.y)/length};
   const normal={x:-tangent.y,y:tangent.x},angle=Math.atan2(tangent.y,tangent.x)*180/Math.PI;
   const percent=v=>Number.isFinite(v)?`${v.toFixed(1)}%`:"NR",fixed=v=>Number.isFinite(v)?v.toFixed(2):"NR",ratio=v=>Number.isFinite(v)?v.toFixed(3):"NR";
   const variantLabel=p=>p.variantLabel && !/^w\/o? tactile$/i.test(p.variantLabel) ? p.variantLabel : "";
-  const tactileLabel=p=>p.usesTactile===true ? "+ Tactile" : "";
-  const title=p=>[R.policyName(p),variantLabel(p),tactileLabel(p)].filter(Boolean).join(" · ");
+  const inputLabel=p=>[p.usesTactile===true ? "+ Tactile" : "",p.usesPrivilegedInputs ? "+ Privileged inputs" : ""].filter(Boolean).join(" ");
+  const title=p=>[R.policyName(p),variantLabel(p),inputLabel(p)].filter(Boolean).join(" · ");
   const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
   const pad=(b,n)=>({x:b.x-n,y:b.y-n,w:b.w+2*n,h:b.h+2*n});
   let current=null,geometry=null,groupKey="",trackKey="policy",scopeKey="all",activeId=null;
@@ -47,7 +47,7 @@
         : breakpointFraction+(1-breakpointFraction)*(score-scoreBreakpoint)/(maximum-scoreBreakpoint);
       return {x:start.x+(end.x-start.x)*fraction,y:start.y+(end.y-start.y)*fraction};
     };
-    const points=entries.map(e=>({...e,...point(e.score),variant:variantLabel(e.policy),tactile:tactileLabel(e.policy)}));
+    const points=entries.map(e=>({...e,...point(e.score),variant:variantLabel(e.policy),inputs:inputLabel(e.policy)}));
     const rocket=points.length?rocketAt(points[0]):null;
     const initialScale=Math.min(1,Math.max(.96,frame.width/Math.max(320,viewport)*.85));
     const axisSlope=tangent.y/tangent.x,connectorSlopes=[0,-normal.x/normal.y];
@@ -60,7 +60,7 @@
         const below=placed.at(-1);
         const h=logoSize(p.rank)*scale,nameCharWidth=p.rank<=3?7.35:6.8;
         const nameWidth=R.policyName(p.policy).length*nameCharWidth+(p.variant ? (p.variant.length+1)*5.3 : 0);
-        const scoreWidth=p.tactile ? fixed(p.score).length*6+tactileGap+p.tactile.length*5.3 : 0;
+        const scoreWidth=p.inputs ? fixed(p.score).length*6+inputGap+p.inputs.length*5.3 : 0;
         const w=(66+Math.max(nameWidth,scoreWidth))*scale;
         const logoOffset=logoCenterX*scale,xAtPoint=p.x-logoOffset;
         const minX=below?.box.x??14,maxX=frame.width-14-w;
@@ -132,7 +132,7 @@
           <rect class="label-logo-bg" x="${x}" y="0" width="${size}" height="${size}" rx="7"/>
           <image class="label-logo-image" href="${esc(p.policy.logoPath)}" x="${x+logoInset}" y="${logoInset}" width="${size-2*logoInset}" height="${size-2*logoInset}"/>
           <text class="label-name" x="55" y="${10+textOffset}">${esc(R.policyName(p.policy))}${p.variant?`<tspan class="label-variant"> ${esc(p.variant)}</tspan>`:""}</text>
-          <text class="label-score" x="55" y="${23+textOffset}">${fixed(p.score)}${p.tactile?`<tspan class="label-variant label-tactile" dx="${tactileGap}"> ${esc(p.tactile)}</tspan>`:""}</text>
+          <text class="label-score" x="55" y="${23+textOffset}">${fixed(p.score)}${p.inputs?`<tspan class="label-variant label-input" dx="${inputGap}"> ${esc(p.inputs)}</tspan>`:""}</text>
         </a>
       </g>`;
     }).join("");
@@ -185,7 +185,7 @@
     const unplotted=$("moonshot-unplotted");unplotted.hidden=!reports.length;
     const cards=reports.map(e=>{
       const fullOnly=e.sr===null && e.fullSr!==null,scope=fullOnly?"Full":"Mean",sr=fullOnly?e.fullSr:e.sr,lscr=fullOnly?e.fullLscr:e.lscr;
-      const details=[variantLabel(e.policy),tactileLabel(e.policy)].filter(Boolean).join(" · ");
+      const details=[variantLabel(e.policy),inputLabel(e.policy)].filter(Boolean).join(" · ");
       return `<article class="moonshot-incomplete" data-report-policy="${esc(e.policy.id)}" aria-label="${esc(title(e.policy))}"><img src="${esc(e.policy.logoPath)}" alt="" width="32" height="32"><a href="${esc(e.policy.modelUrl)}" target="_blank" rel="noopener noreferrer">${esc(R.policyName(e.policy))} <span class="incomplete-variant">${esc(details)}</span></a><div class="incomplete-metrics"><span class="incomplete-value">${scope} SR<strong>${percent(sr)}</strong></span>${lscr!==null?`<span class="incomplete-value">${scope} LSCR<strong>${percent(lscr)}</strong></span>`:""}</div></article>`;
     }).join("");
     unplotted.innerHTML=`<div class="moonshot-unplotted-intro"><h3>Unranked reports</h3><p>Score: NR</p></div><div class="moonshot-unplotted-models">${cards}</div>`;

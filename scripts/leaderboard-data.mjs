@@ -60,8 +60,10 @@ export function toRuntimeData(registry) {
       model.label = model.modelVersion;
       model.variantLabel = "";
     }
-    // Normalize the generic submission label without changing the archived metadata.
+    // Apply display labels without changing submitted metadata.
     if (model.id === "HWM-0" && model.type === "Policy") model.type = "WAM";
+    if (model.contributor === "Phanes AI") model.contributor = "PHANES AI";
+    if (model.id === "DexMan") model.usesPrivilegedInputs = true;
     const { logs, submission } = entry.evaluation ?? {};
     model.modelUrl ??= model.resultDetailsUrl ?? model.sourceUrl;
     if (model.modelUrl == null && logs?.status === "archived") {

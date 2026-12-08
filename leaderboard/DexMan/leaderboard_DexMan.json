@@ -2351,7 +2351,9 @@
           "Inv.",
           "Full"
         ]
-      }
+      },
+      "expectedFullEpisodeCount": 1300,
+      "expectedFourChannelEpisodeCount": 5200
     },
     "aggregation": {
       "units": {
@@ -2369,8 +2371,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "DexMan",
-      "revision": null,
-      "status": "submitted"
-    }
+      "revision": "190af4ecf13b074fd149e8c8d251f2bff579827f",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/18",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/20",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-08"
   }
 }

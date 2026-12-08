@@ -34,7 +34,7 @@ test('finite summaries cannot hide incomplete task evidence',()=>{
 });
 test('default composite order, ranks, best cell and table column agree',()=>{
  const R=api(),M=R.model,rows=R.overall.ordered(M.group('standard'),state);
- assert.deepEqual(Array.from(rows.slice(0,18),p=>p.id),['touchwam-preview','unitacwam-v1','TouchWAM-vision-only','pyrua-dex','me-dex-1-5','HWM-0','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','isovla-1','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
+ assert.deepEqual(Array.from(rows.slice(0,19),p=>p.id),['touchwam-preview','unitacwam-v1','TouchWAM-vision-only','pyrua-dex','me-dex-1-5','DexMan','HWM-0','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','isovla-1','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
  assert.equal(M.aggregateRank('pyrua-dex','score'),null);
  assert.equal(R.overall.rank(rows[3],state),null);
  assert.equal(M.taskRank('pyrua-dex','03','sr'),null);
@@ -45,18 +45,23 @@ test('default composite order, ranks, best cell and table column agree',()=>{
  assert.equal(M.aggregateRank('TouchWAM-vision-only','score'),3);
  assert.equal(M.score('TouchWAM-vision-only').value.toFixed(2),'74.75');
  assert.equal(M.aggregateRank('me-dex-1-5','score'),4);
- assert.equal(M.aggregateRank('HWM-0','score'),5);
+ assert.equal(M.aggregateRank('DexMan','score'),5);
+ assert.equal(M.score('DexMan').value.toFixed(2),'68.72');
+ assert.equal(M.aggregateRank('HWM-0','score'),6);
  assert.equal(M.score('HWM-0').value.toFixed(2),'67.16');
- assert.equal(M.aggregateRank('worldscape_policy_2_5-preview','score'),6);
+ assert.equal(M.aggregateRank('worldscape_policy_2_5-preview','score'),7);
  assert.equal(M.score('worldscape_policy_2_5-preview').value.toFixed(2),'66.39');
- assert.equal(M.aggregateRank('gigaworld-policy-06','score'),7);
- assert.equal(M.aggregateRank('isovla-1','score'),9);
+ assert.equal(M.aggregateRank('gigaworld-policy-06','score'),8);
+ assert.equal(M.aggregateRank('isovla-1','score'),10);
  assert.equal(M.score('isovla-1').value.toFixed(2),'50.66');
- assert.equal(M.aggregateRank('PI05','score'),13);
+ assert.equal(M.aggregateRank('PI05','score'),14);
  const html=R.overall.markup(rows,state);
  assert.match(html,/<tr data-policy-row="pyrua-dex"><td class="rank-cell"><span class="rank-number" aria-label="Agent track" title="Agent track">—<\/span>/);
  const touchWamRow=html.match(/<tr data-policy-row="touchwam-preview">.*?<\/tr>/)[0];
  assert.match(touchWamRow,/>WAM<\/span>/);
+ assert.match(touchWamRow,/>PHANES AI<\/a>/);
+ assert.match(html.match(/<tr data-policy-row="TouchWAM-vision-only">.*?<\/tr>/)[0],/>PHANES AI<\/a>/);
+ assert.match(html.match(/<tr data-policy-row="DexMan">.*?<\/tr>/)[0],/>w\/ Privileged inputs<\/span>/);
  const hwmRow=html.match(/<tr data-policy-row="HWM-0">.*?<\/tr>/)[0];
  assert.match(hwmRow,/<span class="policy-type type-wam"[^>]*>WAM<\/span>/);
  const meDexRow=html.match(/<tr data-policy-row="me-dex-1-5">.*?<\/tr>/)[0];

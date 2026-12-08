@@ -13,7 +13,8 @@
     const name=R.policyName(p);
     const variant=p.variantLabel && !/^w\/o? tactile$/i.test(p.variantLabel) ? p.variantLabel : "";
     const tactile=p.usesTactile===true && !R.isAgent(p) ? "w/ Tactile" : "";
-    return esc(name)+[variant,tactile].filter(Boolean).map(label=>` <span class="policy-variant">${esc(label)}</span>`).join("");
+    const privileged=p.usesPrivilegedInputs ? "w/ Privileged inputs" : "";
+    return esc(name)+[variant,tactile,privileged].filter(Boolean).map(label=>` <span class="policy-variant">${esc(label)}</span>`).join("");
   }
   const hasSortableScore=(p,state)=>M.eligible(p.id,"score") && M.aggregateEligible(p.id,state.rankMetric,state.rankChannel);
   const rankable=(p,state)=>!R.isAgent(p) && R.inPolicyScope(p,state.policyScope) && hasSortableScore(p,state);
