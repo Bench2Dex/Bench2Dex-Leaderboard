@@ -1,0 +1,2379 @@
+{
+ "model": {
+  "id": "grimodex",
+  "protocolId": "standard",
+  "type": "Agent",
+  "label": "GrimoDex",
+  "family": "GrimoDex",
+  "contributor": "Sharpa",
+  "logoAlt": "Sharpa",
+  "contributorUrl": "https://www.sharpa.com/",
+  "modelUrl": "https://oscarhuangwind.github.io/GrimoDex/",
+  "trainingSetting": "N/A",
+  "evaluationSetting": "Code-as-Policy",
+  "usesPerTaskCheckpoints": true,
+  "inputs": "RGB images of the overhead, chest, wrist and left stereo cameras and depth images of the overhead, chest and left wrist cameras, as the simulator renders them + each camera's intrinsics and lens model + camera calibration from the public parameters, the overhead and chest cameras re-calibrated from their own depth in each episode where a fit passes + joint positions, forward kinematics and joint limits + TacMap touch + the task instruction + SAM 3 segmentation + the episode's step budget and steps remaining",
+  "usesTactile": true,
+  "logoPath": "leaderboard/grimodex/logo.png"
+ },
+ "overall": {
+  "taskCount": 26,
+  "scope": "task-macro",
+  "sr": 80.32692307692308,
+  "lscr": 91.5849358974359,
+  "efficiency": 0.9041863814425144,
+  "efficiencyStatus": "reported",
+  "efficiencyTaskCount": 26,
+  "channelSr": {
+   "None": 79.46153846153847,
+   "Equi.": 80.0,
+   "Inv.": 82.07692307692308,
+   "Full": 79.76923076923077
+  },
+  "channelLscr": {
+   "None": 90.8871794871795,
+   "Equi.": 91.00769230769231,
+   "Inv.": 92.6974358974359,
+   "Full": 91.74743589743589
+  },
+  "channelTaskCounts": {
+   "None": 26,
+   "Equi.": 26,
+   "Inv.": 26,
+   "Full": 26
+  },
+  "status": "reported"
+ },
+ "per_task": {
+  "03": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 15,
+     "lscr": 86.0,
+     "source": {
+      "runId": "20261203T085432Z",
+      "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 18,
+     "lscr": 88.66666666666666,
+     "source": {
+      "runId": "20261203T085432Z",
+      "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 16,
+     "lscr": 86.66666666666667,
+     "source": {
+      "runId": "20261203T085432Z",
+      "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 14,
+     "lscr": 90.66666666666666,
+     "source": {
+      "runId": "20261203T085432Z",
+      "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 31.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 88.0,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.6903165697851052,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "06": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 92.5,
+     "source": {
+      "runId": "20261129T053801Z",
+      "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 40,
+     "lscr": 95.0,
+     "source": {
+      "runId": "20261129T053801Z",
+      "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 39,
+     "lscr": 92.5,
+     "source": {
+      "runId": "20261129T053801Z",
+      "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 43,
+     "lscr": 95.5,
+     "source": {
+      "runId": "20261129T053801Z",
+      "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 78.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 93.875,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8958430848099855,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "07": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 98.0,
+     "source": {
+      "runId": "20261129T054303Z",
+      "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 98.5,
+     "source": {
+      "runId": "20261129T054303Z",
+      "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 99.5,
+     "source": {
+      "runId": "20261129T054303Z",
+      "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 98.5,
+     "source": {
+      "runId": "20261129T054303Z",
+      "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 97.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 98.625,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.0927193963107882,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "08": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 28,
+     "lscr": 80.0,
+     "source": {
+      "runId": "20261203T080718Z",
+      "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 25,
+     "lscr": 79.0,
+     "source": {
+      "runId": "20261203T080718Z",
+      "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 41,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261203T080718Z",
+      "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 88.0,
+     "source": {
+      "runId": "20261203T080718Z",
+      "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 66.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 85.25,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.7647000736807723,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "09": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 45,
+     "lscr": 93.0,
+     "source": {
+      "runId": "20261203T060858Z",
+      "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 42,
+     "lscr": 91.0,
+     "source": {
+      "runId": "20261203T060858Z",
+      "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 42,
+     "lscr": 85.0,
+     "source": {
+      "runId": "20261203T060858Z",
+      "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 43,
+     "lscr": 89.0,
+     "source": {
+      "runId": "20261203T060858Z",
+      "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 86.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 89.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.7107369343197344,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "12": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 42,
+     "lscr": 91.5,
+     "source": {
+      "runId": "20261129T055219Z",
+      "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 37,
+     "lscr": 86.5,
+     "source": {
+      "runId": "20261129T055219Z",
+      "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 43,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261129T055219Z",
+      "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 37,
+     "lscr": 85.0,
+     "source": {
+      "runId": "20261129T055219Z",
+      "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 79.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 89.25,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8860979692845186,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "21": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261129T080431Z",
+      "perEpisodeFile": "per_task_eval/21_condiment_box_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261129T080431Z",
+      "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261129T080431Z",
+      "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 98.0,
+     "source": {
+      "runId": "20261129T080431Z",
+      "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 97.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 99.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8734898156498566,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "22": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 41,
+     "lscr": 90.0,
+     "source": {
+      "runId": "20261129T081028Z",
+      "perEpisodeFile": "per_task_eval/22_tool_box_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 40,
+     "lscr": 86.0,
+     "source": {
+      "runId": "20261129T081028Z",
+      "perEpisodeFile": "per_task_eval/22_tool_box_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 45,
+     "lscr": 95.5,
+     "source": {
+      "runId": "20261129T081028Z",
+      "perEpisodeFile": "per_task_eval/22_tool_box_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 36,
+     "lscr": 81.5,
+     "source": {
+      "runId": "20261129T081028Z",
+      "perEpisodeFile": "per_task_eval/22_tool_box_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 81.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 88.25,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.041143887915606,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "24": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 37,
+     "lscr": 87.0,
+     "source": {
+      "runId": "20261128T180453Z",
+      "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 39,
+     "lscr": 86.0,
+     "source": {
+      "runId": "20261128T180453Z",
+      "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 88.5,
+     "source": {
+      "runId": "20261128T180453Z",
+      "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 85.0,
+     "source": {
+      "runId": "20261128T180453Z",
+      "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 74.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 86.625,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.004157695124217,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "26": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 39,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261129T114206Z",
+      "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 42,
+     "lscr": 97.0,
+     "source": {
+      "runId": "20261129T114206Z",
+      "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 37,
+     "lscr": 93.0,
+     "source": {
+      "runId": "20261129T114206Z",
+      "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 93.5,
+     "source": {
+      "runId": "20261129T114206Z",
+      "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 78.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 94.375,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.3514419418846944,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "27": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 40,
+     "lscr": 85.5,
+     "source": {
+      "runId": "20261129T114842Z",
+      "perEpisodeFile": "per_task_eval/27_ball_box_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 82.0,
+     "source": {
+      "runId": "20261129T114842Z",
+      "perEpisodeFile": "per_task_eval/27_ball_box_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 33,
+     "lscr": 75.5,
+     "source": {
+      "runId": "20261129T114842Z",
+      "perEpisodeFile": "per_task_eval/27_ball_box_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 75.5,
+     "source": {
+      "runId": "20261129T114842Z",
+      "perEpisodeFile": "per_task_eval/27_ball_box_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 73.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 79.625,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8460367895012356,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "32": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 34,
+     "lscr": 84.5,
+     "source": {
+      "runId": "20261129T134106Z",
+      "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 83.0,
+     "source": {
+      "runId": "20261129T134106Z",
+      "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 87.0,
+     "source": {
+      "runId": "20261129T134106Z",
+      "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 34,
+     "lscr": 87.0,
+     "source": {
+      "runId": "20261129T134106Z",
+      "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 69.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 85.375,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.817147248116327,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "34": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 98.4,
+     "source": {
+      "runId": "20261129T134436Z",
+      "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 45,
+     "lscr": 95.19999999999999,
+     "source": {
+      "runId": "20261129T134436Z",
+      "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 45,
+     "lscr": 94.8,
+     "source": {
+      "runId": "20261129T134436Z",
+      "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 41,
+     "lscr": 89.60000000000001,
+     "source": {
+      "runId": "20261129T134436Z",
+      "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 89.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 94.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8992568989778,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "42": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 31,
+     "lscr": 80.0,
+     "source": {
+      "runId": "20261129T170722Z",
+      "perEpisodeFile": "per_task_eval/42_trash_disposal/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 86.0,
+     "source": {
+      "runId": "20261129T170722Z",
+      "perEpisodeFile": "per_task_eval/42_trash_disposal/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 33,
+     "lscr": 88.66666666666667,
+     "source": {
+      "runId": "20261129T170722Z",
+      "perEpisodeFile": "per_task_eval/42_trash_disposal/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 91.33333333333333,
+     "source": {
+      "runId": "20261129T170722Z",
+      "perEpisodeFile": "per_task_eval/42_trash_disposal/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 67.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 86.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8108264792202616,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "43": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 29,
+     "lscr": 91.0,
+     "source": {
+      "runId": "20261129T184606Z",
+      "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 31,
+     "lscr": 91.0,
+     "source": {
+      "runId": "20261129T184606Z",
+      "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 30,
+     "lscr": 93.0,
+     "source": {
+      "runId": "20261129T184606Z",
+      "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 27,
+     "lscr": 91.0,
+     "source": {
+      "runId": "20261129T184606Z",
+      "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 58.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 91.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.9962873394870397,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "44": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 97.0,
+     "source": {
+      "runId": "20261130T050644Z",
+      "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 98.5,
+     "source": {
+      "runId": "20261130T050644Z",
+      "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261130T050644Z",
+      "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 99.5,
+     "source": {
+      "runId": "20261130T050644Z",
+      "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 98.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 98.75,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8041126691942285,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "51": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 97.33333333333334,
+     "source": {
+      "runId": "20261130T051050Z",
+      "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 45,
+     "lscr": 94.66666666666667,
+     "source": {
+      "runId": "20261130T051050Z",
+      "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261130T051050Z",
+      "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 97.33333333333334,
+     "source": {
+      "runId": "20261130T051050Z",
+      "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 95.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 97.33333333333334,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.0819851872361044,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "60": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 85.0,
+     "source": {
+      "runId": "20261130T110433Z",
+      "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 39,
+     "lscr": 91.0,
+     "source": {
+      "runId": "20261130T110433Z",
+      "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 40,
+     "lscr": 87.0,
+     "source": {
+      "runId": "20261130T110433Z",
+      "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 85.0,
+     "source": {
+      "runId": "20261130T110433Z",
+      "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 77.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 87.0,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8520343582968986,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "61": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 41,
+     "lscr": 88.0,
+     "source": {
+      "runId": "20261130T111335Z",
+      "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261130T111335Z",
+      "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 94.66666666666667,
+     "source": {
+      "runId": "20261130T111335Z",
+      "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 96.0,
+     "source": {
+      "runId": "20261130T111335Z",
+      "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 89.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 93.16666666666667,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.7633301630462814,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "62": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 47,
+     "lscr": 96.0,
+     "source": {
+      "runId": "20261130T181553Z",
+      "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 94.66666666666667,
+     "source": {
+      "runId": "20261130T181553Z",
+      "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 98.66666666666667,
+     "source": {
+      "runId": "20261130T181553Z",
+      "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 49,
+     "lscr": 99.33333333333333,
+     "source": {
+      "runId": "20261130T181553Z",
+      "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 95.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 97.16666666666667,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8500271046613787,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "64": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 94.5,
+     "source": {
+      "runId": "20261203T060637Z",
+      "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 43,
+     "lscr": 88.0,
+     "source": {
+      "runId": "20261203T060637Z",
+      "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 47,
+     "lscr": 97.0,
+     "source": {
+      "runId": "20261203T060637Z",
+      "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 95.0,
+     "source": {
+      "runId": "20261203T060637Z",
+      "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 91.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 93.625,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.9723660513282305,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "67": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 35,
+     "lscr": 90.5,
+     "source": {
+      "runId": "20261130T195908Z",
+      "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 34,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261130T195908Z",
+      "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 37,
+     "lscr": 92.5,
+     "source": {
+      "runId": "20261130T195908Z",
+      "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 38,
+     "lscr": 95.5,
+     "source": {
+      "runId": "20261130T195908Z",
+      "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 72.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 93.125,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.7041475495902668,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "73": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 23,
+     "lscr": 72.0,
+     "source": {
+      "runId": "20261201T002622Z",
+      "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 29,
+     "lscr": 76.5,
+     "source": {
+      "runId": "20261201T002622Z",
+      "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 28,
+     "lscr": 80.0,
+     "source": {
+      "runId": "20261201T002622Z",
+      "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 25,
+     "lscr": 82.0,
+     "source": {
+      "runId": "20261201T002622Z",
+      "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 52.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 77.625,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.7806117289417476,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "76": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 47,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261201T024011Z",
+      "perEpisodeFile": "per_task_eval/76_soup_serving/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/76_soup_serving/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 96.0,
+     "source": {
+      "runId": "20261201T024011Z",
+      "perEpisodeFile": "per_task_eval/76_soup_serving/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 96.0,
+     "source": {
+      "runId": "20261201T024011Z",
+      "perEpisodeFile": "per_task_eval/76_soup_serving/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261201T024011Z",
+      "perEpisodeFile": "per_task_eval/76_soup_serving/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 96.5,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 96.5,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.9414145111939468,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "79": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261201T134326Z",
+      "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261201T134326Z",
+      "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261201T134326Z",
+      "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 50,
+     "lscr": 100.0,
+     "source": {
+      "runId": "20261201T134326Z",
+      "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 100.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 100.0,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 1.2611811767320407,
+    "efficiencyStatus": "reported"
+   }
+  },
+  "80": {
+   "channels": {
+    "None": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 48,
+     "lscr": 97.33333333333334,
+     "source": {
+      "runId": "20261203T095307Z",
+      "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/None/per_episode.jsonl",
+      "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json"
+     }
+    },
+    "Equi.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 46,
+     "lscr": 94.0,
+     "source": {
+      "runId": "20261203T095307Z",
+      "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Equi/per_episode.jsonl",
+      "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json"
+     }
+    },
+    "Inv.": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 47,
+     "lscr": 96.66666666666667,
+     "source": {
+      "runId": "20261203T095307Z",
+      "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Inv/per_episode.jsonl",
+      "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json"
+     }
+    },
+    "Full": {
+     "status": "reported",
+     "episodes": 50,
+     "successes": 47,
+     "lscr": 96.66666666666667,
+     "source": {
+      "runId": "20261203T095307Z",
+      "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Full/per_episode.jsonl",
+      "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json"
+     }
+    }
+   },
+   "mean": {
+    "status": "reported",
+    "sr": 94.0,
+    "srScope": "four-channel-mean",
+    "srEpisodes": 200,
+    "lscr": 96.16666666666667,
+    "lscrScope": "four-channel-mean",
+    "lscrEpisodes": 200,
+    "efficiency": 0.8174332932163091,
+    "efficiencyStatus": "reported"
+   }
+  }
+ },
+ "evaluation": {
+  "schemaVersion": "1.0",
+  "isTemplate": false,
+  "protocol": {
+   "benchmarkCommit": "322c437f11d082648ac04d5ac0bb1cc11f60d3ce",
+   "taskCount": 26,
+   "channels": [
+    "None",
+    "Equi.",
+    "Inv.",
+    "Full"
+   ],
+   "episodesPerChannel": 50,
+   "seeds": {
+    "03": {
+     "None": {
+      "base": 100300000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 100300000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 100300000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 200300000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "06": {
+     "None": {
+      "base": 100600000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 100600000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 100600000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 200600000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "07": {
+     "None": {
+      "base": 100700000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 100700000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 100700000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 200700000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "08": {
+     "None": {
+      "base": 100800000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 100800000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 100800000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 200800000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "09": {
+     "None": {
+      "base": 100900000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 100900000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 100900000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 200900000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "12": {
+     "None": {
+      "base": 101200000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 101200000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 101200000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 201200000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "21": {
+     "None": {
+      "base": 102100000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 102100000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 102100000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 202100000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "22": {
+     "None": {
+      "base": 102200000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 102200000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 102200000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 202200000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "24": {
+     "None": {
+      "base": 102400000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 102400000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 102400000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 202400000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "26": {
+     "None": {
+      "base": 102600000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 102600000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 102600000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 202600000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "27": {
+     "None": {
+      "base": 102700000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 102700000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 102700000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 202700000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "32": {
+     "None": {
+      "base": 103200000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 103200000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 103200000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 203200000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "34": {
+     "None": {
+      "base": 103400000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 103400000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 103400000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 203400000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "42": {
+     "None": {
+      "base": 104200000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 104200000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 104200000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 204200000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "43": {
+     "None": {
+      "base": 104300000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 104300000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 104300000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 204300000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "44": {
+     "None": {
+      "base": 104400000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 104400000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 104400000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 204400000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "51": {
+     "None": {
+      "base": 105100000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 105100000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 105100000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 205100000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "60": {
+     "None": {
+      "base": 106000000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 106000000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 106000000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 206000000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "61": {
+     "None": {
+      "base": 106100000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 106100000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 106100000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 206100000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "62": {
+     "None": {
+      "base": 106200000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 106200000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 106200000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 206200000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "64": {
+     "None": {
+      "base": 106400000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 106400000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 106400000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 206400000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "67": {
+     "None": {
+      "base": 106700000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 106700000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 106700000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 206700000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "73": {
+     "None": {
+      "base": 107300000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 107300000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 107300000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 207300000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "76": {
+     "None": {
+      "base": 107600000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 107600000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 107600000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 207600000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "79": {
+     "None": {
+      "base": 107900000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 107900000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 107900000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 207900000,
+      "first": 1,
+      "last": 50
+     }
+    },
+    "80": {
+     "None": {
+      "base": 108000000,
+      "first": 1,
+      "last": 50
+     },
+     "Equi.": {
+      "base": 108000000,
+      "first": 1,
+      "last": 50
+     },
+     "Inv.": {
+      "base": 108000000,
+      "first": 1,
+      "last": 50
+     },
+     "Full": {
+      "base": 208000000,
+      "first": 1,
+      "last": 50
+     }
+    }
+   },
+   "stepUnit": "physics_steps",
+   "physicsHz": 60,
+   "controlHz": 20,
+   "executionStepBudget": {
+    "03": {
+     "None": 3246,
+     "Equi.": 3246,
+     "Inv.": 3246,
+     "Full": 3246
+    },
+    "06": {
+     "None": 1920,
+     "Equi.": 1920,
+     "Inv.": 1920,
+     "Full": 1920
+    },
+    "07": {
+     "None": 1806,
+     "Equi.": 1806,
+     "Inv.": 1806,
+     "Full": 1806
+    },
+    "08": {
+     "None": 3432,
+     "Equi.": 3432,
+     "Inv.": 3432,
+     "Full": 3432
+    },
+    "09": {
+     "None": 1926,
+     "Equi.": 1926,
+     "Inv.": 1926,
+     "Full": 1926
+    },
+    "12": {
+     "None": 3447,
+     "Equi.": 3447,
+     "Inv.": 3447,
+     "Full": 3447
+    },
+    "21": {
+     "None": 2481,
+     "Equi.": 2481,
+     "Inv.": 2481,
+     "Full": 2481
+    },
+    "22": {
+     "None": 2043,
+     "Equi.": 2043,
+     "Inv.": 2043,
+     "Full": 2043
+    },
+    "24": {
+     "None": 4626,
+     "Equi.": 4626,
+     "Inv.": 4626,
+     "Full": 4626
+    },
+    "26": {
+     "None": 2613,
+     "Equi.": 2613,
+     "Inv.": 2613,
+     "Full": 2613
+    },
+    "27": {
+     "None": 3570,
+     "Equi.": 3570,
+     "Inv.": 3570,
+     "Full": 3570
+    },
+    "32": {
+     "None": 2556,
+     "Equi.": 2556,
+     "Inv.": 2556,
+     "Full": 2556
+    },
+    "34": {
+     "None": 3240,
+     "Equi.": 3240,
+     "Inv.": 3240,
+     "Full": 3240
+    },
+    "42": {
+     "None": 2004,
+     "Equi.": 2004,
+     "Inv.": 2004,
+     "Full": 2004
+    },
+    "43": {
+     "None": 4125,
+     "Equi.": 4125,
+     "Inv.": 4125,
+     "Full": 4125
+    },
+    "44": {
+     "None": 3183,
+     "Equi.": 3183,
+     "Inv.": 3183,
+     "Full": 3183
+    },
+    "51": {
+     "None": 3069,
+     "Equi.": 3069,
+     "Inv.": 3069,
+     "Full": 3069
+    },
+    "60": {
+     "None": 2985,
+     "Equi.": 2985,
+     "Inv.": 2985,
+     "Full": 2985
+    },
+    "61": {
+     "None": 3102,
+     "Equi.": 3102,
+     "Inv.": 3102,
+     "Full": 3102
+    },
+    "62": {
+     "None": 3231,
+     "Equi.": 3231,
+     "Inv.": 3231,
+     "Full": 3231
+    },
+    "64": {
+     "None": 1995,
+     "Equi.": 1995,
+     "Inv.": 1995,
+     "Full": 1995
+    },
+    "67": {
+     "None": 2892,
+     "Equi.": 2892,
+     "Inv.": 2892,
+     "Full": 2892
+    },
+    "73": {
+     "None": 3639,
+     "Equi.": 3639,
+     "Inv.": 3639,
+     "Full": 3639
+    },
+    "76": {
+     "None": 2958,
+     "Equi.": 2958,
+     "Inv.": 2958,
+     "Full": 2958
+    },
+    "79": {
+     "None": 2043,
+     "Equi.": 2043,
+     "Inv.": 2043,
+     "Full": 2043
+    },
+    "80": {
+     "None": 1779,
+     "Equi.": 1779,
+     "Inv.": 1779,
+     "Full": 1779
+    }
+   },
+   "expertReference": "expert_time_step of the scene files at the benchmark commit, as each episode's row records it",
+   "protocolChanges": [
+    "Policy serving: this project's worker imports Bench2Dex's run_policy.py, unedited, and takes the place of its REMOTE policy in its process, answering each policy query with one row of joint targets from the task's frozen controller program; run_policy builds the scene, samples the generalization from its seeds, homes the robot, steps the physics, scores each episode and writes its row itself; each channel's summary.json is Bench2Dex's own summary of its rows.",
+    "Cameras: all six of Bench2Dex's cameras (configs/collect/default.yaml: overhead, chest, both wrists and the stereo pair) are rendered with RGB and depth for every observation; a controller gets the cameras it asks for, RGB as JPEG at quality 85 and depth as a 16-bit PNG in millimetres.",
+    "Camera calibration: each camera's intrinsics and lens model as Bench2Dex's renderer reports them, equal to its public camera configuration. The overhead and chest cameras' poses are re-calibrated from their own depth in each episode where a fit passes, starting from the public nominal poses: the overhead camera against the robot's own model at its measured joints, the chest camera against the overhead camera's points, each on its nominal pose until a fit passes, and for the whole episode if none does. A wrist camera's pose is the arm's forward kinematics times its public mount, not re-calibrated.",
+    "Touch: the TacMap tactile rig of Bench2Dex's data collector is built with the cameras where the robot has one.",
+    "Information: a controller reaches the simulator only through the robot tools, which give it the inputs model.inputs lists and no simulator state: not the simulator's pose of the robot base, the table or a camera (a camera's pose is the calibration above), no fact of an object, no success or stage signal while the episode runs.",
+    "Task text: the explorers that wrote the controllers had each task's text, whose \"Scoring\" section states the evaluator's success condition in words; at run time a controller gets the benchmark's instruction alone.",
+    "Exploration checkpoints: since 2026-10-23 an explorer could checkpoint the scene of an interactive exploration episode and rewind to it, the robot's joints and every object's pose written back with the calls Bench2Dex's own replay tools use, the step budget not given back; the gateway of a rehearsal, a development or a formal evaluation neither lists nor admits these tools, so no controller depends on them.",
+    "Touch at run time: every observation carries each TacMap pad's contact pixels and deepest penetration; controllers asked the robot service to stop a hand on contact in tasks 08 (518 robot calls), 34 (199 robot calls) and 44 (408 robot calls); controllers branch on it in tasks 03, 08, 12, 21, 24, 26, 27, 32, 34, 43, 60, 73 and 80; controllers only write it to their logs in tasks 07, 09, 22 and 67; no read of it shows in the controllers' logs of tasks 06, 42, 51, 61, 62, 64, 76 and 79.",
+    "Replays: 67 of the 5,200 episodes were played again with the same index and seed: 60 after an infrastructure failure (the environment did not start in time, stopped answering a robot call, or lost its connection while being set up), and 7 of tasks 44 and 51 that were under way when a restart on the project's side ended them. Each replay counts as it ended; a controller's own failure is never played again.",
+    "Bench2Dex versions: the retests ran under Bench2Dex 322c437; the explorations and the development sets ran under fd90dcc. Between the two, for the tasks of this submission, the task text changed in tasks 07, 08, 27, 32, 60, 64, 73, 76 and 80, the order in which the evaluator checks a task's stages changed in tasks 21, 22, 27, 32, 42, 60 and 64, which changes LSCR but not SR, and the success test changed in task 27 (a ball must be inside a zone in the box's own frame, where before it was within a tolerance of 0.22 m) and in task 80 (the mouse counts as back when my < ky + 0.025, where before it was + 0.015). The touch sensor's code and run_policy.py also changed; their effect here was not checked. The controllers were written for fd90dcc and play unchanged."
+   ]
+  },
+  "coverage": {
+   "evaluatedTaskCount": 26,
+   "evaluatedEpisodeCount": 5200,
+   "expectedFullEpisodeCount": 1300,
+   "expectedFourChannelEpisodeCount": 5200,
+   "completedTaskCount": {
+    "None": 26,
+    "Equi.": 26,
+    "Inv.": 26,
+    "Full": 26,
+    "mean": 26
+   },
+   "missingTaskChannels": {}
+  },
+  "aggregation": {
+   "units": {
+    "sr": "percent",
+    "lscr": "percent",
+    "efficiency": "ratio",
+    "steps": "physics_steps"
+   },
+   "sr": "100 * successes / episodes per task/channel; equal channel mean per task; equal task mean over all 26 settings.",
+   "lscr": "100 * mean episode latched_stage_completion_rate, including failures; equal channel mean per task; equal task mean over all 26 settings.",
+   "efficiency": "expert_time_step / mean successful steps_to_stable_success. Pool successful episodes across all four channels before calculating task mean efficiency. Overall values average task efficiencies over tasks with success; report valid-task counts.",
+   "missing": "null means unreported (NR). Efficiency without successes is null with no-success status. Valid-task counts are null when unreported, and 0 for an evaluated scope without successes.",
+   "scope": "Overall channel aggregates require all 26 settings. Four-channel means require all four channels. Never substitute Full-only scores for means or include duplicate reruns."
+  },
+  "logs": {
+   "repository": "Bench2Dex/Leaderboard",
+   "policyPath": "grimodex",
+   "revision": null,
+   "status": "not-archived"
+  }
+ }
+}
