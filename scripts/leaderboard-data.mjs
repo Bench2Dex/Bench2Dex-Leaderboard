@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -7,6 +8,36 @@ const missingChannel = () => ({ status: "not-reported", episodes: null, successe
 const missingMean = () => ({ status: "not-reported", sr: null, lscr: null, efficiency: null });
 const requireValue = (condition, message) => { if (!condition) throw new Error(`leaderboard.json: ${message}`); };
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
+
+function submissionReadmeUrl(pullRequestUrl, policyId) {
+  if (!pullRequestUrl) return undefined;
+  const path = `leaderboard/${policyId}/README.md`;
+  const anchor = createHash("sha256").update(path).digest("hex");
+  return `${pullRequestUrl}/files#diff-${anchor}`;
+}
+
+const touchWamLinks = {
+  modelUrl: "https://www.phanes-ai.com/touchwam/",
+  contributorUrl: "https://www.phanes-ai.com/",
+};
+
+// Update public links without editing the archived submission metadata.
+const displayLinks = {
+  "HWM-0": {
+    modelUrl: "https://horizonrobotics.github.io/HWM/",
+    contributorUrl: "https://www.horizon.auto/",
+  },
+  "me-dex-1-5": { contributorUrl: "https://www.lixiang.com/" },
+  DexMan: { contributorUrl: "https://www.shlab.org.cn/" },
+  mora_v0: {
+    modelUrl: submissionReadmeUrl("https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/4", "mora_v0"),
+  },
+  "worldscape_policy_2_5-preview": {
+    modelUrl: submissionReadmeUrl("https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/13", "WorldScape_Policy_2_5_Preview"),
+  },
+  "touchwam-preview": touchWamLinks,
+  "TouchWAM-vision-only": touchWamLinks,
+};
 
 function unique(rows, label) {
   requireValue(Array.isArray(rows), `${label} must be an array`);
@@ -65,12 +96,13 @@ export function toRuntimeData(registry) {
     if (model.contributor === "Phanes AI") model.contributor = "PHANES AI";
     if (model.id === "DexMan") model.usesPrivilegedInputs = true;
     const { logs, submission } = entry.evaluation ?? {};
-    model.modelUrl ??= model.resultDetailsUrl ?? model.sourceUrl;
+    Object.assign(model, displayLinks[model.id]);
+    const readmeUrl = submissionReadmeUrl(submission?.githubPullRequestUrl, model.id);
+    model.modelUrl ??= readmeUrl ?? model.resultDetailsUrl ?? model.sourceUrl;
     if (model.modelUrl == null && logs?.status === "archived") {
       model.modelUrl = `https://huggingface.co/datasets/${logs.repository}/tree/${logs.revision}/${logs.policyPath}`;
     }
-    model.modelUrl ??= submission?.githubPullRequestUrl;
-    model.contributorUrl ??= submission?.githubPullRequestUrl ?? model.modelUrl;
+    model.contributorUrl ??= readmeUrl ?? model.modelUrl;
     model.logoAlt ??= "";
     model.updatedAt = [model.updatedAt, entry.evaluation?.publishedAt].filter(Boolean).sort().at(-1) ?? null;
     requireValue(protocolIds.has(model.protocolId), `unknown protocol for ${model.id}`);

@@ -31,10 +31,13 @@ const dateFormat = new Intl.DateTimeFormat("en-US", {
 });
 const { escape } = context.window.BenchResults;
 if (newestFirst.length) {
-  const rows = newestFirst.map(({ date, action = "Added", model, contributor, url, contributorUrl, metric, value }) => {
+  const policiesById = new Map(data.EVALUATION_POLICIES.map(policy => [policy.id, policy]));
+  const rows = newestFirst.map(({ date, action = "Added", policyId, model, contributor, metric, value }) => {
+    const policy = policiesById.get(policyId);
+    if (!policy?.modelUrl || !policy.contributorUrl) throw new Error(`Missing News links for ${policyId}`);
     const dateLabel = dateFormat.format(new Date(date + "T00:00:00Z"));
     const score = metric === "Score" ? value.toFixed(2) : value.toFixed(1) + "%";
-    return `<li class="news-entry"><time datetime="${escape(date)}">${dateLabel}</time><p>${escape(action)} <a href="${escape(url)}">${escape(model)}</a> <span class="news-contributor">(<a href="${escape(contributorUrl)}">${escape(contributor)}</a>)</span> <span class="news-metric">· ${escape(metric)} ${score}</span></p></li>`;
+    return `<li class="news-entry"><time datetime="${escape(date)}">${dateLabel}</time><p>${escape(action)} <a href="${escape(policy.modelUrl)}">${escape(model)}</a> <span class="news-contributor">(<a href="${escape(policy.contributorUrl)}">${escape(contributor)}</a>)</span> <span class="news-metric">· ${escape(metric)} ${score}</span></p></li>`;
   });
   const timeline = `<div class="news-scroll" role="region" aria-label="Policy update history" tabindex="0"><ol class="news-list" role="list">${rows.join("\n")}</ol></div>`;
   html = html.replace('aria-labelledby="news-title" hidden', 'aria-labelledby="news-title"');

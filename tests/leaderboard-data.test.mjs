@@ -28,11 +28,15 @@ test("the registry supplies every policy, task, and named channel", () => {
   assert.deepEqual(data.CHANNEL_LABEL, { none: "None", equi: "Equi.", inv: "Inv.", full: "Full" });
 });
 
-test("archived community entries can link to their results before a project page is published", () => {
-  const policy = toRuntimeData(registry).EVALUATION_POLICIES.find(policy => policy.id === "me-dex-1-5");
-  assert.equal(policy.modelUrl, "https://huggingface.co/datasets/Bench2Dex/Leaderboard/tree/22996849b6f929e1b860ac90e409695b1233a833/me-dex-1-5");
-  assert.equal(policy.contributorUrl, "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/9");
-  assert.equal(policy.logoAlt, "");
+test("models without a project homepage link to the README in their submission PR", () => {
+  const policies = toRuntimeData(registry).EVALUATION_POLICIES;
+  const meDex = policies.find(policy => policy.id === "me-dex-1-5");
+  assert.equal(meDex.modelUrl, "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/9/files#diff-e38f17d58b4317e7a8e7509764288a6461b0a878ed3cc91d189ac6a87c95001d");
+  assert.equal(meDex.contributorUrl, "https://www.lixiang.com/");
+  assert.equal(meDex.logoAlt, "");
+  const dexMan = policies.find(policy => policy.id === "DexMan");
+  assert.equal(dexMan.modelUrl, "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/18/files#diff-0aa11fedbef2f050c3408c62ffa17ea9b8df7222b05f7469d2ca25e8e62c42c1");
+  assert.equal(dexMan.contributorUrl, "https://www.shlab.org.cn/");
 });
 
 test("Full-only results keep their reported channel score and no four-channel rank", () => {
