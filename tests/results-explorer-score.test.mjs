@@ -25,9 +25,10 @@ function page(search=''){
 test('a new visit defaults to Score and the task matrix inherits its model order',()=>{
  const p=page(),html=p.nodes.get('#overview-table').innerHTML;
  assert.equal(p.nodes.get('#ranking-label').textContent,'Sorted by Score ↓');
- assert.equal(p.nodes.get('#ranking-count').textContent,'21 results');
- for(const id of ['#moonshot-updated','#ranking-updated','#task-updated']){
-  assert.match(p.nodes.get(id).innerHTML,/<time datetime="2026-12-08">December 8, 2026<\/time>/);
+ assert.equal(p.nodes.get('#ranking-count').textContent,'22 results');
+ assert.match(p.nodes.get('#moonshot-updated').innerHTML,/<time datetime="2026-12-08">December 8, 2026<\/time>/);
+ for(const id of ['#ranking-updated','#task-updated']){
+  assert.match(p.nodes.get(id).innerHTML,/<time datetime="2026-12-10">December 10, 2026<\/time>/);
  }
  assert.equal(p.nodes.get('#moonshot-input').value,'all');
  assert.equal(p.nodes.get('#table-input').value,'all');
@@ -58,11 +59,11 @@ test('Overall displays checkpoint setup after Type for every policy row',()=>{
  assert.match(html,/>Type<\/th><th[^>]*>Checkpoint<\/th><th[^>]*>Contributor<\/th>/);
  const rows=Array.from(html.matchAll(/<tr data-policy-row="([^"]+)">[\s\S]*?<td class="checkpoint-cell">([^<]+)<\/td>/g),
   ([,id,setup])=>[id,setup]);
- assert.equal(rows.length,21);
+ assert.equal(rows.length,22);
  const ids=setup=>rows.filter(([,label])=>label===setup).map(([id])=>id).sort();
  assert.deepEqual(ids('Single Task'),['ACT','DPC','GR00T_N15','GR00T_N15_TACTILE','GR00T_N17','GR00T_N17_TACTILE','PI05','TouchWAM-vision-only','isovla-1','me-dex-1-5','mora_v0','touchwam-preview']);
  assert.deepEqual(ids('Multi-Task'),['DexMan','HWM-0','gigaworld-policy-06','phoenix-mwa','unitacwam-v1','worldscape_policy_2_5-preview']);
- assert.deepEqual(ids('—'),['gpt6_astra_10x_icl','gpt6_astra_1x_icl','pyrua-dex']);
+ assert.deepEqual(ids('—'),['gpt6_astra_10x_icl','gpt6_astra_1x_icl','grimodex','pyrua-dex']);
 });
 test('Score sorting keeps Agent results in the default table without ranks',()=>{
  const p=page();p.click({rankColumn:'score'});
@@ -125,8 +126,8 @@ test('entering the Agent chart preserves the table view and returning restores t
  const {nodes,context}=page('?moonshot=agent&policy_scope=tactile');
  const chart=()=>nodes.get('#moonshot-chart').innerHTML;
  const table=()=>nodes.get('#overview-table').innerHTML;
- assert.match(chart(),/data-rocket-policy="pyrua-dex"/);
- assert.match(chart(),/data-plot-policy="pyrua-dex" data-rank="1"/);
+ assert.match(chart(),/data-rocket-policy="grimodex"/);
+ assert.match(chart(),/data-plot-policy="grimodex" data-rank="1"/);
  assert.match(table(),/data-policy-row="unitacwam-v1"/);
  assert.doesNotMatch(table(),/data-policy-row="pyrua-dex"/);
  assert.equal(nodes.get('#moonshot-scope').hidden,true);
@@ -139,7 +140,7 @@ test('entering the Agent chart preserves the table view and returning restores t
  input.events.change?.({target:input});
  assert.match(table(),/data-policy-row="worldscape_policy_2_5-preview"/);
  assert.doesNotMatch(table(),/data-policy-row="unitacwam-v1"/);
- assert.match(chart(),/data-rocket-policy="pyrua-dex"/);
+ assert.match(chart(),/data-rocket-policy="grimodex"/);
 
  nodes.get('#moonshot-tracks').events.click?.({target:{closest:()=>({dataset:{moonshotTrack:'policy'}})}});
  assert.equal(nodes.get('#moonshot-scope').hidden,false);

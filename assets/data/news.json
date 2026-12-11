@@ -1,4 +1,5 @@
 [
+  {"date":"2026-12-10","model":"GrimoDex","contributor":"Sharpa","url":"https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/19","contributorUrl":"https://www.sharpa.com/","metric":"Score","value":86.4},
   {"date":"2026-12-08","model":"DexMan","contributor":"Shanghai AI Lab","url":"https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/18","contributorUrl":"https://github.com/Sage-PhysicalAI","metric":"Score","value":68.72},
   {"date":"2026-12-07","model":"HWM-0","contributor":"Horizon Robotics","url":"https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/17","contributorUrl":"https://huggingface.co/HorizonRobotics","metric":"Score","value":67.16},
   {"date":"2026-12-04","model":"TouchWAM-vision-only","contributor":"PHANES AI","url":"https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/16","contributorUrl":"https://github.com/PhanesAI","metric":"Score","value":74.75},

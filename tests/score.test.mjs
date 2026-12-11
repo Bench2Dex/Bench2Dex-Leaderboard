@@ -34,14 +34,17 @@ test('finite summaries cannot hide incomplete task evidence',()=>{
 });
 test('default composite order, ranks, best cell and table column agree',()=>{
  const R=api(),M=R.model,rows=R.overall.ordered(M.group('standard'),state);
- assert.deepEqual(Array.from(rows.slice(0,19),p=>p.id),['touchwam-preview','unitacwam-v1','TouchWAM-vision-only','pyrua-dex','me-dex-1-5','DexMan','HWM-0','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','isovla-1','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
+ assert.deepEqual(Array.from(rows.slice(0,20),p=>p.id),['grimodex','touchwam-preview','unitacwam-v1','TouchWAM-vision-only','pyrua-dex','me-dex-1-5','DexMan','HWM-0','worldscape_policy_2_5-preview','gigaworld-policy-06','phoenix-mwa','isovla-1','mora_v0','GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
  assert.equal(M.aggregateRank('pyrua-dex','score'),null);
- assert.equal(R.overall.rank(rows[3],state),null);
+ assert.equal(R.overall.rank(rows[4],state),null);
+ assert.equal(M.aggregateRank('grimodex','score'),null);
+ assert.equal(M.score('grimodex').value.toFixed(2),'86.40');
  assert.equal(M.taskRank('pyrua-dex','03','sr'),null);
  assert.equal(M.aggregateRank('touchwam-preview','score'),1);
  assert.equal(M.score('touchwam-preview').value.toFixed(2),'79.04');
  assert.equal(M.aggregateRank('unitacwam-v1','score'),2);
- assert.equal(R.overall.rank(rows[0],state),1);
+ assert.equal(R.overall.rank(rows[0],state),null);
+ assert.equal(R.overall.rank(rows[1],state),1);
  assert.equal(M.aggregateRank('TouchWAM-vision-only','score'),3);
  assert.equal(M.score('TouchWAM-vision-only').value.toFixed(2),'74.75');
  assert.equal(M.aggregateRank('me-dex-1-5','score'),4);
@@ -67,7 +70,7 @@ test('default composite order, ranks, best cell and table column agree',()=>{
  const meDexRow=html.match(/<tr data-policy-row="me-dex-1-5">.*?<\/tr>/)[0];
  assert.match(meDexRow,/<span class="policy-type type-wam" title="World Action Model with visuo-tactile modeling">WAM<\/span>/);
  assert.equal(R.overall.columns.at(-1).id,'score');assert.match(html,/colspan="4" class="summary-group"/);
- assert.match(html,/data-rank-column="score"/);assert.match(html,/<strong class="best-value">79\.04<\/strong>/);
+ assert.match(html,/data-rank-column="score"/);assert.match(html,/<strong class="best-value">86\.40<\/strong>/);
  assert.equal(R.overall.label(state),'Sorted by Score ↓');
  assert.match(R.overall.caption,/0\.45×SR.*0\.45×LSCR.*10×Eff/);
 });

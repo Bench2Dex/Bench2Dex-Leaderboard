@@ -16,10 +16,10 @@ test('the policy orbit uses the complete non-Agent Score results',()=>{
 });
 test('the Agent track ranks complete agents and keeps Full-only reports separate',()=>{
  const R=api(),r=R.moonshot.data('standard','agent');
- assert.deepEqual(Array.from(r.plotted,e=>[e.policy.id,e.rank]),[['pyrua-dex',1]]);
+ assert.deepEqual(Array.from(r.plotted,e=>[e.policy.id,e.rank]),[['grimodex',1],['pyrua-dex',2]]);
  assert.deepEqual(Array.from(r.unplotted,e=>e.policy.id),['gpt6_astra_10x_icl','gpt6_astra_1x_icl']);
  for(const e of r.unplotted){assert.equal(e.score,null);assert.equal(e.sr,null);assert.ok(e.fullSr>0);}
- assert.equal(R.moonshot.leader('standard','agent').policy.id,'pyrua-dex');
+ assert.equal(R.moonshot.leader('standard','agent').policy.id,'grimodex');
  assert.equal(R.moonshot.leader('standard','policy').policy.id,'touchwam-preview');
 });
 test('high SR and LSCR cannot rank without Eff., while a complete higher Score advances the rocket',()=>{

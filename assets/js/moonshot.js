@@ -5,8 +5,11 @@
   const R=window.BenchResults,esc=R.escape,api=R.moonshot,$=id=>document.getElementById(id);
   const frame={width:1200,height:690},start={x:78,y:630},end={x:1088,y:82};
   const scoreBreakpoint=50,breakpointFraction=.25;
+  const bracket={near:-12,far:-19,captionY:-26,captionFraction:.37};
+  const tickValues=maximum=>[0,scoreBreakpoint/2,scoreBreakpoint,...Array.from({length:5},(_,i)=>scoreBreakpoint+(i+1)*(maximum-scoreBreakpoint)/5)];
   const moonCaptionBox={x:frame.width-128,y:12,w:104,h:44};
   const labelHeight=26,logoCenterX=35,logoInset=2,inputGap=7;
+  const compactConnectorHeights=3.5;
   const logoSize=rank=>rank===1?30:rank<=3?28:labelHeight;
   const length=Math.hypot(end.x-start.x,end.y-start.y),tangent={x:(end.x-start.x)/length,y:(end.y-start.y)/length};
   const normal={x:-tangent.y,y:tangent.x},angle=Math.atan2(tangent.y,tangent.x)*180/Math.PI;
@@ -37,8 +40,62 @@
     if(near>=margin||far<=-rocket.width-margin||upper>=rocket.height-rocket.noseY+margin)return 0;
     return Math.max(0,(lower+rocket.noseY+margin)/(normal.y-slope*normal.x));
   }
-  function layout(entries,viewport=1200,policyScope="all"){
-    const preferVertical=policyScope==="without-tactile"||policyScope==="tactile";
+  function labelWidth(p,scale){
+    const nameWidth=R.policyName(p.policy).length*(p.rank<=3?7.35:6.8)+(p.variant ? (p.variant.length+1)*5.3 : 0);
+    const scoreWidth=p.inputs ? fixed(p.score).length*6+inputGap+p.inputs.length*5.3 : 0;
+    return (66+Math.max(nameWidth,scoreWidth))*scale;
+  }
+  function projection(box){
+    const x=box.x-start.x,y=box.y-start.y;
+    return {
+      left:x*tangent.x+(y+box.h)*tangent.y,
+      right:(x+box.w)*tangent.x+y*tangent.y,
+      top:x*normal.x+y*normal.y,
+      bottom:(x+box.w)*normal.x+(y+box.h)*normal.y,
+    };
+  }
+  function layoutBelow(points,initialScale,ticks){
+    const perpendicular=normal.x/normal.y;
+    let placed=[],complete=null;
+    for(let attempt=0;attempt<16;attempt++){
+      const scale=initialScale*.94**attempt,gap=.75*scale,logoOffset=logoCenterX*scale;
+      placed=[];
+      for(const p of points){
+        const w=labelWidth(p,scale),h=logoSize(p.rank)*scale;
+        const last=placed.at(-1);
+        const obstacles=[...ticks,...placed.map(label=>pad(label.box,gap))];
+        let best;
+        for(const slope of [0,perpendicular]){
+          if(best&&best.distance<=compactConnectorHeights*h)break;
+          const across=normal.y+slope*normal.x;
+          // Clear the score ticks and let successive ranks descend in small steps.
+          let drop=Math.max((5+logoOffset*normal.x)/across,last?last.box.y+12-p.y:0);
+          for(let step=0;step<=obstacles.length+1;step++){
+            const box={x:p.x-logoOffset+drop*slope,y:p.y+drop,w,h};
+            if(box.x<14||box.x+w>frame.width-14||box.y+h>frame.height-22)break;
+            const hits=obstacles.filter(obstacle=>overlap(box,obstacle)>1e-8);
+            if(!hits.length){
+              const distance=drop*Math.hypot(1,slope);
+              if(!best||distance<best.distance)best={box,distance};
+              break;
+            }
+            drop+=Math.max(...hits.map(obstacle=>{
+              const down=obstacle.y+obstacle.h-box.y;
+              const right=slope>0?(obstacle.x+obstacle.w-box.x)/slope:Infinity;
+              return Math.min(down,right);
+            }))+.01;
+          }
+        }
+        if(!best)break;
+        placed.push({...p,...best,scale});
+      }
+      if(placed.length!==points.length)continue;
+      complete??=placed;
+      if(placed.every(p=>p.distance<=210))return placed;
+    }
+    return complete??placed;
+  }
+  function layout(entries,viewport=1200,splitScore=null){
     // Scores use a 0–100 reference scale; faster-than-expert results stay uncapped.
     const maximum=Math.max(100,Math.ceil((entries[0]?.score||0)/10)*10);
     const point=score=>{
@@ -47,47 +104,54 @@
         : breakpointFraction+(1-breakpointFraction)*(score-scoreBreakpoint)/(maximum-scoreBreakpoint);
       return {x:start.x+(end.x-start.x)*fraction,y:start.y+(end.y-start.y)*fraction};
     };
-    const points=entries.map(e=>({...e,...point(e.score),variant:variantLabel(e.policy),inputs:inputLabel(e.policy)}));
+    const mora=entries.find(e=>e.policy.id==="mora_v0");
+    const lowerScore=mora?.score??splitScore;
+    const points=entries.map(e=>({...e,...point(e.score),variant:variantLabel(e.policy),inputs:inputLabel(e.policy),
+      below:lowerScore!==null && e.score<lowerScore}));
+    const upperPoints=points.filter(p=>!p.below).reverse(),lowerPoints=points.filter(p=>p.below);
     const rocket=points.length?rocketAt(points[0]):null;
     const initialScale=Math.min(1,Math.max(.96,frame.width/Math.max(320,viewport)*.85));
     const axisSlope=tangent.y/tangent.x,connectorSlopes=[0,-normal.x/normal.y];
+    const upperScale=lowerPoints.length ? .84*initialScale : initialScale;
+    const bracketEnd=length*breakpointFraction;
+    const captionCenter=bracketEnd*bracket.captionFraction,captionHalfWidth=viewport<=600?115:70;
+    const captionTop=bracket.captionY-(viewport<=600?24:14);
     let placed=[];
     for(let attempt=0;attempt<16;attempt++){
-      const scale=initialScale*.94**attempt,gap=1.5*scale;
+      const scale=upperScale*.94**attempt,gap=.85*scale;
       placed=[];
-      // Place lower ranks first. Modality views try the vertical ray before the perpendicular one.
-      for(const p of [...points].reverse()){
+      // Place lower ranks first. Try the orbit normal only when a compact vertical line does not fit.
+      for(const p of upperPoints){
         const below=placed.at(-1);
-        const h=logoSize(p.rank)*scale,nameCharWidth=p.rank<=3?7.35:6.8;
-        const nameWidth=R.policyName(p.policy).length*nameCharWidth+(p.variant ? (p.variant.length+1)*5.3 : 0);
-        const scoreWidth=p.inputs ? fixed(p.score).length*6+inputGap+p.inputs.length*5.3 : 0;
-        const w=(66+Math.max(nameWidth,scoreWidth))*scale;
+        const w=labelWidth(p,scale),h=logoSize(p.rank)*scale;
         const logoOffset=logoCenterX*scale,xAtPoint=p.x-logoOffset;
         const minX=below?.box.x??14,maxX=frame.width-14-w;
-        // Preserve some of the actual height gap when adjacent labels do not overlap.
-        const centerGap=below ? Math.max(gap,Math.min(h,(below.y-p.y)/2)) : 0;
-        const maxLabelCenterY=below ? below.box.y+below.box.h/2-centerGap : Infinity;
+        const maxLabelCenterY=below ? below.box.y+below.box.h/2-gap : Infinity;
         const obstacles=placed.map(label=>pad(label.box,gap));
         let best;
         for(const slope of connectorSlopes){
-          if(best&&preferVertical)break;
+          if(best&&best.distance<=compactConnectorHeights*h)break;
           // Keep the right edge of the label above the axis as the box moves up.
-          let rise=Math.max(14*scale,(5*scale-(w-logoOffset)*axisSlope)/(1+slope*axisSlope));
+          let rise=Math.max(7*scale,(3*scale-(w-logoOffset)*axisSlope)/(1+slope*axisSlope));
           rise=Math.max(rise,p.y-h/2-maxLabelCenterY);
           if(slope<0)rise=Math.max(rise,(maxX-xAtPoint)/slope);
           for(let step=0;step<=obstacles.length+1;step++){
             const box={x:xAtPoint+rise*slope,y:p.y-h-rise,w,h};
             if(box.x<minX-1e-8||box.x>maxX+1e-8||box.y<14)break;
-            if(best&&xAtPoint-box.x>=32)break; // Keep the logo close when a vertical connector fits.
             const hits=obstacles.filter(obstacle=>overlap(box,obstacle)>1e-8);
             const shipRise=rocket?rocketClearance(box,rocket,6*scale,slope):0;
-            if(!hits.length&&shipRise<=1e-8){
+            const bounds=projection(box);
+            const bracketHit=bounds.left<bracketEnd+1&&bounds.right>0&&bounds.top<bracket.near+2&&bounds.bottom>bracket.far-2;
+            const captionHit=bounds.left<captionCenter+captionHalfWidth&&bounds.right>captionCenter-captionHalfWidth
+              &&bounds.top<bracket.captionY+6&&bounds.bottom>captionTop;
+            const noteRise=bracketHit||captionHit?(bounds.bottom-(captionHit?captionTop:bracket.far-2)+1)/(normal.y-slope*normal.x):0;
+            if(!hits.length&&shipRise<=1e-8&&noteRise<=1e-8){
               const distance=rise*Math.hypot(1,slope);
               if(!best||distance<best.distance)best={box,distance};
               break;
             }
             // Clear each obstacle by passing above it or to its left.
-            rise+=Math.max(shipRise,...hits.map(obstacle=>{
+            rise+=Math.max(shipRise,noteRise,...hits.map(obstacle=>{
               const above=box.y+h-obstacle.y;
               const left=slope<0?(box.x+w-obstacle.x)/-slope:Infinity;
               return Math.min(above,left);
@@ -98,12 +162,19 @@
         placed.push({...p,box:best.box,scale});
       }
       placed.reverse();
-      if(placed.length!==points.length)continue;
+      if(placed.length!==upperPoints.length)continue;
       break;
     }
+    const tickSize=viewport<=600?22:13;
+    const tickBoxes=tickValues(maximum).map(score=>{
+      const p=point(score);
+      return {x:p.x+normal.x*21-tickSize*.75,y:p.y+normal.y*21+4-tickSize,w:tickSize*1.5,h:tickSize+4};
+    });
+    placed.push(...layoutBelow(lowerPoints,initialScale,tickBoxes));
+    placed.sort((a,b)=>b.score-a.score);
     for(const p of placed){
       p.logo={x:p.box.x+logoCenterX*p.scale,y:p.box.y+p.box.h/2};
-      p.anchor={x:p.logo.x,y:p.box.y+p.box.h};
+      p.anchor={x:p.logo.x,y:p.below?p.box.y:p.box.y+p.box.h};
     }
     const moonCaption=placed.some(label=>overlap(label.box,pad(moonCaptionBox,4)))
       ? {...moonCaptionBox,y:end.y+24}
@@ -111,16 +182,16 @@
     return {labels:placed,points,rocket,maximum,point,moonCaption};
   }
   function scene(){
-    geometry=layout(current.plotted,root.getBoundingClientRect?.().width||1200,scopeKey);
+    const mora=trackKey==="policy"&&scopeKey!=="all" ? api.data(groupKey).plotted.find(e=>e.policy.id==="mora_v0") : null;
+    geometry=layout(current.plotted,root.getBoundingClientRect?.().width||1200,mora?.score??null);
     const {labels,points,rocket,maximum,point,moonCaption}=geometry;
-    const highTicks=Array.from({length:5},(_,i)=>scoreBreakpoint+(i+1)*(maximum-scoreBreakpoint)/5);
-    const ticks=[0,scoreBreakpoint/2,scoreBreakpoint,...highTicks].map(value=>{
+    const ticks=tickValues(maximum).map(value=>{
       const p=point(value),nx=normal.x,ny=normal.y,atBreakpoint=value===scoreBreakpoint;
       const halfLength=atBreakpoint?7:5,labelX=p.x+nx*21,labelY=p.y+ny*21+4;
       return `<g class="moonshot-score-tick${atBreakpoint?" is-scale-break":""}"><line x1="${p.x-nx*halfLength}" y1="${p.y-ny*halfLength}" x2="${p.x+nx*halfLength}" y2="${p.y+ny*halfLength}"/><text x="${labelX}" y="${labelY}" text-anchor="middle">${value.toFixed(0)}</text></g>`;
     }).join("");
     const compressedLength=length*breakpointFraction;
-    const scaleBracket=`<g class="moonshot-scale-bracket" transform="translate(${start.x} ${start.y}) rotate(${angle})" aria-hidden="true"><path d="M 0 34 V 42 H ${compressedLength} V 34"/><text x="${compressedLength/2}" y="63" text-anchor="middle">0–${scoreBreakpoint} · ${breakpointFraction*100}% of orbit</text></g>`;
+    const scaleBracket=`<g class="moonshot-scale-bracket" transform="translate(${start.x} ${start.y}) rotate(${angle})" aria-hidden="true"><path d="M 0 ${bracket.near} V ${bracket.far} H ${compressedLength} V ${bracket.near}"/><text x="${compressedLength*bracket.captionFraction}" y="${bracket.captionY}" text-anchor="middle">0–${scoreBreakpoint} · ${breakpointFraction*100}% of orbit</text></g>`;
     const links=labels.map(p=>`<path class="moonshot-connector" data-link-policy="${esc(p.policy.id)}" d="M ${p.x} ${p.y} L ${p.anchor.x} ${p.anchor.y}"/>`).join("");
     const callouts=labels.map(p=>{
       const size=logoSize(p.rank),x=logoCenterX-size/2,textOffset=(size-labelHeight)/2;
@@ -142,7 +213,7 @@
     const zeroTick={x:start.x+normal.x*21,y:start.y+normal.y*21+4};
     const captionRight=moonCaption.x+moonCaption.w;
     const moonTarget=`<g class="moonshot-target" aria-hidden="true"><circle cx="${end.x}" cy="${end.y}" r="3" fill="#b9852e"/><circle cx="${end.x}" cy="${end.y}" r="7" fill="none" stroke="#a4732c" stroke-opacity=".9"/><text x="${captionRight}" y="${moonCaption.y+18}" text-anchor="end">THE MOON</text><text class="target-value" x="${captionRight}" y="${moonCaption.y+40}" text-anchor="end">${maximum.toFixed(0)}</text></g>`;
-    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. The first 50 points occupy one quarter of the orbit. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}<g class="moonshot-score-ticks">${ticks}</g>${scaleBracket}<text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${links}${ship}<g class="moonshot-points">${markers}</g>${moonTarget}<g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
+    return `<p class="sr-only" id="moonshot-plot-desc">One diagonal Score axis runs from Earth to the Moon. The first 50 points occupy one quarter of the orbit. ${esc(R.scoreFormula)} Efficiency is uncapped. Higher scores are farther along the orbit. All three complete Overall metrics are required. Missing scores remain unranked. The rocket nose marks the highest eligible Score.</p><svg viewBox="0 0 ${frame.width} ${frame.height}" role="group" aria-label="${trackKey==="agent" ? "Agent" : "Policy"} ranking along the Score orbit" aria-describedby="moonshot-plot-desc"><defs><marker id="score-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L6 4 L1 7" fill="none" stroke="#916b32" stroke-width="1.3" stroke-linecap="round"/></marker><linearGradient id="moonshot-trail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#bf9143"/><stop offset="1" stop-color="#956326"/></linearGradient></defs><path class="moonshot-score-axis" d="M ${start.x} ${start.y} L ${end.x} ${end.y}" marker-end="url(#score-arrow)"/>${flight}${links}<g class="moonshot-score-ticks">${ticks}</g>${scaleBracket}<text class="moonshot-score-axis-label" x="${zeroTick.x-16}" y="${zeroTick.y}" text-anchor="end">Score</text>${ship}<g class="moonshot-points">${markers}</g>${moonTarget}<g class="moonshot-labels">${callouts}</g>${points.length?"":'<text class="moonshot-chart-empty" x="600" y="340">No complete Score results.</text>'}</svg>`;
   }
   function inspect(id){
     activeId=id;

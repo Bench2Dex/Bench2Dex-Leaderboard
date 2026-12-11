@@ -2372,8 +2372,14 @@
   "logs": {
    "repository": "Bench2Dex/Leaderboard",
    "policyPath": "grimodex",
-   "revision": null,
-   "status": "not-archived"
-  }
+   "revision": "593c46513a42498b318cc2e88e46fde1768eb230",
+   "status": "archived"
+  },
+   "submission": {
+     "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/19",
+     "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/21",
+     "status": "accepted"
+   },
+   "publishedAt": "2026-12-10"
  }
 }

@@ -13,7 +13,8 @@ export function renderer(fixture=registry,width=1200,track='policy',scope='all')
  const context=vm.createContext({window:{BENCH:toRuntimeData(fixture)},document});for(const source of sources)vm.runInContext(source,context);
  const R=context.window.BenchResults;R.moonshot.render('standard',track,scope);
  const chart=document.getElementById('moonshot-chart').innerHTML;
- return {R,nodes,chart,geometry:R.moonshot.layout(R.moonshot.data('standard',track,scope).plotted,width,scope),models:Array.from(chart.matchAll(/<g class="moonshot-label\b[^>]*>/g),m=>m[0]),rocket:chart.match(/<g class="moonshot-rocket"[^>]*>/)?.[0],reports:document.getElementById('moonshot-unplotted').innerHTML};
+ const mora=track==='policy'?R.moonshot.data('standard').plotted.find(p=>p.policy.id==='mora_v0'):null;
+ return {R,nodes,chart,geometry:R.moonshot.layout(R.moonshot.data('standard',track,scope).plotted,width,mora?.score??null),models:Array.from(chart.matchAll(/<g class="moonshot-label\b[^>]*>/g),m=>m[0]),rocket:chart.match(/<g class="moonshot-rocket"[^>]*>/)?.[0],reports:document.getElementById('moonshot-unplotted').innerHTML};
 }
 test('the figure has one Score axis and no Cartesian axes or grid',()=>{
  const r=renderer();assert.equal(r.models.length,18);assert.match(r.chart,/One diagonal Score axis/);
@@ -29,8 +30,8 @@ test('every anchor follows the piecewise Score scale on the diagonal axis',()=>{
  }
  const ticks=Array.from(r.chart.matchAll(/<g class="moonshot-score-tick[^"]*">[^<]*<line[^>]*\/><text[^>]*>(\d+)<\/text>/g),m=>Number(m[1]));
  assert.deepEqual(ticks,[0,25,50,60,70,80,90,100]);
- const bracket=r.chart.match(/<g class="moonshot-scale-bracket" transform="translate\(78 630\) rotate\([^)]+\)"[^>]*><path d="M 0 \d+ V \d+ H ([\d.]+) V \d+"\/><text[^>]*>0–50 · 25% of orbit<\/text>/);
- assert.ok(bracket,"The compressed segment has a visible bracket and caption");
+ const bracket=r.chart.match(/<g class="moonshot-scale-bracket" transform="translate\(78 630\) rotate\([^)]+\)"[^>]*><path d="M 0 -\d+ V -\d+ H ([\d.]+) V -\d+"\/><text[^>]* y="-\d+"[^>]*>0–50 · 25% of orbit<\/text>/);
+ assert.ok(bracket,"The compressed segment has a bracket and caption above the orbit");
  close(Number(bracket[1]),Math.hypot(1010,548)/4);
  for(const tag of r.models){
   const score=Number(attr(tag,'data-score')),x=Number(attr(tag,'data-score-x')),y=Number(attr(tag,'data-score-y'));
@@ -80,7 +81,7 @@ test('top three Score labels have larger logos and model links remain accessible
  for(const [index,p] of r.geometry.labels.entries()){
   const tag=badges[index],height=Number(attr(tag,'height'));
   close(p.box.x+(Number(attr(tag,'x'))+height/2)*p.scale,p.anchor.x);
-  close(p.box.y+height*p.scale,p.anchor.y);
+  close(p.box.y+(p.below?0:height*p.scale),p.anchor.y);
  }
  for(const tag of r.models){const id=attr(tag,'data-plot-policy');assert.match(r.chart,new RegExp('aria-label="Rank '+r.R.model.aggregateRank(id,'score')));}
  assert.match(r.chart,/target="_blank" rel="noopener noreferrer"/);assert.match(r.chart,/label-score/);
@@ -94,12 +95,12 @@ test('the orbit places input labels beside the Score',()=>{
  assert.doesNotMatch(renderer(registry,1200,'policy','without-tactile').chart,/\+ Tactile/);
  const dexMan=callouts.find(([,id])=>id==='DexMan')[2];
  assert.match(dexMan,/<text class="label-score"[^>]*>68\.72<tspan[^>]*> \+ Privileged inputs<\/tspan><\/text>/);
- assert.match(renderer(registry,1200,'agent').chart,/aria-label="Rank 1\. PyRUA-Dex[^"]*\+ Tactile/);
+ assert.match(renderer(registry,1200,'agent').chart,/aria-label="Rank 1\. GrimoDex[^"]*\+ Tactile/);
 });
 test('partial cards preserve both settings, their Full results and left-to-right budget order',()=>{
  const r=renderer(registry,1200,'agent');
  assert.match(r.chart,/aria-label="Agent ranking along the Score orbit"/);
- assert.equal(r.models.length,1);assert.equal(attr(r.rocket,'data-rocket-policy'),'pyrua-dex');
+ assert.equal(r.models.length,2);assert.equal(attr(r.rocket,'data-rocket-policy'),'grimodex');
  assert.ok(r.reports.indexOf('gpt6_astra_1x_icl')<r.reports.indexOf('gpt6_astra_10x_icl'));
  assert.match(r.reports,/Score: NR/);for(const value of ['26.2%','48.8%','61.5%','72.5%'])assert.ok(r.reports.includes(value));
  assert.doesNotMatch(r.reports,/\stitle=/);assert.doesNotMatch(r.chart,/data-plot-policy="gpt6_astra/);
@@ -111,17 +112,17 @@ test('only policy targets show the inspector; track hover clears it',()=>{
  root.events.pointerover({target:{closest:()=>null}});assert.equal(r.nodes.get('moonshot-inspector').hidden,true);
 });
 
-test('each connector is vertical or perpendicular to the orbit and ends at its logo',()=>{
+test('labels stay on their side of the orbit and connectors end at their logo',()=>{
  for(const width of [390,645,1200]){
   const g=renderer(registry,width).geometry;
   const directions=new Set();
   for(const p of g.labels){
    const projection=(x,y)=>(x-78)*(548/Math.hypot(1010,548))+(y-630)*(1010/Math.hypot(1010,548));
-   for(const x of [p.box.x,p.box.x+p.box.w])for(const y of [p.box.y,p.box.y+p.box.h])assert.ok(projection(x,y)<0);
+   for(const x of [p.box.x,p.box.x+p.box.w])for(const y of [p.box.y,p.box.y+p.box.h])assert.ok(p.below?projection(x,y)>0:projection(x,y)<0);
    close(p.anchor.x,p.logo.x);
-   close(p.anchor.y,p.box.y+p.box.h);
+   close(p.anchor.y,p.below?p.box.y:p.box.y+p.box.h);
    const dx=p.anchor.x-p.x,dy=p.anchor.y-p.y;
-   assert.ok(dy<0);
+   assert.ok(p.below?dy>0&&dx>=0:dy<0&&dx<=0);
    if(Math.abs(dx)<1e-8)directions.add('vertical');
    else{
     close(1010*dx-548*dy,0);
@@ -139,36 +140,41 @@ test('modality views render vertical connectors where labels fit and use the orb
    const r=renderer(registry,width,'policy',scope);
    const links=connectors(r.chart);
    assert.equal(links.length,count);
-   for(const [x,y,anchorX,anchorY] of links){
-    close(x,anchorX);
-    assert.ok(anchorY<y);
+   for(const [index,[x,y,anchorX,anchorY]] of links.entries()){
+    const label=r.geometry.labels[index];
+    assert.ok(label.below?anchorY>y:anchorY<y);
+    if(Math.abs(anchorX-x)>1e-8)close(1010*(anchorX-x)-548*(anchorY-y),0);
    }
+   assert.ok(links.filter(([x,,anchorX])=>Math.abs(anchorX-x)<1e-8).length>=count-2);
   }
  }
  const fixture=structuredClone(registry);
  const leader=fixture.policies.find(p=>p.model.id==='worldscape_policy_2_5-preview');
- Object.assign(leader.overall,{sr:90,lscr:90,efficiency:.9});
+ Object.assign(leader.overall,{sr:100,lscr:100,efficiency:1});
  const r=renderer(fixture,1200,'policy','without-tactile');
  const [[x,y,anchorX,anchorY]]=connectors(r.chart);
  assert.ok(anchorX<x);
  close(1010*(anchorX-x)-548*(anchorY-y),0);
 });
-test('labels follow Score rank up and to the right while ACT stays near its point',()=>{
+test('Mora V0 stays above the orbit and the upper connectors stay compact',()=>{
  for(const width of [320,390,464,645,840,1200]){
-  const g=renderer(registry,width).geometry;
-  const act=g.labels.find(p=>p.policy.id==='ACT'),dp=g.labels.find(p=>p.policy.id==='DPC');
-  const actLength=Math.hypot(act.x-act.anchor.x,act.y-act.anchor.y);
-  const dpLength=Math.hypot(dp.x-dp.anchor.x,dp.y-dp.anchor.y);
-  assert.ok(actLength<1.25*dpLength);
-  const phoenix=g.labels.find(p=>p.policy.id==='phoenix-mwa'),mora=g.labels.find(p=>p.policy.id==='mora_v0');
-  assert.ok(mora.logo.y-phoenix.logo.y>=phoenix.box.h-.01, 'Phoenix-MWA should sit a visible row above Mora V0');
-  for(const [index,p] of g.labels.entries()){
-   assert.ok(Math.hypot(p.anchor.x-p.x,p.anchor.y-p.y)<210, p.policy.id+' connector is too long at '+width);
-   assert.ok(Math.abs(p.logo.x-p.x)<32);close(p.anchor.x,p.logo.x);assert.ok(p.anchor.y<p.y);
-   const higher=g.labels[index-1];
+  const {labels}=renderer(registry,width).geometry;
+  const mora=labels.find(p=>p.policy.id==='mora_v0');
+  const upper=labels.filter(p=>!p.below),lower=labels.filter(p=>p.below);
+  const length=p=>Math.hypot(p.anchor.x-p.x,p.anchor.y-p.y);
+  assert.equal(upper.at(-1),mora);
+  assert.deepEqual(Array.from(lower,p=>p.policy.id),
+   ['GR00T_N17_TACTILE','GR00T_N17','PI05','GR00T_N15_TACTILE','GR00T_N15','ACT','DPC']);
+  for(let i=1;i<lower.length;i++)assert.ok(lower[i].logo.y-lower[i-1].logo.y>=12-1e-8);
+  assert.ok(upper.reduce((sum,p)=>sum+length(p),0)/upper.length<(width===1200?100:105));
+  assert.ok(lower.every(p=>Math.abs(p.anchor.x-p.x)<1e-8));
+  assert.ok(upper.filter(p=>Math.abs(p.anchor.x-p.x)<1e-8).length>=8);
+  for(const [index,p] of upper.entries()){
+   assert.ok(length(p)<140,p.policy.id+' connector is too long at '+width);
+   const higher=upper[index-1];
    if(higher){
-    assert.ok(higher.logo.x>p.logo.x, p.policy.id+' is too far right at '+width);
-    assert.ok(higher.logo.y<p.logo.y, p.policy.id+' is too high at '+width);
+    assert.ok(higher.logo.x>p.logo.x,p.policy.id+' is too far right at '+width);
+    assert.ok(higher.logo.y<p.logo.y,p.policy.id+' is too high at '+width);
    }
   }
  }
