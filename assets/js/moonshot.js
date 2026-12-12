@@ -163,6 +163,8 @@
       }
       placed.reverse();
       if(placed.length!==upperPoints.length)continue;
+      // Keep dense groups close to the orbit while preserving rank order.
+      if(scale>.72 && placed.some(p=>p.y-p.box.y-p.box.h>=140))continue;
       break;
     }
     const tickSize=viewport<=600?22:13;

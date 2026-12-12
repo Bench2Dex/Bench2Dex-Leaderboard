@@ -1850,8 +1850,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "DexWLA-preview",
-      "revision": null,
-      "status": "not-archived"
-    }
+      "revision": "a04a5590d0e5962a8ea65b0d0faf65f8502f867f",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/20",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/22",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-12"
   }
 }
