@@ -19,7 +19,7 @@
   const hasSortableScore=(p,state)=>M.eligible(p.id,"score") && M.aggregateEligible(p.id,state.rankMetric,state.rankChannel);
   const rankable=(p,state)=>!R.isAgent(p) && R.inPolicyScope(p,state.policyScope) && hasSortableScore(p,state);
   function ordered(list,state){
-    const scoped=list.filter(p=>R.inPolicyScope(p,state.policyScope));
+    const scoped=list.filter(p=>(state.includeTaskOnly || !p.taskOnly) && R.inPolicyScope(p,state.policyScope));
     const value=p=>M.aggregateMetric(p.id,state.rankMetric,state.rankChannel);
     const scored=M.sorted(scoped.filter(p=>hasSortableScore(p,state)),{key:state.rankMetric,direction:state.rankDir},value);
     const unranked=scoped.filter(p=>!hasSortableScore(p,state));

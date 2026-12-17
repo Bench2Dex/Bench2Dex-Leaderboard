@@ -1366,7 +1366,8 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "GCWM-DEX",
-      "status": "pending"
+      "status": "archived",
+      "revision": "2f8289899ab157f00db066c5895791106741890a"
     },
     "protocol": {
       "protocolChanges": [
@@ -1381,6 +1382,12 @@
         "Inv.": 104400000,
         "Full": 204400000
       }
-    }
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/21",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/23",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-17"
   }
 }

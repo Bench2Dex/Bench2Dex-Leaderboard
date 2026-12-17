@@ -23,6 +23,7 @@ const touchWamLinks = {
 
 // Update public links without editing the archived submission metadata.
 const displayLinks = {
+  "GCWM-DEX": { contributor: "TermiTech X-Lab", contributorUrl: "https://termitech.cn/" },
   "HWM-0": {
     modelUrl: "https://horizonrobotics.github.io/HWM/",
     contributorUrl: "https://www.horizon.auto/",
@@ -108,6 +109,9 @@ export function toRuntimeData(registry) {
     requireValue(protocolIds.has(model.protocolId), `unknown protocol for ${model.id}`);
     requireValue(isObject(entry.per_task), `per_task must be an object for ${model.id}`);
     requireValue(Object.keys(entry.per_task).every(id => taskIds.has(id)), `unknown task for ${model.id}`);
+    const evaluated = entry.evaluation?.coverage?.evaluatedTaskCount;
+    const protocol = registry.protocols.find(item => item.id === model.protocolId);
+    model.taskOnly = Number.isInteger(evaluated) && evaluated < protocol.taskIds.length;
     data.EVALUATION_POLICIES.push(model);
     const overall = structuredClone(entry.overall ?? missingMean());
     checkMetrics(overall, `${model.id}.overall`);

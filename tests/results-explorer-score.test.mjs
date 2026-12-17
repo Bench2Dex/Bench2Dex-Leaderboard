@@ -27,9 +27,8 @@ test('a new visit defaults to Score and the task matrix inherits its model order
  assert.equal(p.nodes.get('#ranking-label').textContent,'Sorted by Score ↓');
  assert.equal(p.nodes.get('#ranking-count').textContent,'23 results');
  assert.match(p.nodes.get('#moonshot-updated').innerHTML,/<time datetime="2026-12-12">December 12, 2026<\/time>/);
- for(const id of ['#ranking-updated','#task-updated']){
-  assert.match(p.nodes.get(id).innerHTML,/<time datetime="2026-12-12">December 12, 2026<\/time>/);
- }
+ assert.match(p.nodes.get('#ranking-updated').innerHTML,/December 12, 2026/);
+ assert.match(p.nodes.get('#task-updated').innerHTML,/December 17, 2026/);
  assert.equal(p.nodes.get('#moonshot-input').value,'all');
  assert.equal(p.nodes.get('#table-input').value,'all');
  assert.match(html,/data-policy-row="pyrua-dex"[^<]*<td[^>]*><span[^>]*aria-label="Agent track"[^<]*>—/);
@@ -148,4 +147,22 @@ test('entering the Agent chart preserves the table view and returning restores t
  assert.match(chart(),/data-rocket-policy="DexWLA-preview"/);
  assert.match(chart(),/data-plot-policy="HWM-0" data-rank="4"/);
  assert.match(chart(),/data-plot-policy="isovla-1" data-rank="8"/);
+});
+
+test('GCWM-DEX appears only in the task matrix and reports Task 44',()=>{
+ const {nodes}=page('?task_detail=44');
+ for(const id of ['#overview-table','#moonshot-chart','#moonshot-unplotted']){
+  assert.doesNotMatch(nodes.get(id).innerHTML,/GCWM-DEX/);
+ }
+ const html=nodes.get('#task-matrix').innerHTML;
+ const columns=Array.from(html.matchAll(/data-task-sort="([^"]+)"/g),m=>m[1]);
+ const index=columns.indexOf('GCWM-DEX');
+ assert.ok(index>=0);
+ const rows=Array.from(html.matchAll(/<tr data-task-row="([^"]+)"[^>]*>(.*?)<\/tr>/g));
+ assert.equal(rows.length,26);
+ for(const [,id,row] of rows){
+  const cell=Array.from(row.matchAll(/<td\b[^>]*>(.*?)<\/td>/g))[index][1];
+  assert.match(cell,id==='44'?/99\.0%/:/NR/);
+ }
+ assert.match(html,/data-policy-row="GCWM-DEX"/);
 });

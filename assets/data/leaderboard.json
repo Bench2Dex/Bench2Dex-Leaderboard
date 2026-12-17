@@ -48537,6 +48537,1399 @@
         },
         "publishedAt": "2026-12-12"
       }
+    },
+    {
+      "model": {
+        "id": "GCWM-DEX",
+        "label": "GCWM-DEX",
+        "family": "GCWM-DEX",
+        "protocolId": "standard",
+        "inputs": "Vision + Tactile + Proprioception",
+        "usesTactile": true,
+        "usesPerTaskCheckpoints": true,
+        "type": "WAM",
+        "contributor": "Termitech X-Lab",
+        "sourceLabel": "TermiTech",
+        "modelVersion": "GCWM-DEX",
+        "resultVersion": "Task 44",
+        "trainingSetting": "Task-specific fine-tuning",
+        "logoPath": "leaderboard/GCWM-DEX/logo.png",
+        "logoAlt": "TermiTech"
+      },
+      "overall": {
+        "taskCount": 26,
+        "scope": "task-macro",
+        "sr": null,
+        "lscr": null,
+        "efficiency": null,
+        "efficiencyStatus": "not-reported",
+        "efficiencyTaskCount": null,
+        "channelSr": {
+          "None": null,
+          "Equi.": null,
+          "Inv.": null,
+          "Full": null
+        },
+        "channelLscr": {
+          "None": null,
+          "Equi.": null,
+          "Inv.": null,
+          "Full": null
+        },
+        "channelTaskCounts": {
+          "None": 1,
+          "Equi.": 1,
+          "Inv.": 1,
+          "Full": 1
+        },
+        "status": "not-reported"
+      },
+      "per_task": {
+        "03": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "06": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "07": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "08": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "09": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "12": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "21": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "22": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "24": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "26": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "27": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "32": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "34": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "42": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "43": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "44": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "source": {
+                "runId": "GCWM-DEX-44-20261216-none",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/none/per_episode.jsonl",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/none/summary.json",
+                "perEpisodeSha256": "625085a21f8c6c61a31abb7e382e0ec8dc4d00ea926a9d800cb4cdae7934e347",
+                "summarySha256": "f1458ed172c253a56591c01d50e9018b148c42a70a85405c8d235958b9e11a21"
+              },
+              "episodes": 50,
+              "successes": 50,
+              "lscr": 100.0,
+              "efficiency": 0.9942649374016044,
+              "efficiencyStatus": "reported"
+            },
+            "Equi.": {
+              "status": "reported",
+              "source": {
+                "runId": "GCWM-DEX-44-20261216-cov_only",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/cov_only/per_episode.jsonl",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/cov_only/summary.json",
+                "perEpisodeSha256": "09dd811ec1c72066dd84f8b831896a2c4a24fa58e339499595e548630a042e63",
+                "summarySha256": "1603902de30910b0776801242e20d64c1c4cccb3555dff606046adce54054bc8"
+              },
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 99.0,
+              "efficiency": 0.9976109837182304,
+              "efficiencyStatus": "reported"
+            },
+            "Inv.": {
+              "status": "reported",
+              "source": {
+                "runId": "GCWM-DEX-44-20261216-inv_only",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/inv_only/per_episode.jsonl",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/inv_only/summary.json",
+                "perEpisodeSha256": "90f218aeebaf26fb2fab05e4234dca7e977d81e7a781a4bcea8b7af10a1dd3ca",
+                "summarySha256": "485a62d4b195052cdbbe5bcf3ba8be9fa1d8023ec30ba2e0d404fcebd4671643"
+              },
+              "episodes": 50,
+              "successes": 50,
+              "lscr": 100.0,
+              "efficiency": 1.0086414236959436,
+              "efficiencyStatus": "reported"
+            },
+            "Full": {
+              "status": "reported",
+              "source": {
+                "runId": "GCWM-DEX-44-20261216-inv_cov",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/inv_cov/per_episode.jsonl",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/inv_cov/summary.json",
+                "perEpisodeSha256": "b9c4482359c9c801be231368521c078205a03cfaa7a6a5cde8c72892e4d67d96",
+                "summarySha256": "909a6b301c7638255e244875689cf71812e2cc0f4bd016e1c214414d0fef7bca"
+              },
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 98.5,
+              "efficiency": 1.0041429661319763,
+              "efficiencyStatus": "reported"
+            }
+          },
+          "mean": {
+            "sr": 99.0,
+            "lscr": 99.375,
+            "efficiency": 1.0011365829598335,
+            "efficiencyStatus": "reported",
+            "srEpisodes": 200,
+            "lscrEpisodes": 200,
+            "status": "reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "51": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "60": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "61": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "62": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "64": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "67": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "73": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "76": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "79": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        },
+        "80": {
+          "channels": {
+            "None": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Equi.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Inv.": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            },
+            "Full": {
+              "status": "not-reported",
+              "episodes": null,
+              "successes": null,
+              "lscr": null,
+              "source": null
+            }
+          },
+          "mean": {
+            "sr": null,
+            "lscr": null,
+            "efficiency": null,
+            "efficiencyStatus": "not-reported",
+            "srEpisodes": null,
+            "lscrEpisodes": null,
+            "status": "not-reported",
+            "srScope": "four-channel-mean",
+            "lscrScope": "four-channel-mean"
+          }
+        }
+      },
+      "evaluation": {
+        "isTemplate": false,
+        "coverage": {
+          "evaluatedTaskCount": 1,
+          "evaluatedEpisodeCount": 200,
+          "expectedFullEpisodeCount": 1300,
+          "expectedFourChannelEpisodeCount": 5200,
+          "completedTaskCount": {
+            "None": 1,
+            "Equi.": 1,
+            "Inv.": 1,
+            "Full": 1,
+            "mean": 1
+          },
+          "missingTaskChannels": {
+            "03": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "06": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "07": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "08": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "09": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "12": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "21": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "22": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "24": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "26": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "27": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "32": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "34": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "42": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "43": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "51": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "60": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "61": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "62": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "64": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "67": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "73": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "76": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "79": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ],
+            "80": [
+              "None",
+              "Equi.",
+              "Inv.",
+              "Full"
+            ]
+          }
+        },
+        "logs": {
+          "repository": "Bench2Dex/Leaderboard",
+          "policyPath": "GCWM-DEX",
+          "status": "archived",
+          "revision": "2f8289899ab157f00db066c5895791106741890a"
+        },
+        "protocol": {
+          "protocolChanges": [
+            "Task 44 only. One checkpoint (step 12000), 16-action execution window, four channels of 50 episodes each. An earlier checkpoint was also evaluated. This submission reports one complete run, including both failures. The runner supplied anchor files in all channels, including Full. In each channel 45 of 50 anchor source groups were used in training. This describes source overlap, not identical randomized scenes. The generalization split was seen."
+          ],
+          "maxEpisodeSteps": 3183,
+          "dwellTimeS": 0.5,
+          "evaluationProtocol": "reach_and_stop",
+          "baseSeeds": {
+            "None": 104400000,
+            "Equi.": 104400000,
+            "Inv.": 104400000,
+            "Full": 204400000
+          }
+        },
+        "submission": {
+          "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/21",
+          "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/23",
+          "status": "accepted"
+        },
+        "publishedAt": "2026-12-17"
+      }
     }
   ]
 }

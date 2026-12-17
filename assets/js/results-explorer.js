@@ -64,7 +64,7 @@
     else history.replaceState(null,"",url);
   }
   function orderedPolicies(list,key,cid,direction="descending"){
-    return R.overall.ordered(list,{rankMetric:key,rankChannel:cid,rankDir:direction});
+    return R.overall.ordered(list,{rankMetric:key,rankChannel:cid,rankDir:direction,includeTaskOnly:true});
   }
   function matrixPolicies(){
     const ordered=orderedPolicies(metricPolicies(state.metric),state.rankMetric,state.rankChannel,state.rankDir);
