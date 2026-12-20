@@ -1850,8 +1850,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "Gamma-Brain",
-      "revision": null,
-      "status": "not-archived"
-    }
+      "revision": "5f81c2bc5a61d06f44e52163cbfa9121cdf399bf",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/22",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/24",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-20"
   }
 }

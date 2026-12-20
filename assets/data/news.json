@@ -1,4 +1,5 @@
 [
+  {"date":"2026-12-20","model":"Gamma-Brain","contributor":"Gamma Robotics & TeleAI","policyId":"Gamma-Brain","metric":"Score","value":74.84},
   {"date":"2026-12-17","model":"GCWM-DEX","contributor":"TermiTech X-Lab","policyId":"GCWM-DEX","metric":"Task 44 SR","value":99},
   {"date":"2026-12-12","model":"DexWLA-preview","contributor":"Sharpa","policyId":"DexWLA-preview","metric":"Score","value":75.55},
   {"date":"2026-12-10","model":"GrimoDex","contributor":"Sharpa","policyId":"grimodex","metric":"Score","value":86.4},

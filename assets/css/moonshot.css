@@ -42,7 +42,7 @@
 .moonshot-path,.moonshot-path-future,.moonshot-target{pointer-events:none;}
 .moonshot-rocket{filter:drop-shadow(0 3px 3px #193b5b40);pointer-events:none;}
 .moonshot-label{cursor:pointer;outline:none;transition:opacity 150ms ease;}
-.moonshot-label .label-rank{fill:#5d7589;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2px;stroke-linejoin:round;}
+.moonshot-label .label-rank{fill:#506d86;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2px;stroke-linejoin:round;}
 .moonshot-label[data-rank="1"]{--medal-border:#bd851d;--medal-glow:#f4bf4c;--medal-ink:#795219;}
 .moonshot-label[data-rank="2"]{--medal-border:#8895a5;--medal-glow:#c5d5e8;--medal-ink:#3f546b;}
 .moonshot-label[data-rank="3"]{--medal-border:#ad6d45;--medal-glow:#e8a576;--medal-ink:#78492e;}
@@ -51,9 +51,9 @@
 .moonshot-label .label-hit{fill:transparent;}
 .moonshot-label .label-logo-bg{fill:#fbfdff;stroke:var(--medal-border,#93afc5);stroke-width:1.1;filter:var(--medal-shadow,drop-shadow(0 1px 1.5px #173a5526));transition:stroke 150ms ease,fill 150ms ease,filter 150ms ease;}
 .moonshot-label .label-logo-image{pointer-events:none;}
-.moonshot-label .label-name{fill:#213c54;font-size:12px;font-weight:500;letter-spacing:-.01em;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2.2px;stroke-linejoin:round;}
-.moonshot-label .label-variant{fill:#4d697f;font-size:10.5px;font-weight:450;letter-spacing:0;}
-.moonshot-label.is-podium .label-name{fill:var(--medal-ink);font-size:13px;font-weight:800;}
+.moonshot-label .label-name{fill:#193751;font-size:13px;font-weight:550;letter-spacing:-.01em;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2.2px;stroke-linejoin:round;}
+.moonshot-label .label-variant{fill:#405f79;font-size:11px;font-weight:450;letter-spacing:0;}
+.moonshot-label.is-podium .label-name{fill:var(--medal-ink);font-size:14px;font-weight:800;}
 .moonshot-label.is-podium .label-variant{fill:var(--medal-ink);}
 .moonshot-label.is-active .label-name,.moonshot-label:has(a:focus-visible) .label-name{fill:#0a5d86;}
 .moonshot-label a:focus-visible{outline:none!important;}
@@ -121,7 +121,7 @@
 .moonshot-scale-bracket{pointer-events:none;}
 .moonshot-scale-bracket path{fill:none;stroke:#526c81;stroke-opacity:.64;stroke-width:1;vector-effect:non-scaling-stroke;}
 .moonshot-score-axis-label{fill:#74552b;font:650 14px var(--body);letter-spacing:.02em;paint-order:stroke;stroke:#f6f9fbea;stroke-width:3px;}
-.moonshot-label .label-score{fill:#53718a;font:600 10px var(--body);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2px;stroke-linejoin:round;}
+.moonshot-label .label-score{fill:#405f79;font:600 11px var(--body);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:#f2f7fbe6;stroke-width:2px;stroke-linejoin:round;}
 .moonshot-label.is-podium .label-score{fill:var(--medal-ink);}
 .moonshot-inspector{width:190px;}
 .moonshot-inspector dl{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;}

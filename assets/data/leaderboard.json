@@ -49930,6 +49930,1869 @@
         },
         "publishedAt": "2026-12-17"
       }
+    },
+    {
+      "model": {
+        "id": "Gamma-Brain",
+        "usesTactile": false,
+        "usesPerTaskCheckpoints": false,
+        "label": "Gamma-Brain",
+        "variantLabel": "",
+        "family": "Gamma-Brain",
+        "modelVersion": null,
+        "checkpoint": null,
+        "inputs": "Three RGB views (head stereo-left + two wrists), joint proprioception, and task instruction",
+        "protocolId": "standard",
+        "displayOrder": 10,
+        "trainingSetting": null,
+        "resultVersion": null,
+        "updatedAt": null,
+        "evaluationSetting": "26 tasks, four channels, 50 episodes per task/channel; single shared multi-task checkpoint.",
+        "sourceLabel": "Evaluation logs",
+        "sourceUrl": null,
+        "resultDetailsUrl": null,
+        "contributor": "Gamma Robotics & TeleAI",
+        "contributorUrl": null,
+        "type": "Vision-only multi-task world action model",
+        "modelUrl": null,
+        "logoPath": "leaderboard/Gamma-Brain/logo.webp",
+        "logoAlt": "Gamma Robotics & TeleAI",
+        "weightsUrl": null,
+        "codeUrl": null
+      },
+      "overall": {
+        "taskCount": 26,
+        "scope": "task-macro",
+        "status": "reported",
+        "sr": 63.92307692307692,
+        "lscr": 80.87115384615385,
+        "efficiency": 0.9683958963512695,
+        "efficiencyStatus": "reported",
+        "efficiencyTaskCount": 26,
+        "channelSr": {
+          "None": 65.92307692307692,
+          "Equi.": 58.46153846153846,
+          "Inv.": 63.92307692307692,
+          "Full": 67.38461538461539
+        },
+        "channelLscr": {
+          "None": 83.61538461538461,
+          "Equi.": 77.15897435897436,
+          "Inv.": 80.97692307692307,
+          "Full": 81.73333333333333
+        },
+        "channelTaskCounts": {
+          "None": 26,
+          "Equi.": 26,
+          "Inv.": 26,
+          "Full": 26
+        }
+      },
+      "per_task": {
+        "03": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 81.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task03_none",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/None/per_episode.jsonl",
+                "perEpisodeSha256": "d863c0cfbcd5d8443a77c51f526e14e85cd236988ba98e734cc47fddd8a7b1a3",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json",
+                "summarySha256": "5a9a52614d4d325546fcf08cf1271efe90d126794d94b15313a6f863a54d962d"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 82.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task03_equi",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "c9b5c38154626db4f885960a0d2025171b10f4514e7d36e511cc5e8819892e91",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json",
+                "summarySha256": "19c2250deb3848e28c46d5a648ad2489a47be93c5e4d4ae00f5a74b664b416f5"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 94.0,
+              "source": {
+                "runId": "Gamma-Brain_task03_inv",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "3b4ed8adf4c425bd2d5299dcf0f9e31639051f0ab7c92630135401c64ad7b2de",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json",
+                "summarySha256": "0e58119be47a4f4ef0d8d0c38f27d6df72e094035e63d0f9ec9743542d4f3020"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 90.0,
+              "source": {
+                "runId": "Gamma-Brain_task03_full",
+                "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Full/per_episode.jsonl",
+                "perEpisodeSha256": "7fcbfcfb1f53fd91e0212c01264dddfa42a7a453dbdd5f81bba22e239e6aa534",
+                "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json",
+                "summarySha256": "017ff66cedf2561e400e00a6a77d658a063cd3bef1c36dc14de2ebb9f7520ab1"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 47.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 87.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0506156515990415,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "06": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 44,
+              "lscr": 98.5,
+              "source": {
+                "runId": "Gamma-Brain_task06_none",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "dea6f606a4f153e004b0ef67706b31af97893d3e08fc354a8f41549f27793d56",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json",
+                "summarySha256": "cba18afbcf2eca868b8bc636688675f9af24fc6d6662dda98d868d3691c7113e"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 98.5,
+              "source": {
+                "runId": "Gamma-Brain_task06_equi",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "a11c076f52ba7652b5f0f692ca0148c31e0e58146b3387dfae4d90c47cc239c8",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json",
+                "summarySha256": "509eec4a9cdda529e193d4f43c666a57ce49ad6def87ac06bc643270d7c32968"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 98.5,
+              "source": {
+                "runId": "Gamma-Brain_task06_inv",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "e5b309ba9d29ce9be0df78221d956ce0e5116ca2ef0778809362600b728d0187",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json",
+                "summarySha256": "c9a0b105d8b7dd128587c91ddcfe9e028f55f704eaed296fbe489e427ed8bb6a"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 97.5,
+              "source": {
+                "runId": "Gamma-Brain_task06_full",
+                "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "5d9964367301211a42b6246e1d306aac16efa3d716bb433c6c5be0113243b9fa",
+                "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json",
+                "summarySha256": "3227c15881c8c12e4283754ef48aa694af3ea710b232707efdc8f326f80d42da"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 90.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 98.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9280266615394476,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "07": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 98.5,
+              "source": {
+                "runId": "Gamma-Brain_task07_none",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "36eedeed5159f330f43cc322f07aeb6564ea64d3f2d98d144cce8de4f25af6c4",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json",
+                "summarySha256": "ea0101cfa8a6b369d2a3abf289f1ea5e594f51135a052440e0d581764b7bce30"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 98.5,
+              "source": {
+                "runId": "Gamma-Brain_task07_equi",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "a9773d40b7a6df71d6241ab92c57b2837ccaf3e82e0d59074c8b4ac6941bef44",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json",
+                "summarySha256": "61733751a4e391945056149297bec5097016ebefd7c9925f1e2650857fa6b210"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 45,
+              "lscr": 99.0,
+              "source": {
+                "runId": "Gamma-Brain_task07_inv",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "06594334fe8b917662c569c39841addfeea9ba10ad898d807bfa0563d13b2742",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json",
+                "summarySha256": "311a97f90b10dec671ebb50ffbe581a4eb5d6488ac0440f640d5201e4c0c2205"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 99.0,
+              "source": {
+                "runId": "Gamma-Brain_task07_full",
+                "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "f4fd2e889208732ba47b6722f63934e58158fa628cd810b627072f5229294dd8",
+                "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json",
+                "summarySha256": "963793298b65116b259a6b6bcbcbcc5211692d8765ddd77a793149c24d19bbac"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 92.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 98.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.8422934998580756,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "08": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 95.0,
+              "source": {
+                "runId": "Gamma-Brain_task08_none",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "b5e70fcc43efc9af29430082bd700c1bb7cb9a9da69d52f613ec536f8074f129",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json",
+                "summarySha256": "6e2f06d4eaefd3ff68d680ba22e05cd02708541774da2f2bab45b763bce716d0"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 99.0,
+              "source": {
+                "runId": "Gamma-Brain_task08_equi",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "8ee52dbfbf48d50aa5fe4dc0ae642946887ba9ef92807981d99c20dbaddf83be",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json",
+                "summarySha256": "3cc986050ce377750caae2296e2bb938c0d9856080badc668f4de5db568b8f05"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 95.0,
+              "source": {
+                "runId": "Gamma-Brain_task08_inv",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "4fe16d66bd3d77abc53fb9703d81ce2b9cff9a62d8535e277ef0f71730f01b8d",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json",
+                "summarySha256": "d21dda5f153f4775c61112ebd16ef9d0ce9e880ebe3c10b87a9e818e9270c795"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task08_full",
+                "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "176e1a3a9f45d12ea0c8065a300c9987d8c431fcdbbef3a96bd611afc4742b96",
+                "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json",
+                "summarySha256": "7e1622fc96be1eab46b08e68538f4c31cf302428f7bf0796eb2b868e620172f2"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 94.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 96.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.2913891858638586,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "09": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 99.0,
+              "source": {
+                "runId": "Gamma-Brain_task09_none",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "8b37d275ac72466aa3c1a39eeac2525c80086eeb22eec5f4830254f0ab739a94",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json",
+                "summarySha256": "8f059a54f822dc2e8a4f5deaa6a6540c86414c01b329fb5521c27b0378f50240"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 95.0,
+              "source": {
+                "runId": "Gamma-Brain_task09_equi",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "c2997b869d854268e24e0a8c8da083af2c2ead1f87c4332bf7afbd24c7e03623",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json",
+                "summarySha256": "172608b6ee7b0a06583327c954357e7a65191975951dfc7a6bb20cf7301ce362"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task09_inv",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "0124764fbe06c9ba71b3af0ee4e2b83702fed1a796f6e7c4ff359f4b3970c80f",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json",
+                "summarySha256": "c3039cd321572366294d4016e0a38660c90ff59235fa8881f0683dae91101685"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 95.0,
+              "source": {
+                "runId": "Gamma-Brain_task09_full",
+                "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "86cbae3771d9de1216a72b84f5f1265aacbc70f62307ff6a6dd8049848a9006f",
+                "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json",
+                "summarySha256": "9f65a052ca10104f62384e95608ace82808a4a3ced66a25ab15b304c97bf8041"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 79.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 96.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.924650942148308,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "12": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 43,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task12_none",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/None/per_episode.jsonl",
+                "perEpisodeSha256": "24bd492cd4551ed0e4c5f8e9e6f5f802bae51abe86d41db535ae9d5838b534ad",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json",
+                "summarySha256": "2f8c9ff0b611d90d465ef1b19a2b7c22cb6612ea92a4d9f0fcd11d2510d248d7"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 88.5,
+              "source": {
+                "runId": "Gamma-Brain_task12_equi",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "d699cdd004affd3d5091a74dd67d1461cba8750dc6d6557fa25561ade0936df9",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json",
+                "summarySha256": "ce04c9e56ac92ce0b46ca5cca0ce9a27efd5f3fe298bdb9951a630e146ce8009"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 92.0,
+              "source": {
+                "runId": "Gamma-Brain_task12_inv",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "cd6a0fa3751751957fb5357b48270f7405999eb4160d9911b26a0d822a378abc",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json",
+                "summarySha256": "10da7ce4e678952fe03559eced0e29a5aef1c4d97cf6aef17f84674d3483c523"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task12_full",
+                "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/per_episode.jsonl",
+                "perEpisodeSha256": "2423f2a25deb5dd6e37f5e935ee4a7ffb32828b539429b8f5c0b218d630b551c",
+                "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json",
+                "summarySha256": "50fd31005e1b8280bddd17d538c9bd835bbbb86bf9c8d2a2ff4f94a0312575f7"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 85.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 94.125,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9652620364213446,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "21": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task21_none",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "cc630857c81f02e09f1f7eb46afbb1b8769eedd3633616463872a2b79d9bb96c",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json",
+                "summarySha256": "0e65a0011dac27f79708ee4f3c2216b314d1f914317eb6e13c6478a1ca8bf30b"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 44,
+              "lscr": 98.0,
+              "source": {
+                "runId": "Gamma-Brain_task21_equi",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "a000cca49239c28f8945a2abb4251570225b45999f07b7a4416d7aa1efe28fb1",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json",
+                "summarySha256": "fca692f37fd5b2a0cd50a368d87670f6d1f8d8f4c0818f9af026fb2e6d199d30"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 40,
+              "lscr": 97.33333333333334,
+              "source": {
+                "runId": "Gamma-Brain_task21_inv",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "a98544da188ba582d408bdd99679ab1a86ada8c15cfefc816cccba33efb922bd",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json",
+                "summarySha256": "507812f4ecb1fb67dbd1add67bd7dae928159a304007b826218bb81ab3dfa520"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 47,
+              "lscr": 98.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task21_full",
+                "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "adf6221db28eed32446f26eda375e89ddea8a3a81cf57d10df70c23a610ae546",
+                "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json",
+                "summarySha256": "fccedba670250b3cc57802f92675abb2df785d2b34130c5bbf9915dc618f7405"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 85.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 98.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9199169962531224,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "22": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 23,
+              "lscr": 65.5,
+              "source": {
+                "runId": "Gamma-Brain_task22_none",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "fc54e4f11a69ee73f9a4dffb80bb3dfd92518fa6cdc788e2f9fa7d65092830e0",
+                "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json",
+                "summarySha256": "ebd92cdfc780eea66c2d3c03fa90d9d13eb61d14845f3af2bebbd026d6a7f87f"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 31,
+              "lscr": 71.0,
+              "source": {
+                "runId": "Gamma-Brain_task22_equi",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "ee8b51f8705dd59a3cf9b1d9c820ad5641301f875d8f61444f1935640552d354",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json",
+                "summarySha256": "822bc300582bb11ea6c0550cf553133e2418fab741831a1d60bc41e6ab61ede4"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 26,
+              "lscr": 69.5,
+              "source": {
+                "runId": "Gamma-Brain_task22_inv",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "6dd02b22836b29c2d94ab5d64d587d1d5964ada69896e94493ff46f6509313ce",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json",
+                "summarySha256": "b1da9f0056558add7e3214632b5e0fe0e4fbb47705eb9c383c9c2e03627aa2e0"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 31,
+              "lscr": 70.0,
+              "source": {
+                "runId": "Gamma-Brain_task22_full",
+                "perEpisodeFile": "per_task_eval/22_tool_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "77f446f06baed1a2f433d134e6c6e4769d515740078095e30ff85bce53c17bb1",
+                "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json",
+                "summarySha256": "11627be8ca50170b4bef2daf3aef10fe4b94c3a4722674c5a4f9fc90a2c340b0"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 55.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 69.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9083043734442828,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "24": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 26,
+              "lscr": 83.5,
+              "source": {
+                "runId": "Gamma-Brain_task24_none",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/None/per_episode.jsonl",
+                "perEpisodeSha256": "83794860e487420d7791c74d6c969738b796a14c45034ff78a4cde51d1e5b1e7",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json",
+                "summarySha256": "d4c3b3050a4eef615b578081b57894c1e47ef30186a3493647fd7045b1c8ec96"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 70.5,
+              "source": {
+                "runId": "Gamma-Brain_task24_equi",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "b9bc6b195994ba14898377e266ed9346ab4831ac2fa852d84411930f101a4cea",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json",
+                "summarySha256": "513701e82611d5305edc0129fd791e277a590d6636caa9bbfc07cc5a286278fd"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 29,
+              "lscr": 90.0,
+              "source": {
+                "runId": "Gamma-Brain_task24_inv",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "99847cacce71657b05555143713d4fb63e8ada1632161dcc32b3016322087a26",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json",
+                "summarySha256": "0ad660b6d264273b7d2d846f9fb5531108806732babfc03cb9964083d51647a7"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 29,
+              "lscr": 86.0,
+              "source": {
+                "runId": "Gamma-Brain_task24_full",
+                "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Full/per_episode.jsonl",
+                "perEpisodeSha256": "8bfda67bf0398ffc1dff7b65f00b352345f1b557342fbe96d68fce8bc88c5020",
+                "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json",
+                "summarySha256": "aaa3066af580fe7a5148a12047e5984508c7d9297ca27be128d8370690254b04"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 51.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 82.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0023587461670376,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "26": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 29,
+              "lscr": 80.0,
+              "source": {
+                "runId": "Gamma-Brain_task26_none",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/per_episode.jsonl",
+                "perEpisodeSha256": "2ab004f40cd9d64b6bfb8568e39f20dd8b4ea90b407c4636f7ccafb09e264042",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json",
+                "summarySha256": "7fccff9cac6a18f938b83df6fa63897afc87f37d267a61fe00af3cb34f8ddc73"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 17,
+              "lscr": 55.50000000000001,
+              "source": {
+                "runId": "Gamma-Brain_task26_equi",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "19f4e16d103ad3fd3b6e7c7642f3aedcaa27ce5e6011513660d63beebeb1d50f",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json",
+                "summarySha256": "10452e2b5a53dbddf99b2cf87db614bcd41d3efa1fc88fa068b6153bbca09fac"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 70.0,
+              "source": {
+                "runId": "Gamma-Brain_task26_inv",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "8155beab57ba5fd2043b452f124dde440cf4a61598362f405ac309ed856a3a22",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json",
+                "summarySha256": "1646d8984068922b31c5d5d59c153b87bfa6b305cf2fa98c0117eabc9e28b3e9"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 20,
+              "lscr": 66.5,
+              "source": {
+                "runId": "Gamma-Brain_task26_full",
+                "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/per_episode.jsonl",
+                "perEpisodeSha256": "27863b19402aa577c48d34b53aa08d500092caa20eb7d4e870fea90399376ea4",
+                "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json",
+                "summarySha256": "7420049d2d61627e49c69f6229f663eac3671b5e0c1dad864d9450728ac1fe3d"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 45.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 68.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9508675954173009,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "27": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 63.0,
+              "source": {
+                "runId": "Gamma-Brain_task27_none",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "10ec0373cb571d2e3723ba2cb7d89ed5d7393ab60905fa2f693d0f47e8678e80",
+                "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json",
+                "summarySha256": "8ecc237a1e4594426d1ef1b356aa957331a8f639f5ed12a45bdea332c4ae546d"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 17,
+              "lscr": 58.5,
+              "source": {
+                "runId": "Gamma-Brain_task27_equi",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "af905e29389af042e4077d530bece7b010ff50f146b6ff7ced55d350d8aba87c",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json",
+                "summarySha256": "1013f30aec878834815272eecec19d190ab9bc9b62a4a9c9c78a2953abe33dec"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 56.99999999999999,
+              "source": {
+                "runId": "Gamma-Brain_task27_inv",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "5c4cd0a37e782bc4dcfa7238c2cf1088a287c6f7f089b5b5a194b3d487779d95",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json",
+                "summarySha256": "0cb9d956232e4376568800ceed0fffaca5199652db040567ee87f50256a0abcb"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 65.5,
+              "source": {
+                "runId": "Gamma-Brain_task27_full",
+                "perEpisodeFile": "per_task_eval/27_ball_box_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "0df6f5273a8cf3cfc567937c0f7d8a88e1ebd8ffa31c24354078c7a7eeb77054",
+                "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json",
+                "summarySha256": "9193057f292232721dbb702f7144ba2de943e728ea66a912116ff6557d0d0da0"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 38.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 61.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9059943146706216,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "32": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 17,
+              "lscr": 50.0,
+              "source": {
+                "runId": "Gamma-Brain_task32_none",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/None/per_episode.jsonl",
+                "perEpisodeSha256": "36eae7398300f23d4cb917ed30ce43366f55119e6a89f09f5ff66a050ec23821",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json",
+                "summarySha256": "6af7d543a15ec154eaf2f402a8ed496f6caa906eeb2a8fb5f5268450152abd43"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 10,
+              "lscr": 40.0,
+              "source": {
+                "runId": "Gamma-Brain_task32_equi",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "12df9055f282c0575a4ae43cf5c6b564c0748ae1c271a172fbf8fbb61f8f5deb",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json",
+                "summarySha256": "4292fdb3faeb67c39d604da092a95f0067a0c11453ba00945b738a41de7ab309"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 11,
+              "lscr": 43.0,
+              "source": {
+                "runId": "Gamma-Brain_task32_inv",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "71c6dd7b2fb7930e644c88cf92bea5ac31cab8b3f67e63e232374b225239338e",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json",
+                "summarySha256": "6e57b2c717e9d08f5d6554e54bf2846d9aaedea242bd9478502815f4e8b22284"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 16,
+              "lscr": 50.5,
+              "source": {
+                "runId": "Gamma-Brain_task32_full",
+                "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/per_episode.jsonl",
+                "perEpisodeSha256": "5efcc556e6b02f09a20ff60fd97817f2d3139731eb2ca8741fedb29eae5dbd6d",
+                "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json",
+                "summarySha256": "fd82152db8037f2197788e26af8470c7be2f99b3b7ebcf26c6e89591887f66c0"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 27.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 45.875,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9021896950908449,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "34": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 35,
+              "lscr": 86.0,
+              "source": {
+                "runId": "Gamma-Brain_task34_none",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "08d125724c76858d426118e1edff2b8da755d2e052b6c5ee009882bda98518e3",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json",
+                "summarySha256": "73609ade91a0f9cca2bfc245354a90fd59abbe23393f42b44178a1893888b453"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 27,
+              "lscr": 76.8,
+              "source": {
+                "runId": "Gamma-Brain_task34_equi",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "d146772370c732a0b12b4d4d6adb5b6af9b0d488b39621e824531f380557eff9",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json",
+                "summarySha256": "85d89547cdf069e6a84c8813ee28df448fcb137603c6d65e4c1f3efb0a321ce2"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 86.4,
+              "source": {
+                "runId": "Gamma-Brain_task34_inv",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "0f36099484686d1bf337062b8ead935bbf6be58ac65bf9d74d7a8ecebf30799a",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json",
+                "summarySha256": "f6ec07e4bd6f97d105eb3e0e14d6743b6622958305f36ebdb4c9d3e53486f87f"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 82.39999999999999,
+              "source": {
+                "runId": "Gamma-Brain_task34_full",
+                "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "c1136b104183b7decb898e03df642af386153d86383d2c4ca36c7d273d684ba4",
+                "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json",
+                "summarySha256": "e03dba1350ca6f874a995c054e557260570be701f71de75959b244c917afc36c"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 66.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 82.9,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0196997124906826,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "42": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 30,
+              "lscr": 89.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task42_none",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/None/per_episode.jsonl",
+                "perEpisodeSha256": "6bca229d282eb792c3bdb59f5a8a2f4a08535641a1320d421ced38b83b5cc080",
+                "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json",
+                "summarySha256": "88e41a413640bd1136914d264460c26f5de8c00992829d52f99d852470833116"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 82.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task42_equi",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "3c1f2c2c645807b000354ed4402d120191647d0bf1649fa687c52366941f0fcc",
+                "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json",
+                "summarySha256": "157d02499b3d8a6a56bb4614f31be3dd2c2f281a44d6c0f1cfbb7621fbd6b154"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 32,
+              "lscr": 96.0,
+              "source": {
+                "runId": "Gamma-Brain_task42_inv",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "4fd5fe49ff54b6430ffc8d93660394a3ad5b13f0621f781d75624965f9b81f62",
+                "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json",
+                "summarySha256": "25cc877570840149bbdb00ada6de32d599d40a204e681d691b4f92425d5ea1ef"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 29,
+              "lscr": 86.0,
+              "source": {
+                "runId": "Gamma-Brain_task42_full",
+                "perEpisodeFile": "per_task_eval/42_trash_disposal/Full/per_episode.jsonl",
+                "perEpisodeSha256": "a73b38a5abf0c57eba81b126642f61092df938b60a34a7a8b1f5a7fe813131da",
+                "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json",
+                "summarySha256": "05c316034e8a2f7a87abf70cfd457aad3766e1ec3b135bc5d9d874ddc0a2b499"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 57.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 88.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.924890288170386,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "43": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 38,
+              "lscr": 85.5,
+              "source": {
+                "runId": "Gamma-Brain_task43_none",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/per_episode.jsonl",
+                "perEpisodeSha256": "b927afdf577bfc709867e46ec2562e742d4cfc397c9d42cd254bdfedfbb6cd91",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json",
+                "summarySha256": "40a4813bf3053387f27108ce92e7558fab42bee3e7f645ebdfa43b5a131b2cdc"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 72.0,
+              "source": {
+                "runId": "Gamma-Brain_task43_equi",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "f5964eeacd599e85f552e4981b1bdb1e79c5b894b9fe940a477a416420e7bebb",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json",
+                "summarySha256": "f7fcf2f7ca87194d5c2c5ebed6b66cfcfa029d4be43aa2c17b3095969c6c1a92"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 77.5,
+              "source": {
+                "runId": "Gamma-Brain_task43_inv",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "e3e629b85d2695feee11a1ab1c6f6780033ea584c2b64c29309089d93a4a0688",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json",
+                "summarySha256": "23098969561637ccb4998dd75b6a5ec1d306a5360b0e548811129e3b6956c76a"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 88.0,
+              "source": {
+                "runId": "Gamma-Brain_task43_full",
+                "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/per_episode.jsonl",
+                "perEpisodeSha256": "18052a03e435b97233a1382236e614fe0f7f596d581b0541aa157cb5db34a650",
+                "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json",
+                "summarySha256": "c6e951ad1ca91d07b04854515ba9a31c4c237c79ddfd1be92e93dea91aea1d28"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 62.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 80.75,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9519183527625174,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "44": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 99.5,
+              "source": {
+                "runId": "Gamma-Brain_task44_none",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "9a07c052bd8b5eadee979e07737334c56e061e6150736d8b233f96ff9318957d",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json",
+                "summarySha256": "f13f1c435d81c8af73137fde4f4426059eee2e0b733c7fd1525d93e0686c5407"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 44,
+              "lscr": 94.0,
+              "source": {
+                "runId": "Gamma-Brain_task44_equi",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "88b3b735dd30fd5e1df1f179e4de38f45df826101f81d7f885296397904b26d8",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json",
+                "summarySha256": "09d87896b51bb77d8c30e6ca651ced95f06e105fd6fd12cb4a8a6d70c64f155d"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 49,
+              "lscr": 99.0,
+              "source": {
+                "runId": "Gamma-Brain_task44_inv",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "929e8cb6817c30a84071315802d9dcd39ee8a17269c77e2d82e41a91e589a178",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json",
+                "summarySha256": "2b54693ee583570adc267223856684db8dd463076655bc64d4091c3a80d51ae2"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 48,
+              "lscr": 97.0,
+              "source": {
+                "runId": "Gamma-Brain_task44_full",
+                "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "4aa107ee772fc6898f9b66d707400e9c3c6842d0409938442a5a5db7029d7d73",
+                "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json",
+                "summarySha256": "9a819a8a67200695dd6581c940299dc1f5e92933f02aa2761b2544e9aa349bd9"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 95.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 97.375,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0187538849498936,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "51": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 86.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task51_none",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/per_episode.jsonl",
+                "perEpisodeSha256": "954a965d2b8a04fce050eff0e1fed9554518ef2b4f92dc030699d311eac7986f",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json",
+                "summarySha256": "3ddb5ac0b713b2244db60956146949846a73631c16ca03f7debc3cb03f9ba7d3"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 41,
+              "lscr": 87.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task51_equi",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "983bc90000946bc23a05bb37dcad44f93dca5c134d69ee53969297f980a4860f",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json",
+                "summarySha256": "148dc32f5dd656567ddc70654a3803a32b3f8c7e5fe1417d33ad1b0d95d57779"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 42,
+              "lscr": 91.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task51_inv",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "7ce219df98aafa79edf7449264346a32abfd91b7025aec45f6d95fc58a957c75",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json",
+                "summarySha256": "c7611d25d32412c1cc902427e4b3ef4d673f408842db8c82b93c9c4a491ece53"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 43,
+              "lscr": 88.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task51_full",
+                "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/per_episode.jsonl",
+                "perEpisodeSha256": "215c3eb26bd5817f9c3cc9f1dcfb75abe87314cbdf33aaa8a2d68bda6dd4430f",
+                "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json",
+                "summarySha256": "c8cf2c89391c3c884f0377b5e66a67bfe002e01233e7fd87e2312ec3d12adb1b"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 82.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 88.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0931823039110922,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "60": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 38,
+              "lscr": 90.0,
+              "source": {
+                "runId": "Gamma-Brain_task60_none",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/None/per_episode.jsonl",
+                "perEpisodeSha256": "f62d10867783a82dcea14ba7395b3cdb799e56d862b332b15a74898dfefa05cf",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json",
+                "summarySha256": "3b62982f7e38c06f02524997ca291feacf7dfc4d28995703b52a24ab847b9a2a"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 91.5,
+              "source": {
+                "runId": "Gamma-Brain_task60_equi",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "d8315135e9ee0b7b9becf47eff3e11ee754bec6c20a7cc987e95370a1ff8ceb4",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json",
+                "summarySha256": "9b5097c232d1aa4530ed3f55045271cde712b0d2507c6be3118df464f6201309"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 92.5,
+              "source": {
+                "runId": "Gamma-Brain_task60_inv",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "77fb73e60ace69b808f5b52e516fc6fb0dbcde754ae1635a619e2056e885b5e7",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json",
+                "summarySha256": "96a221c853c76e3bd0242ec30aebc975dbcf35c6ba977a5c66987026238647a2"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 91.5,
+              "source": {
+                "runId": "Gamma-Brain_task60_full",
+                "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/per_episode.jsonl",
+                "perEpisodeSha256": "92e866707bb385dacc7ce8f6eb6876c93691db19d49ad522028e7efc9480800d",
+                "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json",
+                "summarySha256": "782eac69a4946e6b839fe9a5c3c1606940abb315514255b977ae0b5b4845c52a"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 74.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 91.375,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9541392644260844,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "61": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 81.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task61_none",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/None/per_episode.jsonl",
+                "perEpisodeSha256": "42e830c9ef3893fcc36692c1d8c412298a21e8dca84541dd427eb3f4c9e0aa0e",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json",
+                "summarySha256": "a1eb94cc48b78915b176c84855c08e12224689c62bf5e66b1a77c163f3cda01a"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 30,
+              "lscr": 74.0,
+              "source": {
+                "runId": "Gamma-Brain_task61_equi",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "82a1a3dc6479633a0e0d6ddcb088de31dbe970b1c115dc0c2962163c719ed7f9",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json",
+                "summarySha256": "74b40be4b02e2130563f114ae6a7c05e8d4fda6187e08dbbf3d25c86ebe68c31"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 80.0,
+              "source": {
+                "runId": "Gamma-Brain_task61_inv",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "1bb0d443b7d1d124baa4495104a1f35b5ee7d385502360c5d080b4aa41d3bfbd",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json",
+                "summarySha256": "e79e8dbf4b688df6f89919bdf9132c7550df0f58484ac5373d03b7f1fcc45e84"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 78.0,
+              "source": {
+                "runId": "Gamma-Brain_task61_full",
+                "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Full/per_episode.jsonl",
+                "perEpisodeSha256": "7406af167346fa114111862e3a27476fa623ed75fc95d2447781be59e430f239",
+                "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json",
+                "summarySha256": "eb85e09273caa451232e830f15f65498e07a07f850774f5c7e36b34e7179dad8"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 68.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 78.33333333333333,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9508495043007952,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "62": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 87.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task62_none",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/None/per_episode.jsonl",
+                "perEpisodeSha256": "8e6a91f0be223d9d0bb35b926b24a41f8ea77f6880ea85df21ae46c4c7897c4b",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json",
+                "summarySha256": "dd212f503ff14619dafca85b88cfb6a9131422db1dd8afc474d823b1fb10ec09"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 84.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task62_equi",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "0b770464360de82b0adf78d02c7f76065a2576d655e1a59d3ccf9303c9216ecf",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json",
+                "summarySha256": "e2d4b4a32966c33a36284601a1bf88b47a64b5daa86d4ba917488f4ba9924c6e"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 38,
+              "lscr": 89.33333333333333,
+              "source": {
+                "runId": "Gamma-Brain_task62_inv",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "05e38efe66c94022cbd198444086f7e1d97f65ed3cbdc70599b0442ea2185dc2",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json",
+                "summarySha256": "79399e7b018feaf71db8e0d7da0148df64318a174e0396122f3fd080ff2598e3"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 44,
+              "lscr": 88.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task62_full",
+                "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Full/per_episode.jsonl",
+                "perEpisodeSha256": "2210c471877ebf886e9c2a221e6d563c417480f2509df7065ab801caf9c1ff32",
+                "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json",
+                "summarySha256": "a3d533b5bc9d56f3031fd9cf0cdc666bfe8407a7b20941a17914c52172fcce50"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 79.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 87.5,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9758036075247082,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "64": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 28,
+              "lscr": 77.0,
+              "source": {
+                "runId": "Gamma-Brain_task64_none",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/None/per_episode.jsonl",
+                "perEpisodeSha256": "2d4bc762db2a2c02d57c5ce2c8c6871848afc55a7e802e89fe10b879793b4e69",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json",
+                "summarySha256": "8a664c7b8600f217e713753279191d6a6f9d99e88dd1786a99234292bbdb233a"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 21,
+              "lscr": 66.5,
+              "source": {
+                "runId": "Gamma-Brain_task64_equi",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "8deb80886aa8836b8173b927eddc741ae6584433a876ffc85ffea834288e37c4",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json",
+                "summarySha256": "e6f0a77d86568567e55495305753d80bbe9dd856604fb54b39bc294ad949edef"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 19,
+              "lscr": 48.5,
+              "source": {
+                "runId": "Gamma-Brain_task64_inv",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "0ce96e00797440a3f82d1d5931f6b2e618c3d455aa3d3edfe07fb75b65939cfd",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json",
+                "summarySha256": "0cdd74595618b061f927b133aa27157ae2df6a07cf0929d7c37bfae866c47257"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 26,
+              "lscr": 64.0,
+              "source": {
+                "runId": "Gamma-Brain_task64_full",
+                "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Full/per_episode.jsonl",
+                "perEpisodeSha256": "ea41d881007b494a9f0a664f0c418f73b8cb027ee650d76a0e279cae14abaa4a",
+                "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json",
+                "summarySha256": "c0155d13c99e9069e96004f9b7fde8050ed97be4e96666721430343f46e1288a"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 47.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 64.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.7622226154231011,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "67": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 33,
+              "lscr": 74.0,
+              "source": {
+                "runId": "Gamma-Brain_task67_none",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/None/per_episode.jsonl",
+                "perEpisodeSha256": "f82a4c35b4fde9979741b4dc9d777197cbad38f43133bcb81e6d7552a8f0fec3",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json",
+                "summarySha256": "322f86acda2ae54bf4d6b813a15e9ab419fcb304f0ecd7d254651c7ce27cb342"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 26,
+              "lscr": 70.0,
+              "source": {
+                "runId": "Gamma-Brain_task67_equi",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "15d2dc5744f2ed94b32e5c2303212c360ec9a4f4f2ec24db754f0479ce175f4a",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json",
+                "summarySha256": "a5c82ddd38b44eb08a34bb988dc83e6e9233c66e630ae5225aa68aae5afcbb9e"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 39,
+              "lscr": 87.0,
+              "source": {
+                "runId": "Gamma-Brain_task67_inv",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "a2ee9fa46726c5f8e58090a45a52b6e556f631203ddc644c9a3af24d85e4d31d",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json",
+                "summarySha256": "dee287c5360e7cb31b69dd5a7083dbbad82219a1713c3f32e10a2703474f6c07"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 38,
+              "lscr": 85.5,
+              "source": {
+                "runId": "Gamma-Brain_task67_full",
+                "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Full/per_episode.jsonl",
+                "perEpisodeSha256": "211e7f3739a8d1da7eec493b127199307a672e6dc45e037058628834998652fc",
+                "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json",
+                "summarySha256": "15fc49a9d74e536b985de836221b323b09bfe744a9d345b247f2db6b6919ac4d"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 68.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 79.125,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.947591341115247,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "73": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 8,
+              "lscr": 80.5,
+              "source": {
+                "runId": "Gamma-Brain_task73_none",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
+                "perEpisodeSha256": "499deba696cf3377de0afb0255c99c4a1411dab920c9e7b60532ba1116c3b4df",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json",
+                "summarySha256": "43255afea04118cf5d0b1b0a7f71912e6cf889494cd63ad6235dfd45ce10d69d"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 0,
+              "lscr": 49.0,
+              "source": {
+                "runId": "Gamma-Brain_task73_equi",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "5ceeefc3b53d229d9ba60fcc18425092ee782d784647c1550efcfef2e3e4cc82",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json",
+                "summarySha256": "61eb58e6693f7163312b72cfe864e867a4c6c584c4156b749f502bf7cd6c3f1b"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 1,
+              "lscr": 49.5,
+              "source": {
+                "runId": "Gamma-Brain_task73_inv",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "14f99fe315212c85b4e6f800b16234334941274f1d999811e84a50b175fd477b",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json",
+                "summarySha256": "0652653f2bd74e7fc77ab7642baeed41c7495246d57dc8d916706b3855de03d2"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 2,
+              "lscr": 48.5,
+              "source": {
+                "runId": "Gamma-Brain_task73_full",
+                "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
+                "perEpisodeSha256": "34bb2e43ae2b6b0c42e44e6587979bea8561bc45c80dcb90c35e8f26ef62ad93",
+                "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json",
+                "summarySha256": "c40e7693dd1b3163e81581f40e1b033405b2dbdb2fb91098c17c51e3b12b3e2e"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 5.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 56.875,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9777956910449949,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "76": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 71.5,
+              "source": {
+                "runId": "Gamma-Brain_task76_none",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/None/per_episode.jsonl",
+                "perEpisodeSha256": "59927fb783e1c5fbb05f2debceed9477c94500cf9948c526149268691e62c096",
+                "summaryFile": "per_task_eval/76_soup_serving/None/summary.json",
+                "summarySha256": "eb7fa49ce84a3282b48f929f1e4eb6c55575b4953c5e33abfb889da544fc229b"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 15,
+              "lscr": 61.0,
+              "source": {
+                "runId": "Gamma-Brain_task76_equi",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "7d51db7aa27a062e32c63ffa040d912fc570ea754f12da0d41be6cfdf3cc31f0",
+                "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json",
+                "summarySha256": "c090b2541a7179bb61c248c502b7b7d7e353f60ad62a7ea89a93fbc4866e34eb"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 23,
+              "lscr": 73.0,
+              "source": {
+                "runId": "Gamma-Brain_task76_inv",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "9a691c9536e15790fdc3f1cd38726159a494953f51b1c4f0e2af166d56fcd69e",
+                "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json",
+                "summarySha256": "196a81220ba90af9c0986fbf718097a7a436901f00fa297f487932453f9dead7"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 18,
+              "lscr": 74.5,
+              "source": {
+                "runId": "Gamma-Brain_task76_full",
+                "perEpisodeFile": "per_task_eval/76_soup_serving/Full/per_episode.jsonl",
+                "perEpisodeSha256": "96df7e7e0e90c4302a3b42d4b200ee2188e7236a88948d51c4265b7968e50382",
+                "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json",
+                "summarySha256": "1bdf3ef833af0614b6538754f984293620754a9dcaaa3183e6600077c516a1d4"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 39.0,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 70.0,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.996333769480898,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "79": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 22,
+              "lscr": 61.0,
+              "source": {
+                "runId": "Gamma-Brain_task79_none",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/None/per_episode.jsonl",
+                "perEpisodeSha256": "4f8a34bc2af16b735de601386a6e0a929999e4564c4b5dffa5b1bac222e1fdc8",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json",
+                "summarySha256": "76f82f25024b1143d3fda541f6658399354b97ddb35773a7ad93bf7d8ef295e8"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 25,
+              "lscr": 59.0,
+              "source": {
+                "runId": "Gamma-Brain_task79_equi",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "ba21eaa2b8995a73c5962c3fd682c797bc1230c9c508ded7b2d2aa82c28a43fd",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json",
+                "summarySha256": "2649fb8918315cd8ae8a8f4eec1f881fa88f4169f3d53dfc225ab0a63c39edab"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 24,
+              "lscr": 54.0,
+              "source": {
+                "runId": "Gamma-Brain_task79_inv",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "4f044ee0e33a033e7cba0805e9d222026f91c2282d057f4d94efc2d26d90018e",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json",
+                "summarySha256": "c078f8d7feb277602221f6e3ecfb3d013592559a7019388a1a242f9c2d2223c5"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 30,
+              "lscr": 67.0,
+              "source": {
+                "runId": "Gamma-Brain_task79_full",
+                "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Full/per_episode.jsonl",
+                "perEpisodeSha256": "2f74f594eb4d1ccf87ee4d4a570f5ed29bd1dce6b9b22e0d743dd5ed2da80765",
+                "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json",
+                "summarySha256": "2d9b29dd80c47197dbb745dd389c45dffb254f85fea69844768399ee96c380af"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 50.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 60.25,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 0.9581261231142129,
+            "efficiencyStatus": "reported"
+          }
+        },
+        "80": {
+          "channels": {
+            "None": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 46,
+              "lscr": 94.0,
+              "source": {
+                "runId": "Gamma-Brain_task80_none",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/None/per_episode.jsonl",
+                "perEpisodeSha256": "3e6ab51c40233d883b66cfccffed4b730cbe07b5e9a198ad16daed945d50f32f",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json",
+                "summarySha256": "c7390a09e20fc2964fae261b7e2686db574f6af150b93d7d92ea250a71e71d16"
+              }
+            },
+            "Equi.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 36,
+              "lscr": 82.0,
+              "source": {
+                "runId": "Gamma-Brain_task80_equi",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Equi/per_episode.jsonl",
+                "perEpisodeSha256": "b7827ab172e6da455326824230459b15b6ff9c5d8652ff51d379bdfc07834874",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json",
+                "summarySha256": "9dd66f3175b8a98d9fd7af22d23183e3b768e0a8cca4e8cf1a41b7319b81b9b6"
+              }
+            },
+            "Inv.": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 37,
+              "lscr": 78.0,
+              "source": {
+                "runId": "Gamma-Brain_task80_inv",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Inv/per_episode.jsonl",
+                "perEpisodeSha256": "a8294f636c19226531a7c399929c9b10c12ea7ad18c7c262a6815990d63b4f39",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json",
+                "summarySha256": "47d2d804326e49f61f14b7fc7ec7139a69d224ad5ebc10e437e96c2ac3877935"
+              }
+            },
+            "Full": {
+              "status": "reported",
+              "episodes": 50,
+              "successes": 34,
+              "lscr": 70.66666666666667,
+              "source": {
+                "runId": "Gamma-Brain_task80_full",
+                "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Full/per_episode.jsonl",
+                "perEpisodeSha256": "c4db31bbda9a4d246b3067b86bdf1d03d26877e8789cfd600c92aace290bba52",
+                "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json",
+                "summarySha256": "63e741c08f18657eb4c39210b3785d4ca7cdce0dbf2fa282ab933b85919ea49d"
+              }
+            }
+          },
+          "mean": {
+            "status": "reported",
+            "sr": 76.5,
+            "srScope": "four-channel-mean",
+            "srEpisodes": 200,
+            "lscr": 81.16666666666667,
+            "lscrScope": "four-channel-mean",
+            "lscrEpisodes": 200,
+            "efficiency": 1.0551171479451098,
+            "efficiencyStatus": "reported"
+          }
+        }
+      },
+      "evaluation": {
+        "schemaVersion": "1.0",
+        "isTemplate": false,
+        "protocol": {
+          "benchmarkCommit": "3daaca9",
+          "taskCount": 26,
+          "channels": [
+            "None",
+            "Equi.",
+            "Inv.",
+            "Full"
+          ],
+          "episodesPerChannel": 50,
+          "seeds": "(Full: 200000000, otherwise 100000000) + task_seed_id * 100000 + episode_index - 1",
+          "stepUnit": "physics_steps",
+          "physicsHz": 60,
+          "controlHz": 20,
+          "executionStepBudget": "3 * ceil(1.5 * expert_time_step / 3)",
+          "expertReference": "scenes/*.yaml:metrics.expert_time_step",
+          "protocolChanges": "Evaluated with unmodified official rendering. Each task-channel pair contains one complete 50-episode run (including all failures), merged in episode_index order with native summary.json regenerated. All 26 tasks and all 4 channels share a single multi-task checkpoint."
+        },
+        "coverage": {
+          "evaluatedTaskCount": 26,
+          "evaluatedEpisodeCount": 5200,
+          "completedTaskCount": {
+            "None": 26,
+            "Equi.": 26,
+            "Inv.": 26,
+            "Full": 26,
+            "mean": 26
+          },
+          "expectedFullEpisodeCount": 1300,
+          "expectedFourChannelEpisodeCount": 5200,
+          "missingTaskChannels": {}
+        },
+        "aggregation": {
+          "units": {
+            "sr": "percent",
+            "lscr": "percent",
+            "efficiency": "ratio",
+            "steps": "physics_steps"
+          },
+          "sr": "100 * successes / episodes per task/channel; equal channel mean per task; equal task mean over all 26 settings.",
+          "lscr": "100 * mean episode latched_stage_completion_rate, including failures; equal channel mean per task; equal task mean over all 26 settings.",
+          "efficiency": "expert_time_step / mean successful steps_to_stable_success. Pool successful episodes across all four channels before calculating task mean efficiency. Overall values average task efficiencies over tasks with success; report valid-task counts.",
+          "missing": "null means unreported (NR). Efficiency without successes is null with no-success status. Valid-task counts are null when unreported, and 0 for an evaluated scope without successes.",
+          "scope": "Overall channel aggregates require all 26 settings. Four-channel means require all four channels. Never substitute Full-only scores for means or include duplicate reruns."
+        },
+        "logs": {
+          "repository": "Bench2Dex/Leaderboard",
+          "policyPath": "Gamma-Brain",
+          "revision": "5f81c2bc5a61d06f44e52163cbfa9121cdf399bf",
+          "status": "archived"
+        },
+        "submission": {
+          "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/22",
+          "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/24",
+          "status": "accepted"
+        },
+        "publishedAt": "2026-12-20"
+      }
     }
   ]
 }
