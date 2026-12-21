@@ -23,6 +23,7 @@ const touchWamLinks = {
 
 // Update public links without editing the archived submission metadata.
 const displayLinks = {
+  WAX: { type: "WAM", contributorUrl: "https://www.horizon.auto/" },
   "Gamma-Brain": { type: "WAM" },
   "GCWM-DEX": { contributor: "TermiTech X-Lab", contributorUrl: "https://termitech.cn/" },
   "HWM-0": {

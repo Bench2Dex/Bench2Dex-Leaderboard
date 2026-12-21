@@ -1630,8 +1630,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "WAX",
-      "revision": null,
-      "status": "not-archived"
-    }
+      "revision": "967db6b0ed2d4f7485110cfccaa206a97a45fa05",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/23",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/25",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-21"
   }
 }

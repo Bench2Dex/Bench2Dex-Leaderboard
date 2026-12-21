@@ -8,8 +8,10 @@
   const bracket={near:-12,far:-19,captionY:-26,captionFraction:.37};
   const tickValues=maximum=>[0,scoreBreakpoint/2,scoreBreakpoint,...Array.from({length:5},(_,i)=>scoreBreakpoint+(i+1)*(maximum-scoreBreakpoint)/5)];
   const moonCaptionBox={x:frame.width-128,y:12,w:104,h:44};
-  const labelHeight=26,logoCenterX=35,logoInset=1.5,inputGap=7;
+  const labelHeight=26,logoCenterX=35,logoInset=1,inputGap=7;
   const compactConnectorHeights=3.5;
+  const maxNameWidth=164;
+  const nameWidth=p=>R.policyName(p.policy).length*(p.rank<=3?7.8:7.3);
   const logoSize=rank=>rank===1?30:rank<=3?28:labelHeight;
   const length=Math.hypot(end.x-start.x,end.y-start.y),tangent={x:(end.x-start.x)/length,y:(end.y-start.y)/length};
   const normal={x:-tangent.y,y:tangent.x},angle=Math.atan2(tangent.y,tangent.x)*180/Math.PI;
@@ -41,9 +43,9 @@
     return Math.max(0,(lower+rocket.noseY+margin)/(normal.y-slope*normal.x));
   }
   function labelWidth(p,scale){
-    const nameWidth=R.policyName(p.policy).length*(p.rank<=3?7.8:7.3)+(p.variant ? (p.variant.length+1)*5.3 : 0);
+    const titleWidth=(p.variant?nameWidth(p):Math.min(maxNameWidth,nameWidth(p)))+(p.variant ? (p.variant.length+1)*5.3 : 0);
     const scoreWidth=p.inputs ? fixed(p.score).length*6+inputGap+p.inputs.length*5.6 : 0;
-    return (66+Math.max(nameWidth,scoreWidth))*scale;
+    return (Math.max(59+titleWidth,59+scoreWidth,89))*scale;
   }
   function projection(box){
     const x=box.x-start.x,y=box.y-start.y;
@@ -58,7 +60,7 @@
     const perpendicular=normal.x/normal.y;
     let placed=[],complete=null;
     for(let attempt=0;attempt<16;attempt++){
-      const scale=initialScale*.94**attempt,gap=1.8*scale,logoOffset=logoCenterX*scale;
+      const scale=initialScale*.96**attempt,gap=2.1*scale,logoOffset=logoCenterX*scale;
       placed=[];
       for(const p of points){
         const w=labelWidth(p,scale),h=logoSize(p.rank)*scale;
@@ -69,7 +71,7 @@
           if(best&&best.distance<=compactConnectorHeights*h)break;
           const across=normal.y+slope*normal.x;
           // Clear the score ticks and let successive ranks descend in small steps.
-          let drop=Math.max((5+logoOffset*normal.x)/across,last?last.box.y+12-p.y:0);
+          let drop=Math.max((2+logoOffset*normal.x)/across,last?last.box.y+12-p.y:0);
           for(let step=0;step<=obstacles.length+1;step++){
             const box={x:p.x-logoOffset+drop*slope,y:p.y+drop,w,h};
             if(box.x<14||box.x+w>frame.width-14||box.y+h>frame.height-22)break;
@@ -112,13 +114,17 @@
     const rocket=points.length?rocketAt(points[0]):null;
     const initialScale=Math.min(1,Math.max(.96,frame.width/Math.max(320,viewport)*.85));
     const axisSlope=tangent.y/tangent.x,connectorSlopes=[0,-normal.x/normal.y];
-    const upperScale=lowerPoints.length ? .84*initialScale : initialScale;
+    const upperScale=lowerPoints.length ? .81 : initialScale;
+    const verticalLimit=upperPoints.length>11 ? 2 : compactConnectorHeights;
     const bracketEnd=length*breakpointFraction;
     const captionCenter=bracketEnd*bracket.captionFraction,captionHalfWidth=viewport<=600?115:70;
     const captionTop=bracket.captionY-(viewport<=600?24:14);
     let placed=[];
     for(let attempt=0;attempt<16;attempt++){
-      const scale=upperScale*.94**attempt,gap=2.4*scale;
+      // Try a compact layout before reducing the logo below 20 SVG units.
+      const compact=attempt>0 && upperScale*.94<=.8;
+      const scale=compact ? .78*.94**(attempt-1) : upperScale*.94**attempt;
+      const gap=(compact ? 1.25 : 2.1)*scale;
       placed=[];
       // Place lower ranks first. Try the orbit normal only when a compact vertical line does not fit.
       for(const p of upperPoints){
@@ -130,7 +136,7 @@
         const obstacles=placed.map(label=>pad(label.box,gap));
         let best;
         for(const slope of connectorSlopes){
-          if(best&&best.distance<=compactConnectorHeights*h)break;
+          if(best&&best.distance<=verticalLimit*h)break;
           // Keep the right edge of the label above the axis as the box moves up.
           let rise=Math.max(7*scale,(3*scale-(w-logoOffset)*axisSlope)/(1+slope*axisSlope));
           rise=Math.max(rise,p.y-h/2-maxLabelCenterY);
@@ -139,7 +145,7 @@
             const box={x:xAtPoint+rise*slope,y:p.y-h-rise,w,h};
             if(box.x<minX-1e-8||box.x>maxX+1e-8||box.y<14)break;
             const hits=obstacles.filter(obstacle=>overlap(box,obstacle)>1e-8);
-            const shipRise=rocket?rocketClearance(box,rocket,6*scale,slope):0;
+            const shipRise=rocket?rocketClearance(box,rocket,3*scale,slope):0;
             const bounds=projection(box);
             const bracketHit=bounds.left<bracketEnd+1&&bounds.right>0&&bounds.top<bracket.near+2&&bounds.bottom>bracket.far-2;
             const captionHit=bounds.left<captionCenter+captionHalfWidth&&bounds.right>captionCenter-captionHalfWidth
@@ -204,7 +210,7 @@
           <text class="label-rank" x="8" y="${17+textOffset}" text-anchor="middle">#${p.rank}</text>
           <rect class="label-logo-bg" x="${x}" y="0" width="${size}" height="${size}" rx="7"/>
           <image class="label-logo-image" href="${esc(p.policy.logoPath)}" x="${x+logoInset}" y="${logoInset}" width="${size-2*logoInset}" height="${size-2*logoInset}"/>
-          <text class="label-name" x="55" y="${10+textOffset}">${esc(R.policyName(p.policy))}${p.variant?`<tspan class="label-variant"> ${esc(p.variant)}</tspan>`:""}</text>
+          <text class="label-name" ${nameWidth(p)>maxNameWidth&&!p.variant?`textLength="${maxNameWidth}" lengthAdjust="spacingAndGlyphs"`:""} x="55" y="${10+textOffset}">${esc(R.policyName(p.policy))}${p.variant?`<tspan class="label-variant"> ${esc(p.variant)}</tspan>`:""}</text>
           <text class="label-score" x="55" y="${23+textOffset}">${fixed(p.score)}${p.inputs?`<tspan class="label-variant label-input" dx="${inputGap}"> ${esc(p.inputs)}</tspan>`:""}</text>
         </a>
       </g>`;
