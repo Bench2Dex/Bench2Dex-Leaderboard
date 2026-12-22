@@ -1,6 +1,6 @@
 # Paidex 4B · Bench2Dex
 
-[Code](https://github.com/sy-liang123/PaiDex-Bench2Dex) · [Weights](https://huggingface.co/lsy2021/PaiDex-Bench2Dex)
+**Primotion** · [Code](https://github.com/sy-liang123/PaiDex-Bench2Dex) · [Weights](https://huggingface.co/lsy2021/PaiDex-Bench2Dex)
 
 Paidex 4B is a vision-language-action model for dexterous bimanual manipulation across robot embodiments. **A single checkpoint covers all 26 Bench2Dex tasks and 12 arm–hand combinations.**
 
@@ -28,34 +28,45 @@ We used 256 × 256 RGB images and no tactile observations. Each prediction used 
 
 The [results JSON](leaderboard_paidex-4b-256-30k.json) describes how interrupted episodes were handled in `evaluation.protocol.protocolChanges`.
 
-| Task | Maximum physics steps per episode |
-| --- | ---: |
-| 03 | 3246 |
-| 06 | 1920 |
-| 07 | 1806 |
-| 08 | 3432 |
-| 09 | 1926 |
-| 12 | 3447 |
-| 21 | 2481 |
-| 22 | 2043 |
-| 24 | 4626 |
-| 26 | 2613 |
-| 27 | 3570 |
-| 32 | 2556 |
-| 34 | 3240 |
-| 42 | 2004 |
-| 43 | 4125 |
-| 44 | 3183 |
-| 51 | 3069 |
-| 60 | 2985 |
-| 61 | 3102 |
-| 62 | 3231 |
-| 64 | 1995 |
-| 67 | 2892 |
-| 73 | 3639 |
-| 76 | 2958 |
-| 79 | 2043 |
-| 80 | 1779 |
+### Bench2Dex runner
+
+We evaluated Paidex 4B with `guard_run_policy.py`, a customized version of the Bench2Dex [`run_policy.py` runner at `d3daaec`](https://github.com/Bench2Dex/Bench2Dex/blob/d3daaecac724929c200add034aa38b6fd50bbc16/run_policy.py). This revision identifies the upstream runner file. The exact repository checkout could not be verified.
+
+- Archived runner SHA-256: `fdc1db391c5099221740732f3633e86ab8e7dd13949ec7bb902bfbcda9ddc61b`
+- Metric schema: `core-v1.8-policy-step-query-split`
+
+### Replanning by task
+
+Each policy query predicts 32 control steps. The last column gives the number of control steps executed before the next query. Each sequence restarts at the beginning of every episode and repeats its final value. For example, `1 → 2 → 4 → 16` means that the controller executes 1 step from the first prediction, 2 from the next, 4 from the third, then 16 from each subsequent prediction. At 20 Hz, each control step spans 3 physics steps. The same schedule applies in all four channels.
+
+| Task | Maximum physics steps per episode | Control steps per query |
+| --- | ---: | --- |
+| 03 | 3246 | 1 → 2 → 4 → 16 |
+| 06 | 1920 | 1 → 2 → 4 → 16 |
+| 07 | 1806 | 1 → 2 → 4 → 16 |
+| 08 | 3432 | 1 → 2 → 4 → 16 |
+| 09 | 1926 | 1 → 2 → 4 → 16 |
+| 12 | 3447 | 1 → 2 → 4 → 16 |
+| 21 | 2481 | 1 → 2 → 4 → 16 |
+| 22 | 2043 | 24 |
+| 24 | 4626 | 1 → 2 → 4 → 16 |
+| 26 | 2613 | 16 |
+| 27 | 3570 | 1 → 2 → 4 → 16 |
+| 32 | 2556 | 8 |
+| 34 | 3240 | 1 → 2 → 4 → 16 |
+| 42 | 2004 | 1 → 2 → 4 → 16 |
+| 43 | 4125 | 1 → 2 → 4 → 16 |
+| 44 | 3183 | 1 → 2 → 4 → 16 |
+| 51 | 3069 | 1 → 2 → 4 → 16 |
+| 60 | 2985 | 1 → 2 → 4 → 16 |
+| 61 | 3102 | 1 → 2 → 4 → 16 |
+| 62 | 3231 | 1 → 2 → 4 → 16 |
+| 64 | 1995 | 1 → 2 → 4 → 16 |
+| 67 | 2892 | 1 → 2 → 4 → 16 |
+| 73 | 3639 | 1 → 2 → 4 → 16 |
+| 76 | 2958 | 1 → 2 → 4 → 16 |
+| 79 | 2043 | 32 |
+| 80 | 1779 | 32 |
 
 ## Log preparation
 
