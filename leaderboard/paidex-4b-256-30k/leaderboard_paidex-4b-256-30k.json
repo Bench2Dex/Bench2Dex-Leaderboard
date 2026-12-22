@@ -1,0 +1,1649 @@
+{
+  "model": {
+    "id": "paidex-4b-256-30k",
+    "usesTactile": false,
+    "usesPerTaskCheckpoints": false,
+    "label": "Paidex 4B",
+    "variantLabel": "256 · 30k",
+    "family": "Paidex",
+    "modelVersion": "4B-256-30k",
+    "checkpoint": "joint30k-bs256/step-030000",
+    "inputs": "Three RGB views at 256 × 256, joint state and language",
+    "protocolId": "standard",
+    "displayOrder": 10,
+    "trainingSetting": "Multi-Task",
+    "resultVersion": "2026-12-22",
+    "updatedAt": "2026-12-22",
+    "evaluationSetting": "One shared checkpoint across all 26 tasks.",
+    "sourceLabel": "Evaluation logs",
+    "sourceUrl": null,
+    "resultDetailsUrl": null,
+    "contributor": "Paidex",
+    "contributorUrl": "https://github.com/sy-liang123",
+    "type": "VLA",
+    "modelUrl": "https://github.com/sy-liang123/PaiDex-Bench2Dex",
+    "logoPath": "leaderboard/paidex-4b-256-30k/logo.svg",
+    "logoAlt": "Paidex wordmark",
+    "weightsUrl": "https://huggingface.co/lsy2021/PaiDex-Bench2Dex",
+    "codeUrl": "https://github.com/sy-liang123/PaiDex-Bench2Dex"
+  },
+  "overall": {
+    "taskCount": 26,
+    "scope": "task-macro",
+    "status": "reported",
+    "sr": 61.76923076923077,
+    "lscr": 77.6625,
+    "efficiency": 0.957185475472685,
+    "efficiencyStatus": "reported",
+    "efficiencyTaskCount": 26,
+    "channelSr": {
+      "None": 64.23076923076923,
+      "Equi.": 57.69230769230769,
+      "Inv.": 63.53846153846154,
+      "Full": 61.61538461538461
+    },
+    "channelLscr": {
+      "None": 80.13846153846154,
+      "Equi.": 74.12051282051281,
+      "Inv.": 78.84358974358975,
+      "Full": 77.5474358974359
+    },
+    "channelTaskCounts": {
+      "None": 26,
+      "Equi.": 26,
+      "Inv.": 26,
+      "Full": 26
+    }
+  },
+  "per_task": {
+    "12": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 32,
+          "lscr": 90.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-12-none",
+            "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 35,
+          "lscr": 85.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-12-cov_only",
+            "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 37,
+          "lscr": 97.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-12-inv_only",
+            "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 31,
+          "lscr": 91.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-12-inv_cov",
+            "perEpisodeFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/12_screwdriver_box_and_hammer/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 67.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 91.125,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9496648097730384,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "21": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 96.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-21-none",
+            "perEpisodeFile": "per_task_eval/21_condiment_box_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 43,
+          "lscr": 94.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-21-cov_only",
+            "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 43,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-21-inv_only",
+            "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 43,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-21-inv_cov",
+            "perEpisodeFile": "per_task_eval/21_condiment_box_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/21_condiment_box_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 86.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 97.66666666666667,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9289208763882261,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "22": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 19,
+          "lscr": 59.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-22-none",
+            "perEpisodeFile": "per_task_eval/22_tool_box_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/22_tool_box_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 15,
+          "lscr": 53.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-22-cov_only",
+            "perEpisodeFile": "per_task_eval/22_tool_box_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 11,
+          "lscr": 56.49999999999999,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-22-inv_only",
+            "perEpisodeFile": "per_task_eval/22_tool_box_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 21,
+          "lscr": 67.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-22-inv_cov",
+            "perEpisodeFile": "per_task_eval/22_tool_box_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/22_tool_box_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 33.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 58.875,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.8911132715620722,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "24": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 33,
+          "lscr": 81.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-24-none",
+            "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 23,
+          "lscr": 85.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-24-cov_only",
+            "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 37,
+          "lscr": 85.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-24-inv_only",
+            "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 37,
+          "lscr": 89.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-24-inv_cov",
+            "perEpisodeFile": "per_task_eval/24_stationery_category_sorting/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/24_stationery_category_sorting/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 65.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 85.25,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9931336278778178,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "26": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 32,
+          "lscr": 82.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-26-none",
+            "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 18,
+          "lscr": 57.49999999999999,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-26-cov_only",
+            "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 18,
+          "lscr": 72.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-26-inv_only",
+            "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 20,
+          "lscr": 73.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-26-inv_cov",
+            "perEpisodeFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/26_canned_food_tray_line_arrangement/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 44.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 71.25,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9350167734065263,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "27": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 11,
+          "lscr": 64.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-27-none",
+            "perEpisodeFile": "per_task_eval/27_ball_box_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/27_ball_box_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 12,
+          "lscr": 60.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-27-cov_only",
+            "perEpisodeFile": "per_task_eval/27_ball_box_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 24,
+          "lscr": 75.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-27-inv_only",
+            "perEpisodeFile": "per_task_eval/27_ball_box_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 21,
+          "lscr": 69.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-27-inv_cov",
+            "perEpisodeFile": "per_task_eval/27_ball_box_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/27_ball_box_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 34.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 67.25,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9191798716419606,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "32": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 25,
+          "lscr": 57.49999999999999,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-32-none",
+            "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 12,
+          "lscr": 39.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-32-cov_only",
+            "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 10,
+          "lscr": 33.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-32-inv_only",
+            "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 8,
+          "lscr": 27.500000000000004,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-32-inv_cov",
+            "perEpisodeFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/32_baking_tray_prep_with_tools/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 27.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 39.375,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.951271035820562,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "34": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 81.6,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-34-none",
+            "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 78.8,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-34-cov_only",
+            "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 35,
+          "lscr": 83.6,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-34-inv_only",
+            "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 37,
+          "lscr": 86.4,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-34-inv_cov",
+            "perEpisodeFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/34_fridge_wine_interhand_pour/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 66.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 82.6,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.0516337723746962,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "42": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 48,
+          "lscr": 98.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-42-none",
+            "perEpisodeFile": "per_task_eval/42_trash_disposal/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/42_trash_disposal/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 38,
+          "lscr": 92.66666666666666,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-42-cov_only",
+            "perEpisodeFile": "per_task_eval/42_trash_disposal/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/42_trash_disposal/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 98.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-42-inv_only",
+            "perEpisodeFile": "per_task_eval/42_trash_disposal/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/42_trash_disposal/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 40,
+          "lscr": 92.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-42-inv_cov",
+            "perEpisodeFile": "per_task_eval/42_trash_disposal/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/42_trash_disposal/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 86.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 95.5,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9282360831656606,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "43": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 22,
+          "lscr": 69.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-43-none",
+            "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 20,
+          "lscr": 60.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-43-cov_only",
+            "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 73.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-43-inv_only",
+            "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 23,
+          "lscr": 65.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-43-inv_cov",
+            "perEpisodeFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/43_fridge_fruit_shelf_sorting/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 47.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 67.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9268654386512645,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "44": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 48,
+          "lscr": 98.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-44-none",
+            "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 96.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-44-cov_only",
+            "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 50,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-44-inv_only",
+            "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 97.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-44-inv_cov",
+            "perEpisodeFile": "per_task_eval/44_microwave_bowl_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/44_microwave_bowl_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 96.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 98.125,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.0178297071850948,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "51": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 39,
+          "lscr": 84.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-51-none",
+            "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 38,
+          "lscr": 84.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-51-cov_only",
+            "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 45,
+          "lscr": 93.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-51-inv_only",
+            "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 91.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-51-inv_cov",
+            "perEpisodeFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/51_toilet_lid_cleaner_pour/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 83.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 88.5,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.0546588248445816,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "60": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 97.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-60-none",
+            "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 96.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-60-cov_only",
+            "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 38,
+          "lscr": 91.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-60-inv_only",
+            "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 35,
+          "lscr": 89.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-60-inv_cov",
+            "perEpisodeFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/60_breadbasket_fast_food_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 82.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 93.375,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9557820837008149,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "61": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 39,
+          "lscr": 84.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-61-none",
+            "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 34,
+          "lscr": 77.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-61-cov_only",
+            "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 41,
+          "lscr": 89.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-61-inv_only",
+            "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 93.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-61-inv_cov",
+            "perEpisodeFile": "per_task_eval/61_medicine_shoebox_pack/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/61_medicine_shoebox_pack/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 79.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 86.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9665481859427208,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "62": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 97.33333333333334,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-62-none",
+            "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 43,
+          "lscr": 95.33333333333334,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-62-cov_only",
+            "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 92.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-62-inv_only",
+            "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 42,
+          "lscr": 91.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-62-inv_cov",
+            "perEpisodeFile": "per_task_eval/62_shoebox_accessory_pack/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/62_shoebox_accessory_pack/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 88.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 94.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9486897159216031,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "64": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 88.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-64-none",
+            "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 31,
+          "lscr": 80.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-64-cov_only",
+            "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 42,
+          "lscr": 95.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-64-inv_only",
+            "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 34,
+          "lscr": 87.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-64-inv_cov",
+            "perEpisodeFile": "per_task_eval/64_sports_ball_cup_sort/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/64_sports_ball_cup_sort/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 68.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 88.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.7568966377332136,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "67": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 32,
+          "lscr": 73.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-67-none",
+            "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 28,
+          "lscr": 66.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-67-cov_only",
+            "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 33,
+          "lscr": 77.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-67-inv_only",
+            "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 71.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-67-inv_cov",
+            "perEpisodeFile": "per_task_eval/67_faucet_cup_water_fill/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/67_faucet_cup_water_fill/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 61.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 72.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9182694355491363,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "73": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 5,
+          "lscr": 60.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-73-none",
+            "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 1,
+          "lscr": 34.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-73-cov_only",
+            "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 1,
+          "lscr": 40.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-73-inv_only",
+            "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 1,
+          "lscr": 38.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-73-inv_cov",
+            "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 4.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 43.125,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.0004639414402805,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "76": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 8,
+          "lscr": 30.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-76-none",
+            "perEpisodeFile": "per_task_eval/76_soup_serving/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/76_soup_serving/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 3,
+          "lscr": 20.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-76-cov_only",
+            "perEpisodeFile": "per_task_eval/76_soup_serving/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/76_soup_serving/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 1,
+          "lscr": 20.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-76-inv_only",
+            "perEpisodeFile": "per_task_eval/76_soup_serving/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/76_soup_serving/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 2,
+          "lscr": 24.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-76-inv_cov",
+            "perEpisodeFile": "per_task_eval/76_soup_serving/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/76_soup_serving/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 7.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 23.75,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.8899490684030688,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "79": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 12,
+          "lscr": 35.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-79-none",
+            "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 12,
+          "lscr": 37.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-79-cov_only",
+            "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 14,
+          "lscr": 43.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-79-inv_only",
+            "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 14,
+          "lscr": 37.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-79-inv_cov",
+            "perEpisodeFile": "per_task_eval/79_bimanual_piano_melody/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/79_bimanual_piano_melody/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 26.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 38.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.906349978244734,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "80": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 27,
+          "lscr": 68.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-80-none",
+            "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 25,
+          "lscr": 57.99999999999999,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-80-cov_only",
+            "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 23,
+          "lscr": 48.66666666666667,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-80-inv_only",
+            "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 21,
+          "lscr": 51.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-80-inv_cov",
+            "perEpisodeFile": "per_task_eval/80_gaming_desk_setup/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/80_gaming_desk_setup/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 48.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 56.666666666666664,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.025752001731227,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "03": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 26,
+          "lscr": 86.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-03-none",
+            "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 26,
+          "lscr": 89.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-03-cov_only",
+            "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 27,
+          "lscr": 91.33333333333333,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-03-inv_only",
+            "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 41,
+          "lscr": 96.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-03-inv_cov",
+            "perEpisodeFile": "per_task_eval/03_wine_glass_plate_balance/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/03_wine_glass_plate_balance/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 60.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 90.66666666666666,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.0483184033006205,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "06": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 50,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-06-none",
+            "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 47,
+          "lscr": 95.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-06-cov_only",
+            "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 49,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-06-inv_only",
+            "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 44,
+          "lscr": 97.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-06-inv_cov",
+            "perEpisodeFile": "per_task_eval/06_fruit_bowl_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/06_fruit_bowl_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 95.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 98.25,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9273912164764473,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "07": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 49,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-07-none",
+            "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 45,
+          "lscr": 95.5,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-07-cov_only",
+            "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 45,
+          "lscr": 97.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-07-inv_only",
+            "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 46,
+          "lscr": 98.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-07-inv_cov",
+            "perEpisodeFile": "per_task_eval/07_citrus_plate_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/07_citrus_plate_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 92.5,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 97.625,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.8417328224931071,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "08": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 50,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-08-none",
+            "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 45,
+          "lscr": 95.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-08-cov_only",
+            "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 50,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-08-inv_only",
+            "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 45,
+          "lscr": 94.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-08-inv_cov",
+            "perEpisodeFile": "per_task_eval/08_frypan_stand_pour/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/08_frypan_stand_pour/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 95.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 97.25,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 1.2386702644483512,
+        "efficiencyStatus": "reported"
+      }
+    },
+    "09": {
+      "channels": {
+        "None": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 100.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-09-none",
+            "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/per_episode.jsonl",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/None/summary.json"
+          }
+        },
+        "Equi.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 35,
+          "lscr": 99.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-09-cov_only",
+            "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/per_episode.jsonl",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Equi/summary.json"
+          }
+        },
+        "Inv.": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 31,
+          "lscr": 97.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-09-inv_only",
+            "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/per_episode.jsonl",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Inv/summary.json"
+          }
+        },
+        "Full": {
+          "status": "reported",
+          "episodes": 50,
+          "successes": 30,
+          "lscr": 96.0,
+          "source": {
+            "runId": "eval_256_30k_full_20261221_2258-09-inv_cov",
+            "perEpisodeFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/per_episode.jsonl",
+            "summaryFile": "per_task_eval/09_cleaner_moisturizer_box_loading/Full/summary.json"
+          }
+        }
+      },
+      "mean": {
+        "status": "reported",
+        "sr": 63.0,
+        "srScope": "four-channel-mean",
+        "srEpisodes": 200,
+        "lscr": 98.0,
+        "lscrScope": "four-channel-mean",
+        "lscrEpisodes": 200,
+        "efficiency": 0.9144845142129826,
+        "efficiencyStatus": "reported"
+      }
+    }
+  },
+  "evaluation": {
+    "schemaVersion": "1.0",
+    "isTemplate": false,
+    "protocol": {
+      "benchmarkCommit": null,
+      "taskCount": 26,
+      "channels": [
+        "None",
+        "Equi.",
+        "Inv.",
+        "Full"
+      ],
+      "episodesPerChannel": 50,
+      "seeds": "50 distinct episode_seed values in each task/channel. See the native records for base_seed, seed_policy and replay metadata.",
+      "stepUnit": "physics_steps",
+      "physicsHz": 60,
+      "controlHz": 20,
+      "executionStepBudget": "Per-task maximum physics steps recorded in max_episode_steps and tabulated in README.md.",
+      "expertReference": "Bench2Dex scene YAML expert_time_step, checked against the official scenes snapshot.",
+      "protocolChanges": "Scene objects were temporarily hidden only during diagnostic replay to check whether the wrist camera view cleared when the objects were hidden and went black again when they were restored. All scene objects remained in place during scored evaluation. Of the 62 interrupted episodes completed after diagnosis, 47 used a seed-specific exception for confirmed wrist camera occlusion. Across 97 policy queries in those 47 episodes, the policy continued inference using the original black RGB frame from the occluded wrist camera. The policy never received the unobstructed diagnostic images. The 62 episodes yielded 35 successes and 27 failures. A separate 93 episodes had previously recovered from black-frame interruptions. Replanning intervals varied by task."
+    },
+    "coverage": {
+      "evaluatedTaskCount": 26,
+      "evaluatedEpisodeCount": 5200,
+      "completedTaskCount": {
+        "None": 26,
+        "Equi.": 26,
+        "Inv.": 26,
+        "Full": 26,
+        "mean": 26
+      },
+      "expectedFullEpisodeCount": 1300,
+      "expectedFourChannelEpisodeCount": 5200,
+      "missingTaskChannels": {}
+    },
+    "aggregation": {
+      "units": {
+        "sr": "percent",
+        "lscr": "percent",
+        "efficiency": "ratio",
+        "steps": "physics_steps"
+      },
+      "sr": "100 * successes / episodes per task/channel; equal channel mean per task; equal task mean over all 26 settings.",
+      "lscr": "100 * mean episode latched_stage_completion_rate, including failures; equal channel mean per task; equal task mean over all 26 settings.",
+      "efficiency": "expert_time_step / mean successful steps_to_stable_success. Pool successful episodes across all four channels before calculating task mean efficiency. Overall values average task efficiencies over tasks with success; report valid-task counts.",
+      "missing": "null means unreported (NR). Efficiency without successes is null with no-success status. Valid-task counts are null when unreported, and 0 for an evaluated scope without successes.",
+      "scope": "Overall channel aggregates require all 26 settings. Four-channel means require all four channels. Never substitute Full-only scores for means or include duplicate reruns."
+    },
+    "logs": {
+      "repository": "Bench2Dex/Leaderboard",
+      "policyPath": "paidex-4b-256-30k",
+      "revision": null,
+      "status": "not-archived"
+    }
+  }
+}
