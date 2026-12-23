@@ -114,31 +114,37 @@
     const rocket=points.length?rocketAt(points[0]):null;
     const initialScale=Math.min(1,Math.max(.96,frame.width/Math.max(320,viewport)*.85));
     const axisSlope=tangent.y/tangent.x,connectorSlopes=[0,-normal.x/normal.y];
-    const upperScale=lowerPoints.length ? .81 : initialScale;
-    const verticalLimit=upperPoints.length>11 ? 2 : compactConnectorHeights;
+    // Offset the middle of a long stack to leave space above the leaders.
+    const dense=upperPoints.length>=16;
+    const upperScale=dense ? .74 : lowerPoints.length ? .81 : initialScale;
+    const leaderCount=Math.floor(upperPoints.length*.45);
+    const verticalLimit=upperPoints.length>14 ? 2 : compactConnectorHeights;
     const bracketEnd=length*breakpointFraction;
     const captionCenter=bracketEnd*bracket.captionFraction,captionHalfWidth=viewport<=600?115:70;
     const captionTop=bracket.captionY-(viewport<=600?24:14);
     let placed=[];
     for(let attempt=0;attempt<16;attempt++){
       // Try a compact layout before reducing the logo below 20 SVG units.
-      const compact=attempt>0 && upperScale*.94<=.8;
+      const compact=!dense && attempt>0 && upperScale*.94<=.8;
       const scale=compact ? .78*.94**(attempt-1) : upperScale*.94**attempt;
-      const gap=(compact ? 1.25 : 2.1)*scale;
+      const gap=(dense ? 1.8 : compact ? 1.25 : 2.1)*scale;
       placed=[];
       // Place lower ranks first. Try the orbit normal only when a compact vertical line does not fit.
       for(const p of upperPoints){
         const below=placed.at(-1);
         const w=labelWidth(p,scale),h=logoSize(p.rank)*scale;
-        const logoOffset=logoCenterX*scale,xAtPoint=p.x-logoOffset;
+        // In the offset stack, attach the line under the label instead of the logo.
+        const offset=dense && p.rank>leaderCount && p.x>point(scoreBreakpoint).x+2*h;
+        const anchorOffset=offset ? Math.min(w-5,118*scale) : logoCenterX*scale;
+        const xAtPoint=p.x-anchorOffset;
         const minX=below?.box.x??14,maxX=frame.width-14-w;
-        const maxLabelCenterY=below ? below.box.y+below.box.h/2-gap : Infinity;
+        const maxLabelCenterY=below ? below.box.y+below.box.h/2-(dense ? h*.55 : gap) : Infinity;
         const obstacles=placed.map(label=>pad(label.box,gap));
         let best;
         for(const slope of connectorSlopes){
-          if(best&&best.distance<=verticalLimit*h)break;
+          if(best&&best.distance<=(offset ? 1.8 : verticalLimit)*h)break;
           // Keep the right edge of the label above the axis as the box moves up.
-          let rise=Math.max(7*scale,(3*scale-(w-logoOffset)*axisSlope)/(1+slope*axisSlope));
+          let rise=Math.max(7*scale,(3*scale-(w-anchorOffset)*axisSlope)/(1+slope*axisSlope));
           rise=Math.max(rise,p.y-h/2-maxLabelCenterY);
           if(slope<0)rise=Math.max(rise,(maxX-xAtPoint)/slope);
           for(let step=0;step<=obstacles.length+1;step++){
@@ -165,7 +171,7 @@
           }
         }
         if(!best)break;
-        placed.push({...p,box:best.box,scale});
+        placed.push({...p,box:best.box,scale,anchorOffset});
       }
       placed.reverse();
       if(placed.length!==upperPoints.length)continue;
@@ -182,7 +188,7 @@
     placed.sort((a,b)=>b.score-a.score);
     for(const p of placed){
       p.logo={x:p.box.x+logoCenterX*p.scale,y:p.box.y+p.box.h/2};
-      p.anchor={x:p.logo.x,y:p.below?p.box.y:p.box.y+p.box.h};
+      p.anchor={x:p.box.x+(p.anchorOffset??logoCenterX*p.scale),y:p.below?p.box.y:p.box.y+p.box.h};
     }
     const moonCaption=placed.some(label=>overlap(label.box,pad(moonCaptionBox,4)))
       ? {...moonCaptionBox,y:end.y+24}
@@ -202,6 +208,7 @@
     const scaleBracket=`<g class="moonshot-scale-bracket" transform="translate(${start.x} ${start.y}) rotate(${angle})" aria-hidden="true"><path d="M 0 ${bracket.near} V ${bracket.far} H ${compressedLength} V ${bracket.near}"/><text x="${compressedLength*bracket.captionFraction}" y="${bracket.captionY}" text-anchor="middle">0–${scoreBreakpoint} · ${breakpointFraction*100}% of orbit</text></g>`;
     const links=labels.map(p=>`<path class="moonshot-connector" data-link-policy="${esc(p.policy.id)}" d="M ${p.x} ${p.y} L ${p.anchor.x} ${p.anchor.y}"/>`).join("");
     const callouts=labels.map(p=>{
+      const inset=p.policy.id==="VITRA2-preview" ? 4 : logoInset;
       const size=logoSize(p.rank),x=logoCenterX-size/2,textOffset=(size-labelHeight)/2;
       const classes="moonshot-label"+(p.rank<=3?" is-podium":"")+(p.rank===1?" is-leading":"");
       return `<g class="${classes}" data-plot-policy="${esc(p.policy.id)}" data-rank="${p.rank}" data-score="${p.score}" data-score-x="${p.x}" data-score-y="${p.y}" data-label-x="${p.box.x}" data-label-y="${p.box.y}" data-label-width="${p.box.w}" data-label-height="${p.box.h}" transform="translate(${p.box.x} ${p.box.y}) scale(${p.scale})">
@@ -209,7 +216,7 @@
           <rect class="label-hit" width="${p.box.w/p.scale}" height="${size}"/>
           <text class="label-rank" x="8" y="${17+textOffset}" text-anchor="middle">#${p.rank}</text>
           <rect class="label-logo-bg" x="${x}" y="0" width="${size}" height="${size}" rx="7"/>
-          <image class="label-logo-image" href="${esc(p.policy.logoPath)}" x="${x+logoInset}" y="${logoInset}" width="${size-2*logoInset}" height="${size-2*logoInset}"/>
+          <image class="label-logo-image" href="${esc(p.policy.logoPath)}" x="${x+inset}" y="${inset}" width="${size-2*inset}" height="${size-2*inset}"/>
           <text class="label-name" ${nameWidth(p)>maxNameWidth&&!p.variant?`textLength="${maxNameWidth}" lengthAdjust="spacingAndGlyphs"`:""} x="55" y="${10+textOffset}">${esc(R.policyName(p.policy))}${p.variant?`<tspan class="label-variant"> ${esc(p.variant)}</tspan>`:""}</text>
           <text class="label-score" x="55" y="${23+textOffset}">${fixed(p.score)}${p.inputs?`<tspan class="label-variant label-input" dx="${inputGap}"> ${esc(p.inputs)}</tspan>`:""}</text>
         </a>

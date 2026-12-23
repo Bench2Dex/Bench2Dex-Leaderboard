@@ -1,4 +1,7 @@
 [
+  {"date":"2026-12-23","model":"DexWLA","contributor":"Sharpa","policyId":"DexWLA","metric":"Score","value":77.34},
+  {"date":"2026-12-23","model":"VITRA2-preview","contributor":"Microsoft","policyId":"VITRA2-preview","metric":"Score","value":68.68},
+  {"date":"2026-12-22","model":"Paidex 4B","contributor":"Primotion","policyId":"paidex-4b-256-30k","metric":"Score","value":72.32},
   {"date":"2026-12-21","model":"WAX","contributor":"Horizon Robotics","policyId":"WAX","metric":"Score","value":75.63},
   {"date":"2026-12-20","model":"Gamma-Brain","contributor":"Gamma Robotics & TeleAI","policyId":"Gamma-Brain","metric":"Score","value":74.84},
   {"date":"2026-12-17","model":"GCWM-DEX","contributor":"TermiTech X-Lab","policyId":"GCWM-DEX","metric":"Task 44 SR","value":99},

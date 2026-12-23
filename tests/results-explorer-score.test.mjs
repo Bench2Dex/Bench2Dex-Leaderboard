@@ -25,14 +25,14 @@ function page(search=''){
 test('a new visit defaults to Score and the task matrix inherits its model order',()=>{
  const p=page(),html=p.nodes.get('#overview-table').innerHTML;
  assert.equal(p.nodes.get('#ranking-label').textContent,'Sorted by Score ↓');
- assert.equal(p.nodes.get('#ranking-count').textContent,'25 results');
- assert.match(p.nodes.get('#moonshot-updated').innerHTML,/<time datetime="2026-12-21">December 21, 2026<\/time>/);
- assert.match(p.nodes.get('#ranking-updated').innerHTML,/December 21, 2026/);
- assert.match(p.nodes.get('#task-updated').innerHTML,/December 21, 2026/);
+ assert.equal(p.nodes.get('#ranking-count').textContent,'28 results');
+ assert.match(p.nodes.get('#moonshot-updated').innerHTML,/<time datetime="2026-12-23">December 23, 2026<\/time>/);
+ assert.match(p.nodes.get('#ranking-updated').innerHTML,/December 23, 2026/);
+ assert.match(p.nodes.get('#task-updated').innerHTML,/December 23, 2026/);
  assert.equal(p.nodes.get('#moonshot-input').value,'all');
  assert.equal(p.nodes.get('#table-input').value,'all');
  assert.match(html,/data-policy-row="pyrua-dex"[^<]*<td[^>]*><span[^>]*aria-label="Agent track"[^<]*>—/);
- assert.match(html,/data-policy-row="WAX"[^<]*<td[^>]*><span[^>]*aria-label="Rank 3: bronze medal"/);
+ assert.match(html,/data-policy-row="unitacwam-v1"[^<]*<td[^>]*><span[^>]*aria-label="Rank 3: bronze medal"/);
  assert.ok(p.context.history.url.includes('rank_metric=score'));
  assert.ok(html.indexOf('data-policy-row="GR00T_N17"')<html.indexOf('data-policy-row="PI05"'));
  assert.ok(p.nodes.get('#task-sort-label').textContent.includes('Models: overall Score ↓'));
@@ -58,10 +58,10 @@ test('Overall displays checkpoint setup after Type for every policy row',()=>{
  assert.match(html,/>Type<\/th><th[^>]*>Checkpoint<\/th><th[^>]*>Contributor<\/th>/);
  const rows=Array.from(html.matchAll(/<tr data-policy-row="([^"]+)">[\s\S]*?<td class="checkpoint-cell">([^<]+)<\/td>/g),
   ([,id,setup])=>[id,setup]);
- assert.equal(rows.length,25);
+ assert.equal(rows.length,28);
  const ids=setup=>rows.filter(([,label])=>label===setup).map(([id])=>id).sort();
- assert.deepEqual(ids('Single Task'),['ACT','DPC','DexWLA-preview','GR00T_N15','GR00T_N15_TACTILE','GR00T_N17','GR00T_N17_TACTILE','PI05','TouchWAM-vision-only','isovla-1','me-dex-1-5','mora_v0','touchwam-preview']);
- assert.deepEqual(ids('Multi-Task'),['DexMan','Gamma-Brain','HWM-0','WAX','gigaworld-policy-06','phoenix-mwa','unitacwam-v1','worldscape_policy_2_5-preview']);
+ assert.deepEqual(ids('Single Task'),['ACT','DPC','DexWLA','DexWLA-preview','GR00T_N15','GR00T_N15_TACTILE','GR00T_N17','GR00T_N17_TACTILE','PI05','TouchWAM-vision-only','isovla-1','me-dex-1-5','mora_v0','touchwam-preview']);
+ assert.deepEqual(ids('Multi-Task'),['DexMan','Gamma-Brain','HWM-0','VITRA2-preview','WAX','gigaworld-policy-06','paidex-4b-256-30k','phoenix-mwa','unitacwam-v1','worldscape_policy_2_5-preview']);
  assert.deepEqual(ids('—'),['gpt6_astra_10x_icl','gpt6_astra_1x_icl','grimodex','pyrua-dex']);
 });
 test('Score sorting keeps Agent results in the default table without ranks',()=>{
@@ -110,13 +110,13 @@ test('either scope control updates both views and reranks the selected policies'
  assert.doesNotMatch(chart(),/data-plot-policy="pyrua-dex"/);
 
  selectScope('table','without-tactile');
- assert.equal(Array.from(table().matchAll(/data-policy-row="([^"]+)"/g),m=>m[1]).length,16);
+ assert.equal(Array.from(table().matchAll(/data-policy-row="([^"]+)"/g),m=>m[1]).length,19);
  assert.doesNotMatch(table(),/data-policy-row="me-dex-1-5"/);
  assert.doesNotMatch(chart(),/data-plot-policy="me-dex-1-5"/);
- assert.match(table(),/data-policy-row="WAX"[^<]*<td[^>]*><span[^>]*aria-label="Rank 1: gold medal"/);
- assert.match(chart(),/data-rocket-policy="WAX"/);
- assert.match(chart(),/data-plot-policy="HWM-0" data-rank="6"/);
- assert.match(chart(),/data-plot-policy="isovla-1" data-rank="10"/);
+ assert.match(table(),/data-policy-row="DexWLA"[^<]*<td[^>]*><span[^>]*aria-label="Rank 1: gold medal"/);
+ assert.match(chart(),/data-rocket-policy="DexWLA"/);
+ assert.match(chart(),/data-plot-policy="HWM-0" data-rank="9"/);
+ assert.match(chart(),/data-plot-policy="isovla-1" data-rank="13"/);
  assert.equal(nodes.get('#moonshot-input').value,'without-tactile');
  assert.match(context.history.url,/policy_scope=without-tactile/);
 });
@@ -144,9 +144,9 @@ test('entering the Agent chart preserves the table view and returning restores t
  nodes.get('#moonshot-tracks').events.click?.({target:{closest:()=>({dataset:{moonshotTrack:'policy'}})}});
  assert.equal(nodes.get('#moonshot-scope').hidden,false);
  assert.equal(nodes.get('#moonshot-input').value,'without-tactile');
- assert.match(chart(),/data-rocket-policy="WAX"/);
- assert.match(chart(),/data-plot-policy="HWM-0" data-rank="6"/);
- assert.match(chart(),/data-plot-policy="isovla-1" data-rank="10"/);
+ assert.match(chart(),/data-rocket-policy="DexWLA"/);
+ assert.match(chart(),/data-plot-policy="HWM-0" data-rank="9"/);
+ assert.match(chart(),/data-plot-policy="isovla-1" data-rank="13"/);
 });
 
 test('GCWM-DEX appears only in the task matrix and reports Task 44',()=>{
