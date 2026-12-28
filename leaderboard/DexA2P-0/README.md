@@ -29,7 +29,7 @@ The small pilot used to select the controller shared some puzzle layouts with th
 
 - **Simplified RGB-D.** A custom renderer produces three calibrated 704 × 416 views from simulator puzzle poses, table height, robot joint positions and known meshes. It uses fixed colors and omits scene clutter. The controller uses piece and table estimates recovered from these pixels. Appearance changes in the native camera views are therefore only partially represented by this evaluation.
 - **PhysX contact-force proxy.** For each of ten fingertip pads, the adapter sums the magnitudes of PhysX contact forces against the four movable pieces. It averages each signal over the previous three physics steps. The controller uses these values to adjust pressing and sliding.
-- **Tactile metadata.** Following the Agent entries for GrimoDex and PyRUA-Dex, we set `usesTactile` to `true` to indicate contact feedback during execution. The controller uses a privileged PhysX contact-force proxy and no native TacMap. No model weights were trained.
+- **Input metadata.** `usesTactile` is `false` because the controller uses no native tactile observations, including TacMap. `usesPrivilegedInputs` is `true` because both the simplified RGB-D views and the PhysX contact-force proxy rely on privileged simulator data. No model weights were trained.
 
 ## Evaluation and logs
 

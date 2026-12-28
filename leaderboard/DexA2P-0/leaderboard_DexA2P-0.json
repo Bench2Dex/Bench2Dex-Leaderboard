@@ -11,7 +11,7 @@
     "trainingSetting": "No weight training or checkpoint learning. A coding agent developed a single task-specific controller. Its code was frozen before evaluation.",
     "resultVersion": "Task 73, 200 episodes, 2026-12-23",
     "updatedAt": "2026-12-23",
-    "evaluationSetting": "Code-as-policy for Task 73 only. Fixed controller, 58 joint targets at 20 Hz, four channels with 50 episodes each. The usesTactile flag denotes runtime feedback from a privileged PhysX contact-force proxy. No native TacMap.",
+    "evaluationSetting": "Code-as-policy for Task 73 only. Fixed controller, 58 joint targets at 20 Hz, four channels with 50 episodes each. Fingertip feedback comes exclusively from a privileged PhysX contact-force proxy. No native tactile observations (including TacMap) were used.",
     "sourceLabel": "Evaluation logs",
     "sourceUrl": null,
     "resultDetailsUrl": null,
@@ -23,7 +23,7 @@
     "logoAlt": "Institute of Trustworthy Embodied AI, Fudan University",
     "weightsUrl": null,
     "codeUrl": null,
-    "usesTactile": true,
+    "usesTactile": false,
     "usesPrivilegedInputs": true,
     "usesPerTaskCheckpoints": true
   },
