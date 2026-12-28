@@ -1,4 +1,5 @@
 [
+  {"date":"2026-12-28","model":"DexA2P-0","contributor":"Institute of Trustworthy Embodied AI, Fudan University","policyId":"DexA2P-0","metric":"Task 73 SR","value":64},
   {"date":"2026-12-23","model":"DexWLA","contributor":"Sharpa","policyId":"DexWLA","metric":"Score","value":77.34},
   {"date":"2026-12-23","model":"VITRA2-preview","contributor":"Microsoft","policyId":"VITRA2-preview","metric":"Score","value":68.68},
   {"date":"2026-12-22","model":"Paidex 4B","contributor":"Primotion","policyId":"paidex-4b-256-30k","metric":"Score","value":72.32},

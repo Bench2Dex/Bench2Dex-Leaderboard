@@ -28,7 +28,7 @@ test('a new visit defaults to Score and the task matrix inherits its model order
  assert.equal(p.nodes.get('#ranking-count').textContent,'28 results');
  assert.match(p.nodes.get('#moonshot-updated').innerHTML,/<time datetime="2026-12-23">December 23, 2026<\/time>/);
  assert.match(p.nodes.get('#ranking-updated').innerHTML,/December 23, 2026/);
- assert.match(p.nodes.get('#task-updated').innerHTML,/December 23, 2026/);
+ assert.match(p.nodes.get('#task-updated').innerHTML,/December 28, 2026/);
  assert.equal(p.nodes.get('#moonshot-input').value,'all');
  assert.equal(p.nodes.get('#table-input').value,'all');
  assert.match(html,/data-policy-row="pyrua-dex"[^<]*<td[^>]*><span[^>]*aria-label="Agent track"[^<]*>—/);
@@ -165,4 +165,22 @@ test('GCWM-DEX appears only in the task matrix and reports Task 44',()=>{
   assert.match(cell,id==='44'?/99\.0%/:/NR/);
  }
  assert.match(html,/data-policy-row="GCWM-DEX"/);
+});
+
+test('DexA2P-0 appears only in the task matrix and reports Task 73',()=>{
+ const {nodes}=page('?task_detail=73&moonshot=agent');
+ for(const id of ['#overview-table','#moonshot-chart','#moonshot-unplotted']){
+  assert.doesNotMatch(nodes.get(id).innerHTML,/DexA2P-0/);
+ }
+ const html=nodes.get('#task-matrix').innerHTML;
+ const columns=Array.from(html.matchAll(/data-task-sort="([^"]+)"/g),m=>m[1]);
+ const index=columns.indexOf('DexA2P-0');
+ assert.ok(index>=0);
+ const rows=Array.from(html.matchAll(/<tr data-task-row="([^"]+)"[^>]*>(.*?)<\/tr>/g));
+ assert.equal(rows.length,26);
+ for(const [,id,row] of rows){
+  const cell=Array.from(row.matchAll(/<td\b[^>]*>(.*?)<\/td>/g))[index][1];
+  assert.match(cell,id==='73'?/64\.0%/:/NR/);
+ }
+ assert.match(html,/data-policy-row="DexA2P-0".*?DexA2P-0<span class="policy-variant">w\/ Privileged inputs<\/span>/);
 });

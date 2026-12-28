@@ -793,7 +793,7 @@
           "status": "reported",
           "episodes": 50,
           "successes": 33,
-          "lscr": 88.0,
+          "lscr": 88,
           "source": {
             "runId": "20261223T095323Z",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/None/per_episode.jsonl",
@@ -804,7 +804,7 @@
           "status": "reported",
           "episodes": 50,
           "successes": 32,
-          "lscr": 87.0,
+          "lscr": 87,
           "source": {
             "runId": "20261223T105201Z",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Equi/per_episode.jsonl",
@@ -826,7 +826,7 @@
           "status": "reported",
           "episodes": 50,
           "successes": 27,
-          "lscr": 85.0,
+          "lscr": 85,
           "source": {
             "runId": "20261223T130150Z",
             "perEpisodeFile": "per_task_eval/73_jigsaw_puzzle_assembly/Full/per_episode.jsonl",
@@ -836,7 +836,7 @@
       },
       "mean": {
         "status": "reported",
-        "sr": 64.0,
+        "sr": 64,
         "srScope": "four-channel-mean",
         "srEpisodes": 200,
         "lscr": 87.125,
@@ -1430,8 +1430,14 @@
     "logs": {
       "repository": "Bench2Dex/Leaderboard",
       "policyPath": "DexA2P-0",
-      "revision": null,
-      "status": "not-archived"
-    }
+      "revision": "f75ef9aebaa6578589985e54c8a327c02f96f635",
+      "status": "archived"
+    },
+    "submission": {
+      "githubPullRequestUrl": "https://github.com/Bench2Dex/Bench2Dex-Leaderboard/pull/29",
+      "huggingFacePullRequestUrl": "https://huggingface.co/datasets/Bench2Dex/Leaderboard/discussions/30",
+      "status": "accepted"
+    },
+    "publishedAt": "2026-12-28"
   }
 }
