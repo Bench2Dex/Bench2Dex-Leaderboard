@@ -24,6 +24,7 @@
     "weightsUrl": null,
     "codeUrl": null,
     "usesTactile": true,
+    "usesPrivilegedInputs": true,
     "usesPerTaskCheckpoints": true
   },
   "overall": {
